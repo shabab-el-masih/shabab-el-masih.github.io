@@ -11137,6 +11137,18 @@ try{ if(!window.A)return;
   return st.apply(window,arguments);
  };
 })();
+</script><script id="deco602">
+(function(){
+ var C=document.getElementById('mxc');if(!C||!window.MutationObserver)return;
+ var q=0;
+ var mo=new MutationObserver(function(){
+  if(q)return;q=1;
+  requestAnimationFrame(function(){q=0;
+   try{window.__shAll&&window.__shAll.deco&&window.__shAll.deco()}catch(e){}
+  });
+ });
+ mo.observe(C,{childList:true,subtree:true});
+})();
 </script></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
 [200,800,1800,3500].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit)})()</script><script>(function(){function hdr(){var row=document.querySelector('#hfbar #idl>div:first-child');if(!row||!window.CHIMG)return;var tb=row.querySelector('div:not(#v9b)');if(!tb)return;if(!document.getElementById('chimg')){var im=document.createElement('img');im.id='chimg';im.alt='كنيسة الشهداء بأسيوط';im.src=window.CHIMG;row.insertBefore(im,row.firstChild)}
 var k=tb.children;if(k[2]&&!k[2].getAttribute('data-t')){k[2].innerHTML='اجتماعنا كل يوم <span style="color:#f2c94c;font-weight:800">أحد</span> من ٧ لـ ٩ مساءً'.replace('من ٧ لـ ٩ مساءً','<span style="white-space:nowrap">من ٧ لـ ٩ مساءً</span>');k[2].setAttribute('data-t','1')}
