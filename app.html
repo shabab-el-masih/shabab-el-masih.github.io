@@ -1363,7 +1363,7 @@ function hyLoad(){if(HYD)return Promise.resolve(HYD);
   pr.then(function(t){var bs=atob(t),u=new Uint8Array(bs.length),i;for(i=0;i<bs.length;i++)u[i]=bs.charCodeAt(i);return window.__gzS(u)}).then(function(x){HYD=JSON.parse(x);try{window.__hyN=HYD.h.length}catch(e){};res(HYD)},rej)
  }catch(e){rej(e)}})}
 function hyIdx(){if(HYI)return HYI;HYI=HYD.h.map(function(h){return {t:hyNorm(h[0]),b:hyNorm(h[2].join(' '))}});return HYI}
-function hyFind(){var q=hyNorm(HYS.q),w=q?q.split(' '):[],tg=HYS.tag===''?-1:+HYS.tag,a=[],bt=[],bb=[],i,k,ok,tt,bd,I=hyIdx();
+function hyFind(){var _rq=String(HYS.q==null?'':HYS.q).trim().replace(/[\u0660-\u0669]/g,function(c){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c))});if(/^[0-9]+$/.test(_rq)){if(!HYD)return[];var _n=+_rq;return (_n>=1&&_n<=HYD.h.length)?[_n-1]:[]}var q=hyNorm(HYS.q),w=q?q.split(' '):[],tg=HYS.tag===''?-1:+HYS.tag,a=[],bt=[],bb=[],i,k,ok,tt,bd,I=hyIdx();
  for(i=0;i<HYD.h.length;i++){var h=HYD.h[i];if(tg>=0&&h[1].indexOf(tg)<0)continue;
   if(!w.length){a.push(i);continue}
   ok=true;tt=I[i].t;bd=I[i].b;
@@ -1376,7 +1376,7 @@ function hyCopyOld(t){
  try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);toast('اتنسخت 👍')}catch(e){toast('النسخ مشتغلش، علّم على الكلام وانسخه بإيدك.')}}
 function hyAr(t){return String(t==null?'':t).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]})}
 function hyRead(){try{window.__bmk&&window.__bmk.sv('hy',{i:HYS.open,t:HYD.h[HYS.open][0]})}catch(e){}var h=HYD.h[HYS.open],f=hyFz(),tags=h[1].map(function(i){return HYD.tags[i]}).join(' · ');
- var h2='<div class="cd"><button type="button" class="jrk" id="hyback">◂ كل الترانيم</button><h3>'+esc(h[0])+'</h3><div class="sm">'+esc(tags)+'</div></div>';
+ var h2='<div class="cd"><button type="button" class="jrk" id="hyback">◂ كل الترانيم</button><h3>'+esc(h[0])+'</h3><div class="sm">رقم الترنيمة '+ar(HYS.open+1)+'</div><div class="sm">'+esc(tags)+'</div></div>';
  h2+='<div class="cd jrv" id="hytx" style="font-size:calc('+f+'px*var(--rf,1));line-height:2;font-weight:600;text-align:center;padding-left:14px;padding-right:14px">'+h[2].map(function(s){return '<div style="margin:0 0 16px">'+s.split('\n').map(function(l){return '<div>'+esc(hyAr(l))+'</div>'}).join('')+'</div>'}).join('')+'</div>';
  h2+='<div class="cd"><div class="sm">كلمات الترانيم</div><div class="qag" style="margin-top:8px"><button type="button" class="bt" id="hycp">📋 نسخ الترنيمة</button><button type="button" class="bt" id="hysh">🖼️ شير الكلمات</button><button type="button" class="bt" id="hyzm">أ-</button><button type="button" class="bt" id="hyzp">أ+</button></div></div>';
  C.innerHTML=h2;M.classList.remove('hylist');M.style.setProperty('--rf',RD.f);
@@ -1390,7 +1390,7 @@ function hyRead(){try{window.__bmk&&window.__bmk.sv('hy',{i:HYS.open,t:HYD.h[HYS
 function hyShow(){var r=hyFind(),n=Math.min(HYS.n,r.length),c=document.getElementById('hyc'),box=document.getElementById('hyr');
  if(c)c.textContent=ar(r.length)+' ترنيمة';
  if(!box)return;
- box.innerHTML=r.slice(0,n).map(function(i){var h=HYD.h[i];return '<button type="button" class="jrj hyb" data-i="'+i+'" style="align-items:flex-start"><b style="text-align:right">'+esc(h[0])+'</b><span class="sm" style="text-align:right;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-width:100%;line-height:1.7">'+esc((h[2][0]||'').split('\n').filter(function(x){return x.replace(/\s+/g,'').length}).slice(0,2).join('\n'))+'</span></button>'}).join('')+(r.length>n?'<button type="button" class="bt" id="hym">عرض المزيد ('+ar(r.length-n)+')</button>':'');
+ box.innerHTML=r.slice(0,n).map(function(i){var h=HYD.h[i];return '<button type="button" class="jrj hyb" data-i="'+i+'" style="align-items:flex-start"><b style="text-align:right"><span style="display:inline-block;min-width:2.2em;color:#8a6d1f;font-weight:800">'+ar(i+1)+'</span>'+esc(h[0])+'</b><span class="sm" style="text-align:right;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-width:100%;line-height:1.7">'+esc((h[2][0]||'').split('\n').filter(function(x){return x.replace(/\s+/g,'').length}).slice(0,2).join('\n'))+'</span></button>'}).join('')+(r.length>n?'<button type="button" class="bt" id="hym">عرض المزيد ('+ar(r.length-n)+')</button>':'');
  [].forEach.call(box.querySelectorAll('.hyb'),function(b){b.onclick=function(){HYS.open=+b.getAttribute('data-i');HYS.sc=C.scrollTop;hyRead()}});
  var m=document.getElementById('hym');if(m)m.onclick=function(){HYS.n+=50;hyShow()}}
 function hyUi(){M.classList.add('hylist');var h='<div class="cd"><h3>🎵 الترانيم</h3><div class="sm">كلمات ترانيم الكنيسة بالبحث والتصنيفات</div></div>';
@@ -3056,7 +3056,7 @@ window.addEventListener('popstate',function(){setTimeout(v7stopOnline,50)});
 #hfbar #hft,#hfbar #vat{height:32px!important;min-height:32px!important;box-sizing:border-box!important}
 #hfbar #v7r3{gap:6px!important}
 #hfbar #v7r3 #attb,#hfbar #v7r3 #hfp{flex:1 1 0!important;width:0;min-width:0;height:32px!important;min-height:32px!important;box-sizing:border-box!important;display:flex!important;align-items:center;justify-content:center;text-align:center;border-radius:12px!important;font-size:14px!important;line-height:1.2!important;margin:0!important;padding:0 4px!important;white-space:nowrap!important}
-#hfbar #v7r3 #hfp{border:2px solid #f2c94c!important;background:#14327a!important;color:#fff!important;font-weight:800!important}</style><script>(function(){window.APPV='600';function go(){var b=document.getElementById('hfbar');if(!b||document.getElementById('v7ver'))return;var d=document.createElement('div');d.id='v7ver';d.textContent=window.APPV;b.appendChild(d);try{window.dispatchEvent(new Event('resize'))}catch(e){}}go();setTimeout(go,800);setTimeout(go,2500)})()</script>
+#hfbar #v7r3 #hfp{border:2px solid #f2c94c!important;background:#14327a!important;color:#fff!important;font-weight:800!important}</style><script>(function(){window.APPV='601';function go(){var b=document.getElementById('hfbar');if(!b||document.getElementById('v7ver'))return;var d=document.createElement('div');d.id='v7ver';d.textContent=window.APPV;b.appendChild(d);try{window.dispatchEvent(new Event('resize'))}catch(e){}}go();setTimeout(go,800);setTimeout(go,2500)})()</script>
 <style id="v8bar">#hfbar #v8r4{flex:0 0 100%;display:flex;gap:6px;align-items:stretch;box-sizing:border-box}
 #hfbar #v8r4>#reset,#hfbar #v8r4>#stk{flex:1 1 0!important;width:0!important;min-width:0!important;height:42px!important;min-height:42px!important;margin:0!important;padding:2px 4px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:12px!important;line-height:1.15!important}
 #hfbar #v8r4>#reset{font-size:13px!important}#hfbar #v8r4>#reset small{font-size:9.5px!important;display:block}
@@ -3201,7 +3201,7 @@ var CH='https://www.facebook.com/profile.php?id=61559386405606',GR='https://www.
 var old=document.getElementById('chimg');var ims=document.querySelectorAll('#hfbar #idl img');var chs=(old&&old.src)||window.CHIMG||'',gr='';
 [].forEach.call(ims,function(i){if(i.id!=='chimg')gr=i.src});
 var h=document.createElement('div');h.id='h293';
-h.innerHTML='<a id="h2cha" href="https://www.facebook.com/profile.php?id=61559386405606" target="_blank" rel="noopener noreferrer"><img id="h2ch" alt="كنيسة الشهداء بأسيوط"></a><div id="h2mid"><div id="h2t">✝ شباب المسيح ✝ <span id="h2ver">600</span></div><div id="h2ic"><button type="button" id="h2home" aria-label="الرئيسية">🏠</button><button type="button" id="h2se" aria-label="بحث">🔍</button><button type="button" id="h2cg" aria-label="إعدادات">⚙️</button></div><div id="h2pr"><span id="h2ch3">كنيسة الشهداء بأسيوط</span><br><span id="h2pr2">✝ صلوا من أجلي تادرس بهجت ✝</span></div></div><a id="h2gra" href="https://www.facebook.com/share/g/1dqNMaJzuj/" target="_blank" rel="noopener noreferrer"><img id="h2gr" alt="اجتماع شباب في المسيح"></a>';
+h.innerHTML='<a id="h2cha" href="https://www.facebook.com/profile.php?id=61559386405606" target="_blank" rel="noopener noreferrer"><img id="h2ch" alt="كنيسة الشهداء بأسيوط"></a><div id="h2mid"><div id="h2t">✝ شباب المسيح ✝ <span id="h2ver">601</span></div><div id="h2ic"><button type="button" id="h2home" aria-label="الرئيسية">🏠</button><button type="button" id="h2se" aria-label="بحث">🔍</button><button type="button" id="h2cg" aria-label="إعدادات">⚙️</button></div><div id="h2pr"><span id="h2ch3">كنيسة الشهداء بأسيوط</span><br><span id="h2pr2">✝ صلوا من أجلي تادرس بهجت ✝</span></div></div><a id="h2gra" href="https://www.facebook.com/share/g/1dqNMaJzuj/" target="_blank" rel="noopener noreferrer"><img id="h2gr" alt="اجتماع شباب في المسيح"></a>';
 document.body.appendChild(h);
 document.getElementById('h2ch').src=chs;document.getElementById('h2gr').src=gr;
 function op(u){try{window.open(u,'_blank','noopener')}catch(e){location.href=u}}
@@ -3218,7 +3218,7 @@ document.getElementById('h2se').onclick=function(){var h=document.getElementById
 var _hj=document.getElementById('h2job');if(_hj)_hj.onclick=function(){document.body.classList.remove('h2open');var b=document.querySelector('#v7g [data-a=chn]');if(b)b.click()};
 var q=document.getElementById('v7q');if(q)q.placeholder='🔎 دوّر في أي حاجة: صلاة، آية، سؤال، سنكسار، قطمارس، ترنيمة…';
 var v=document.getElementById('v7ver');if(v)v.textContent='501';
-(function(){var t0=Date.now(),last='',since=Date.now(),fin=0;function sig(){var o=[];['hd','h293','hook501','d501','tb501','v7g','p501'].forEach(function(i){var e=document.getElementById(i);if(e){var r=e.getBoundingClientRect();o.push(Math.round(r.top)+','+Math.round(r.height)+','+Math.round(r.width))}});var im=document.images,n=0;for(var k=0;k<im.length;k++){if(!im[k].complete)n++}return o.join('|')+'#'+n}function done(){if(fin)return;fin=1;document.documentElement.classList.add('r293')}function tick(){if(fin)return;var s=sig(),now=Date.now();if(s!==last){last=s;since=now}var fr=true;try{fr=!document.fonts||document.fonts.status==='loaded'}catch(e){}if(now-t0>=1700&&fr&&now-since>=800&&s.slice(-2)==='#0'){done();return}setTimeout(tick,150)}setTimeout(tick,300)})();
+(function(){var t0=Date.now(),last='',since=Date.now(),fin=0;function sig(){var o=[];['hd','h293','d501','tb501','v7','v7g','qbar','exphome33','exphome33b','h2ic','h2ch','h2t'].forEach(function(i){var e=document.getElementById(i);if(e){var r=e.getBoundingClientRect();o.push(Math.round(r.top)+','+Math.round(r.height)+','+Math.round(r.width))}});var im=document.images,n=0;for(var k=0;k<im.length;k++){if(!im[k].complete)n++}return o.join('|')+'#'+n}function done(){if(fin)return;fin=1;document.documentElement.classList.add('r293')}function tick(){if(fin)return;var s=sig(),now=Date.now();if(s!==last){last=s;since=now}var fr=true;try{fr=!document.fonts||document.fonts.status==='loaded'}catch(e){}if(now-t0>=1700&&fr&&now-since>=1500&&document.getElementById('d501')&&s.slice(-2)==='#0'){done();return}setTimeout(tick,150)}setTimeout(tick,300)})();
 }
 setTimeout(function(){document.documentElement.classList.add('r293')},6500);
 
@@ -4762,7 +4762,7 @@ try{window.__vidMount('tdvw','babashenouda-tadros.mp4')}catch(e){}
    d.id='dldl';d.className='dlbn';
    d.style.cssText='display:none;position:relative;margin:0 0 8px;padding:0;border:2px solid #f2c94c;border-radius:14px;background:linear-gradient(135deg,#0b1f4d,#1d47a8);box-shadow:0 2px 9px rgba(0,0,0,.35);box-sizing:border-box;direction:rtl';
    d.innerHTML='<button type="button" class="dlbx" aria-label="\u0625\u063a\u0644\u0627\u0642" style="position:absolute;top:3px;left:5px;z-index:3;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:15px;font-weight:900;line-height:1;cursor:pointer;padding:0">\u2715</button>'
-    +'<a href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v595/shabab-595.apk" target="_blank" rel="noopener" aria-label="\u062d\u0645\u0651\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f APK" style="display:flex;align-items:center;gap:9px;padding:9px 10px;text-decoration:none;color:inherit;border-radius:14px">'
+    +'<a href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk" target="_blank" rel="noopener" aria-label="\u062d\u0645\u0651\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f APK" style="display:flex;align-items:center;gap:9px;padding:9px 10px;text-decoration:none;color:inherit;border-radius:14px">'
     +'<span style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#f2c94c;color:#0b1f4d;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;line-height:1">\u2b07</span>'
     +'<span style="flex:1 1 auto;min-width:0;text-align:right;color:#fff;line-height:1.3">'
     +'<span style="display:block;font-size:14px;font-weight:900">\u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f (APK)</span>'
@@ -4784,7 +4784,7 @@ try{window.__vidMount('tdvw','babashenouda-tadros.mp4')}catch(e){}
  function isApk(t){return t.indexOf('\u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f')>=0}
  function lab(a,v){
   if(!a)return;
-  a.href='https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v595/shabab-595.apk';
+  a.href='https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk';
   a.setAttribute('download','shabab_V'+v+'.apk');
   if(!a.children.length){
    var t=(a.textContent||'');
@@ -6520,7 +6520,7 @@ function sheet(){
   +'<ol><li>\u0627\u0641\u062a\u062d \u0627\u0644\u0635\u0641\u062d\u0629 \u0645\u0646 Chrome (\u0645\u0634 \u0645\u0646 \u062f\u0627\u062e\u0644 \u0648\u0627\u062a\u0633\u0627\u0628 \u0623\u0648 \u0641\u064a\u0633\u0628\u0648\u0643).</li>'
   +'<li>\u062f\u0648\u0633 \u0639\u0644\u0649 \u0663 \u0646\u0642\u0627\u0637 \u0641\u0648\u0642 \u0639\u0644\u0649 \u0627\u0644\u064a\u0645\u064a\u0646 (\u22ee).</li>'
   +'<li>\u0627\u062e\u062a\u0627\u0631 \u00ab\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u00bb \u0623\u0648 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb.</li></ol>'
-  +'<a class="apk454" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v595/shabab-595.apk" download>\u2b07\ufe0f \u062d\u0645\u0651\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f (APK) \u2014 V'+v+'</a>'
+  +'<a class="apk454" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk" download>\u2b07\ufe0f \u062d\u0645\u0651\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f (APK) \u2014 V'+v+'</a>'
   +'<div class="hint454">\u0644\u0648 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0645\u062a\u062b\u0628\u062a \u0639\u0646\u062f\u0643 \u062e\u0644\u0627\u0635\u060c \u0643\u0631\u0648\u0645 \u0645\u0634 \u0647\u064a\u0641\u062a\u062d \u0646\u0627\u0641\u0630\u0629 \u062a\u062b\u0628\u064a\u062a \u062a\u0627\u0646\u064a.</div>';
  document.body.appendChild(d);
  d.querySelector('.x454').onclick=close;
@@ -7925,7 +7925,7 @@ window.__MEAL501=[[1,"01/01","\u0662\u0663 \u0643\u064a\u0647\u0643","\u0642\u06
   var keys={};
   if(cur==='more')MORE.forEach(function(k){keys[k]=1});else T[cur].forEach(function(k){keys[k]=1});
   var c=document.querySelectorAll('#v7g > [data-a]');
-  for(var i=0;i<c.length;i++){var a=c[i].getAttribute('data-a');var show=keys[a]?1:0;if(cur==='today')show=(['meal','p','gm','hy','feel','bb','enc','more501'].indexOf(a)>-1)?1:0;if(a==='more501')show=(cur==='me'||cur==='today')?1:0;c[i].style.display=show?'':'none'}
+  for(var i=0;i<c.length;i++){var a=c[i].getAttribute('data-a');var show=keys[a]?1:0;if(cur==='today')show=(['meal','p','gm','hy','feel','bb','enc','more501','lb'].indexOf(a)>-1)?1:0;if(a==='more501')show=(cur==='me'||cur==='today')?1:0;c[i].style.display=show?'':'none'}
   var d=g('d501');if(d)d.style.display=(cur==='today')?'block':'none';
   var bar=g('tb501');if(bar){var bs=bar.children;for(var j=0;j<bs.length;j++){var t=bs[j].getAttribute('data-t');bs[j].className=((t===cur)||(t==='me'&&cur==='more'))?'on':''}}
   var mo=g('more501c');if(mo){var mb=mo.querySelector('b');if(mb)mb.textContent='\u0627\u0644\u0645\u0632\u064a\u062f ('+ar2(MORE.length)+')';else mo.textContent='\u0627\u0644\u0645\u0632\u064a\u062f ('+ar2(MORE.length)+')'}
@@ -7948,9 +7948,9 @@ window.__MEAL501=[[1,"01/01","\u0662\u0663 \u0643\u064a\u0647\u0643","\u0642\u06
   h+='<h2>\u0648\u0627\u062c\u0628 <em>\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647</em></h2>';
   h+='<div class="s501">\u0665 \u062e\u0637\u0648\u0627\u062a \u00b7 \u0664 \u062f\u0642\u0627\u064a\u0642 \u00b7 \u0648\u062a\u0628\u0642\u0649 \u062e\u0644\u0635\u062a \u064a\u0648\u0645\u0643</div>';
   h+='<div class="m501"><img src="'+img+'" alt="" onerror="this.style.display=&#39;none&#39;"><div class="tx"><b>\u0639\u0645\u0631\u0646\u0627 \u0645\u0627 \u0646\u0642\u062f\u0631 \u0646\u0646\u0633\u0627\u0643</b><small>\u0627\u0644\u0634\u0645\u0627\u0633 \u0627\u0644\u0645\u062a\u0646\u064a\u062d \u0645\u064a\u062e\u0627\u0626\u064a\u0644 \u0646\u0634\u0623\u062a \u0632\u0642\u0644\u0645\u0629<br>\u0623\u0645\u064a\u0646 \u062e\u062f\u0645\u0629 \u0627\u062c\u062a\u0645\u0627\u0639 \u0627\u0644\u0634\u0628\u0627\u0628 \u0641\u064a \u0627\u0644\u0645\u0633\u064a\u062d</small><br><button type="button" class="bt2" id="d501mem">\u0627\u0642\u0631\u0623 \u0633\u064a\u0631\u062a\u0647</button></div></div>';
-  if(q){h+='<div class="q501"><div class="h"><b>\u2753 \u0633\u0624\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647</b></div><p>'+es(q.q)+'</p><button type="button" id="d501qb">'+(an?'\u0634\u0648\u0641 \u0625\u062c\u0627\u0628\u062a\u0643 \u2190':'\u0627\u0644\u0633\u0624\u0627\u0644 \u2190')+'</button></div>'}
+  var qh='';if(q){qh='<div class="q501"><div class="h"><b>\u2753 \u0633\u0624\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647</b></div><p>'+es(q.q)+'</p><button type="button" id="d501qb">'+(an?'\u0634\u0648\u0641 \u0625\u062c\u0627\u0628\u062a\u0643 \u2190':'\u0627\u0644\u0633\u0624\u0627\u0644 \u2190')+'</button></div>'}
   h+='<div class="stp">'+stp+'</div><div class="pb501"><i style="width:'+pct+'%"></i></div>';
-  h+='<button type="button" class="go501" id="d501go">'+(done>=5?'\u062e\u0644\u0635\u062a \u2705':'\u0627\u0628\u062f\u0623')+'</button></div>';
+  h+='<button type="button" class="go501" id="d501go">'+(done>=5?'\u062e\u0644\u0635\u062a \u2705':'\u0627\u0628\u062f\u0623')+'</button></div>'+qh;
   h+='<button type="button" class="pmB" id="pmOpen">\u25b6 \u0634\u063a\u0651\u0644 \u0627\u0644\u0622\u064a\u0627\u062a \u0648\u0627\u0644\u0623\u0642\u0648\u0627\u0644 (\u0663\u0666\u0666)</button>';
   h+='<button type="button" class="pmB" id="alOpen">\u23f0 \u0627\u0644\u0645\u0646\u0628\u0647</button>';
   h+='<div class="r501"><div><span>\ud83d\udd25</span>'+ar2(streak())+' \u0623\u064a\u0627\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636<small>\u0645\u0627 \u062a\u0643\u0633\u0631\u0647\u0627\u0634</small></div><div><span>\u2b50</span>'+ar2(pts())+' \u0646\u0642\u0637\u0629<small>\u0645\u062c\u0645\u0648\u0639\u0643</small></div></div>';
@@ -9210,7 +9210,7 @@ body #soal431c .srow431 #soal431see{flex:1 1 100%!important;order:-1!important;f
 </script>
 <script id="upd553">(function(){
 /* v553: تنبيه «فيه نسخة جديدة» — بيشتغل من غير ما يعتمد على أي بار تاني */
-var APPV=String(window.APPV||'0'),VURL='./version.json',APK='https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v595/shabab-595.apk';
+var APPV=String(window.APPV||'0'),VURL='./version.json',APK='https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk';
 function ss(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]})}
@@ -11127,7 +11127,7 @@ try{ if(!window.A)return;
  A.gm_join = toneWav([[440.00,0.10]]);
  try{ delete A.gm_turn }catch(e){ A.gm_turn='' }
  window.__t597=toneWav;
-}catch(e){}})();</script></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
+}catch(e){}})();</script><style id="lb601">#v7g>.v7c[data-a="lb"]{display:flex!important;grid-column:1/-1!important;order:99!important;min-height:0!important}#v7g>.v7c[data-a="more501"]{order:98!important}</style><style id="s601cls">html{padding-top:0!important}</style></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
 [200,800,1800,3500].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit)})()</script><script>(function(){function hdr(){var row=document.querySelector('#hfbar #idl>div:first-child');if(!row||!window.CHIMG)return;var tb=row.querySelector('div:not(#v9b)');if(!tb)return;if(!document.getElementById('chimg')){var im=document.createElement('img');im.id='chimg';im.alt='كنيسة الشهداء بأسيوط';im.src=window.CHIMG;row.insertBefore(im,row.firstChild)}
 var k=tb.children;if(k[2]&&!k[2].getAttribute('data-t')){k[2].innerHTML='اجتماعنا كل يوم <span style="color:#f2c94c;font-weight:800">أحد</span> من ٧ لـ ٩ مساءً'.replace('من ٧ لـ ٩ مساءً','<span style="white-space:nowrap">من ٧ لـ ٩ مساءً</span>');k[2].setAttribute('data-t','1')}
 var v=document.getElementById('v9b');if(v&&v.parentElement!==tb)tb.appendChild(v);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
