@@ -1,9 +1,9 @@
 /* شباب المسيح، service worker v371: الصفحة تشتغل من غير نت بعد أول فتح */
-var C = 'shabab-offline-v602';
+var C = 'shabab-offline-v610';
 var PFX = 'shabab-offline-';
 var DOC = './app.html';
 var MIN_DOC = 2500000;
-var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js', './aud.json', './d/agz.b64', './d/bibz.b64', './d/jrz.b64', './d/katz.b64', './d/khz.b64', './d/synz.b64', './a/d/hy.b64'];
+var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js', './aud.json', './d/agz.b64', './d/bibz.b64', './d/jrz.b64', './d/katz.b64', './d/khz.b64', './d/synz.b64'];
 
 async function killIfOff() {
   try {
@@ -66,6 +66,22 @@ self.addEventListener('fetch', function (e) {
   var p = u.pathname;
   if (/\/(version|sw-off)\.json$/.test(p)) return;
   if (/^\/a\/(q|s|v)\//.test(p) || /^\/_vercel\//.test(p) || /\/sw\.js$/.test(p)) return;
+  var isStatic = /\.(png|jpg|jpeg|webp|gif|svg|ico|woff2?|ttf|mp3|ogg|mp4|webm|css)$/.test(p) || (/^\/a\//.test(p) && !/\.js$/.test(p) && !/^\/a\/(kd|yb)\//.test(p));
+  if (isStatic) {
+    e.respondWith((async function () {
+      var cc = null;
+      try { cc = await caches.open(C); var hit = await cc.match(r, { ignoreSearch: true }); if (hit) return hit; } catch (_) {}
+      try {
+        var rs = await fetch(r);
+        if (rs && rs.ok && rs.status === 200) { try { if (!cc) cc = await caches.open(C); await cc.put(r, rs.clone()); } catch (_) {} }
+        return rs;
+      } catch (_) {
+        return new Response('', { status: 504, statusText: 'offline' });
+      }
+    })());
+    return;
+  }
+
   if (/^\/a\/au\//.test(p)) {
     e.respondWith((async function () {
       try { var c0 = await caches.open(C); var h0 = await c0.match(r, { ignoreSearch: true }); if (h0) return h0; } catch (_) {}
@@ -81,7 +97,8 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  if (r.mode === 'navigate') {
+  var isDoc = (r.mode === 'navigate') || /\/(app|index)\.html$/.test(p);
+  if (isDoc) {
     e.respondWith((async function () {
       try {
         var resp = await timeoutFetch(new Request(r.url, { cache: 'no-cache', credentials: r.credentials, redirect: 'follow' }), 8000);
