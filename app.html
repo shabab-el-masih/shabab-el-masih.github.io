@@ -1996,7 +1996,7 @@ h+='<div class="sm">النقاط محفوظة على موبايلك بس، وم�
 function arcList(){var c=g('mxw',[]);return(c&&c.length)?c:ARCH}
 function loadWords(cb){try{if(!window.ATT_URL||navigator.onLine===false)return;fetch(window.ATT_URL+(window.ATT_URL.indexOf('?')<0?'?':'&')+'a=words',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.items){s('mxw',j.items);if(cur==='ar'&&M.style.display==='flex')vArc(1)}}).catch(function(){})}catch(e){}}
 function vArc(nf){if(!nf)loadWords();var a=arcList().slice().sort(function(x,y){return x.d<y.d?1:-1}),tp={};a.forEach(function(e){tp[e.t]=1});if(!a.length){C.innerHTML='<div class="cd">انتظروا التسجيلات الصوتية للخدام للسماع والتحميل قريباً</div>';return}var h='<div class="cd"><select id="mxf"><option value="">كل المواضيع</option>'+Object.keys(tp).map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'</select></div><div id="mxa"></div>';C.innerHTML=h;
-function r(){var f=document.getElementById('mxf').value,o='';a.forEach(function(e,i){if(f&&e.t!==f)return;o+='<div class="cd'+(e.ph?' ph':'')+'"><span class="tag">'+esc(e.d)+'</span><span class="tag">'+esc(e.t)+'</span><p>'+esc(e.x)+'</p>'+(e.v?'<a target="_blank" rel="noopener noreferrer" href="'+esc(e.v)+'" class="tag">فتح في درايف</a>':'')+(e.a?'<audio controls preload="none" src="'+esc(e.a)+'" style="width:100%"></audio>':'')+'</div>'});document.getElementById('mxa').innerHTML=o||'<div class="cd">مفيش كلمات لسه</div>'}
+function r(){var f=document.getElementById('mxf').value,o='';a.forEach(function(e,i){if(f&&e.t!==f)return;o+='<div class="cd'+(e.ph?' ph':'')+'"><span class="tag">'+esc(String(e.d).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[c]}))+'</span><span class="tag">'+esc(e.t)+'</span><p>'+esc(e.x)+'</p>'+(e.v?'<a target="_blank" rel="noopener noreferrer" href="'+esc(e.v)+'" class="tag">فتح في درايف</a>':'')+(e.a?'<audio controls preload="none" src="'+esc(e.a)+'" style="width:100%"></audio>':'')+'</div>'});document.getElementById('mxa').innerHTML=o||'<div class="cd">مفيش كلمات لسه</div>'}
 document.getElementById('mxf').onchange=r;r()}
 var CHD=[['الأحد','حضور اجتماع الأحد (اجتماع شباب في المسيح ٧ لـ ٩)'],['الاثنين','افتقاد مريض أو غايب: كلّمه أو زوره'],['الثلاث','مطانيات النهارده'],['الأربع','قراءة الإنجيل: اقرأ أصحاح'],['الخميس','صلّي لواحد من اجتماع شباب في المسيح بالاسم'],['الجمعة','مطانيات النهارده + اسأل على صاحبك الغايب'],['السبت','حضور قداس السبت']];
 function vCh(){var w=wk(),X2=X.cw=X.cw||{},wd=X2[w]=X2[w]||{},td=new Date().getDay(),nm=(window.attInfo&&window.attInfo()&&window.attInfo().name)||'';
@@ -3056,7 +3056,7 @@ window.addEventListener('popstate',function(){setTimeout(v7stopOnline,50)});
 #hfbar #hft,#hfbar #vat{height:32px!important;min-height:32px!important;box-sizing:border-box!important}
 #hfbar #v7r3{gap:6px!important}
 #hfbar #v7r3 #attb,#hfbar #v7r3 #hfp{flex:1 1 0!important;width:0;min-width:0;height:32px!important;min-height:32px!important;box-sizing:border-box!important;display:flex!important;align-items:center;justify-content:center;text-align:center;border-radius:12px!important;font-size:14px!important;line-height:1.2!important;margin:0!important;padding:0 4px!important;white-space:nowrap!important}
-#hfbar #v7r3 #hfp{border:2px solid #f2c94c!important;background:#14327a!important;color:#fff!important;font-weight:800!important}</style><script>(function(){window.APPV='599';function go(){var b=document.getElementById('hfbar');if(!b||document.getElementById('v7ver'))return;var d=document.createElement('div');d.id='v7ver';d.textContent=window.APPV;b.appendChild(d);try{window.dispatchEvent(new Event('resize'))}catch(e){}}go();setTimeout(go,800);setTimeout(go,2500)})()</script>
+#hfbar #v7r3 #hfp{border:2px solid #f2c94c!important;background:#14327a!important;color:#fff!important;font-weight:800!important}</style><script>(function(){window.APPV='600';function go(){var b=document.getElementById('hfbar');if(!b||document.getElementById('v7ver'))return;var d=document.createElement('div');d.id='v7ver';d.textContent=window.APPV;b.appendChild(d);try{window.dispatchEvent(new Event('resize'))}catch(e){}}go();setTimeout(go,800);setTimeout(go,2500)})()</script>
 <style id="v8bar">#hfbar #v8r4{flex:0 0 100%;display:flex;gap:6px;align-items:stretch;box-sizing:border-box}
 #hfbar #v8r4>#reset,#hfbar #v8r4>#stk{flex:1 1 0!important;width:0!important;min-width:0!important;height:42px!important;min-height:42px!important;margin:0!important;padding:2px 4px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:12px!important;line-height:1.15!important}
 #hfbar #v8r4>#reset{font-size:13px!important}#hfbar #v8r4>#reset small{font-size:9.5px!important;display:block}
@@ -3201,7 +3201,7 @@ var CH='https://www.facebook.com/profile.php?id=61559386405606',GR='https://www.
 var old=document.getElementById('chimg');var ims=document.querySelectorAll('#hfbar #idl img');var chs=(old&&old.src)||window.CHIMG||'',gr='';
 [].forEach.call(ims,function(i){if(i.id!=='chimg')gr=i.src});
 var h=document.createElement('div');h.id='h293';
-h.innerHTML='<a id="h2cha" href="https://www.facebook.com/profile.php?id=61559386405606" target="_blank" rel="noopener noreferrer"><img id="h2ch" alt="كنيسة الشهداء بأسيوط"></a><div id="h2mid"><div id="h2t">✝ شباب المسيح ✝ <span id="h2ver">599</span></div><div id="h2ic"><button type="button" id="h2home" aria-label="الرئيسية">🏠</button><button type="button" id="h2se" aria-label="بحث">🔍</button><button type="button" id="h2cg" aria-label="إعدادات">⚙️</button></div><div id="h2pr"><span id="h2ch3">كنيسة الشهداء بأسيوط</span><br><span id="h2pr2">✝ صلوا من أجلي تادرس بهجت ✝</span></div></div><a id="h2gra" href="https://www.facebook.com/share/g/1dqNMaJzuj/" target="_blank" rel="noopener noreferrer"><img id="h2gr" alt="اجتماع شباب في المسيح"></a>';
+h.innerHTML='<a id="h2cha" href="https://www.facebook.com/profile.php?id=61559386405606" target="_blank" rel="noopener noreferrer"><img id="h2ch" alt="كنيسة الشهداء بأسيوط"></a><div id="h2mid"><div id="h2t">✝ شباب المسيح ✝ <span id="h2ver">600</span></div><div id="h2ic"><button type="button" id="h2home" aria-label="الرئيسية">🏠</button><button type="button" id="h2se" aria-label="بحث">🔍</button><button type="button" id="h2cg" aria-label="إعدادات">⚙️</button></div><div id="h2pr"><span id="h2ch3">كنيسة الشهداء بأسيوط</span><br><span id="h2pr2">✝ صلوا من أجلي تادرس بهجت ✝</span></div></div><a id="h2gra" href="https://www.facebook.com/share/g/1dqNMaJzuj/" target="_blank" rel="noopener noreferrer"><img id="h2gr" alt="اجتماع شباب في المسيح"></a>';
 document.body.appendChild(h);
 document.getElementById('h2ch').src=chs;document.getElementById('h2gr').src=gr;
 function op(u){try{window.open(u,'_blank','noopener')}catch(e){location.href=u}}
@@ -3218,7 +3218,7 @@ document.getElementById('h2se').onclick=function(){var h=document.getElementById
 var _hj=document.getElementById('h2job');if(_hj)_hj.onclick=function(){document.body.classList.remove('h2open');var b=document.querySelector('#v7g [data-a=chn]');if(b)b.click()};
 var q=document.getElementById('v7q');if(q)q.placeholder='🔎 دوّر في أي حاجة: صلاة، آية، سؤال، سنكسار، قطمارس، ترنيمة…';
 var v=document.getElementById('v7ver');if(v)v.textContent='501';
-setTimeout(function(){document.documentElement.classList.add('r293')},1700);
+(function(){var t0=Date.now(),last='',since=Date.now(),fin=0;function sig(){var o=[];['hd','h293','hook501','d501','tb501','v7g','p501'].forEach(function(i){var e=document.getElementById(i);if(e){var r=e.getBoundingClientRect();o.push(Math.round(r.top)+','+Math.round(r.height)+','+Math.round(r.width))}});var im=document.images,n=0;for(var k=0;k<im.length;k++){if(!im[k].complete)n++}return o.join('|')+'#'+n}function done(){if(fin)return;fin=1;document.documentElement.classList.add('r293')}function tick(){if(fin)return;var s=sig(),now=Date.now();if(s!==last){last=s;since=now}var fr=true;try{fr=!document.fonts||document.fonts.status==='loaded'}catch(e){}if(now-t0>=1700&&fr&&now-since>=800&&s.slice(-2)==='#0'){done();return}setTimeout(tick,150)}setTimeout(tick,300)})();
 }
 setTimeout(function(){document.documentElement.classList.add('r293')},6500);
 
@@ -7916,7 +7916,7 @@ window.__MEAL501=[[1, "01/01", "٢٣ كيهك", "قوّم ضهرك وكمّل", 
  function mealC(){try{if(window.mSt){var s=window.mSt();return (s&&s.c)||[0,0,0,0,0]}}catch(e){}return [0,0,0,0,0]}
  function openK(k){try{if(window.mxOpen)window.mxOpen(k)}catch(e){}}
 
- var T={today:['meal'],pray:['p','feel','bb','bk','ag','kh','kat','sx','alm','hy','ar','pj','cf'],games:['gm','ch','pt','jr0','jr1'],me:['fv','mf','smk','hbt','bet','bkp','vr','exp','lb','swm']};
+ var T={ar:['ar'],today:['meal'],pray:['p','feel','bb','bk','ag','kh','kat','sx','alm','hy','ar','pj','cf'],games:['gm','ch','pt','jr0','jr1'],me:['fv','mf','smk','hbt','bet','bkp','vr','exp','lb','swm']};
  var cur='today',ALL=[],MORE=[];
  function allKeys(){var out=[],c=document.querySelectorAll('#v7g > [data-a]');for(var i=0;i<c.length;i++){var a=c[i].getAttribute('data-a');if(a&&a!=='more501'&&out.indexOf(a)<0)out.push(a)}return out}
  function buildMore(){var used={};['today','pray','games','me'].forEach(function(t){T[t].forEach(function(k){used[k]=1})});MORE=ALL.filter(function(k){return !used[k]})}
@@ -8111,9 +8111,11 @@ window.__MEAL501=[[1, "01/01", "٢٣ كيهك", "قوّم ضهرك وكمّل", 
  function bar(){
   if(g('tb501'))return;
   var b=document.createElement('div');b.id='tb501';
-  [['today','\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647','\u2600\ufe0f'],['pray','\u0627\u0644\u0635\u0644\u0648\u0627\u062a','\ud83d\ude4f'],['games','\u0627\u0644\u0623\u0644\u0639\u0627\u0628','\ud83c\udfae'],['me','\u0623\u0646\u0627','\ud83d\udc64']].forEach(function(t){
+  [['today','\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647','\u2600\ufe0f'],['pray','\u0627\u0644\u0635\u0644\u0648\u0627\u062a','\ud83d\ude4f'],['games','\u0627\u0644\u0623\u0644\u0639\u0627\u0628','\ud83c\udfae'],['me','\u0623\u0646\u0627','\ud83d\udc64'],['ar','\u062a\u0633\u062c\u064a\u0644\u0627\u062a','\ud83c\udf99\ufe0f']].forEach(function(t){
    var x=document.createElement('button');x.type='button';x.setAttribute('data-t',t[0]);x.innerHTML='<span>'+t[2]+'</span>'+t[1];
-   x.onclick=function(){cur=t[0];applyTab()};b.appendChild(x)});
+   x.onclick=function(){cur=t[0];
+    if(t[0]==='ar'){try{applyTab();if(window.mxOpen)window.mxOpen('ar');else{var c=document.querySelector('#v7g [data-a=\'ar\']');if(c)c.click()}}catch(e){}return}
+    applyTab()};b.appendChild(x)});
   document.body.appendChild(b);
  }
 
@@ -8743,7 +8745,7 @@ function gm505round(){
  function start(){
   var f=(location.hash.match(/hook=(\w+)/)||[])[1];
   if(f){if(!nm())ss('nm501','\u0645\u064a\u0646\u0627');step=f;if(!o)mk();o.style.display='flex';show();return}
-  if(ls('hook501','')==='1')return;if(!o)mk();o.style.display='flex';show()
+  return;/* v600: شاشة ربنا بيقولك النهارده اتشالت بقرار عماد */
  }
  var n=0,iv=setInterval(function(){n++;if(document.body){clearInterval(iv);setTimeout(start,900)}},300);
 })();
