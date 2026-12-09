@@ -6791,7 +6791,7 @@ setTimeout(boot,1500);setTimeout(boot,4000);
 document.addEventListener('click',function(){setTimeout(boot,80)},true);
 try{new MutationObserver(function(){ensureRow()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();</script><style id="rnd480css">
-#rndFix{position:fixed;top:0;left:0;right:0;height:34px;max-width:560px;margin:0 auto;z-index:20003;display:flex;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;background:linear-gradient(90deg,#0b1f4d,#16408a);color:#ffe066;border-bottom:2px solid #f2c94c;font-family:'BB',system-ui,Tahoma,Arial,sans-serif;font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 2px 6px #0005;-webkit-tap-highlight-color:transparent;user-select:none}
+#rndFix{position:fixed;top:0;left:0;right:0;height:34px;max-width:560px;margin:0 auto;z-index:20003;display:flex;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;background:linear-gradient(90deg,#0b1f4d,#16408a);color:#ffe066;border-bottom:2px solid #f2c94c;font-family:'BB','Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol',system-ui,Tahoma,Arial,sans-serif;font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 2px 6px #0005;-webkit-tap-highlight-color:transparent;user-select:none}
 #rndFix:active{filter:brightness(1.25)}
 #rndV480{position:fixed;top:124px;left:0;right:0;bottom:0;z-index:9600;display:none;background:#f4f6fc;overflow:auto;padding:12px 10px 40px;direction:rtl;color:#0b1f4d;font-family:'BB',system-ui,Tahoma,Arial,sans-serif}
 #rndV480.on{display:block}
@@ -10479,7 +10479,7 @@ setInterval(render,1400);document.addEventListener('click',function(){setTimeout
 })();
 </script>
 <style id="banner559css">
-#rndFix559{position:fixed;top:0;left:0;right:0;height:34px;max-width:560px;margin:0 auto;z-index:20003;display:flex;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;background:linear-gradient(90deg,#0b1f4d,#16408a);color:#ffe066;border-bottom:2px solid #f2c94c;font-family:'BB',system-ui,Tahoma,Arial,sans-serif;font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 2px 6px #0005;-webkit-tap-highlight-color:transparent;user-select:none}
+#rndFix559{position:fixed;top:0;left:0;right:0;height:34px;max-width:560px;margin:0 auto;z-index:20003;display:flex;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;background:linear-gradient(90deg,#0b1f4d,#16408a);color:#ffe066;border-bottom:2px solid #f2c94c;font-family:'BB','Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol',system-ui,Tahoma,Arial,sans-serif;font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 2px 6px #0005;-webkit-tap-highlight-color:transparent;user-select:none}
 #rndFix559:active{filter:brightness(1.25)}
 </style>
 <script id="banner559">
@@ -11140,14 +11140,18 @@ try{ if(!window.A)return;
 </script><script id="deco602">
 (function(){
  var C=document.getElementById('mxc');if(!C||!window.MutationObserver)return;
- var q=0;
+ var q=0,opt={childList:true,subtree:true};
  var mo=new MutationObserver(function(){
   if(q)return;q=1;
-  requestAnimationFrame(function(){q=0;
+  requestAnimationFrame(function(){
+   mo.disconnect();
    try{window.__shAll&&window.__shAll.deco&&window.__shAll.deco()}catch(e){}
+   mo.takeRecords();
+   mo.observe(C,opt);
+   q=0;
   });
  });
- mo.observe(C,{childList:true,subtree:true});
+ mo.observe(C,opt);
 })();
 </script></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
 [200,800,1800,3500].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit)})()</script><script>(function(){function hdr(){var row=document.querySelector('#hfbar #idl>div:first-child');if(!row||!window.CHIMG)return;var tb=row.querySelector('div:not(#v9b)');if(!tb)return;if(!document.getElementById('chimg')){var im=document.createElement('img');im.id='chimg';im.alt='كنيسة الشهداء بأسيوط';im.src=window.CHIMG;row.insertBefore(im,row.firstChild)}
