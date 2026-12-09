@@ -1,9 +1,9 @@
 /* شباب المسيح، service worker v371: الصفحة تشتغل من غير نت بعد أول فتح */
-var C = 'shabab-offline-v593';
+var C = 'shabab-offline-v595';
 var PFX = 'shabab-offline-';
 var DOC = './app.html';
 var MIN_DOC = 2500000;
-var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js'];
+var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js', './aud.json', './d/agz.b64', './d/bibz.b64', './d/jrz.b64', './d/katz.b64', './d/khz.b64', './d/synz.b64', './a/d/hy.b64'];
 
 async function killIfOff() {
   try {
