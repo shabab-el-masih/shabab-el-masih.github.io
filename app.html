@@ -11127,7 +11127,17 @@ try{ if(!window.A)return;
  A.gm_join = toneWav([[440.00,0.10]]);
  try{ delete A.gm_turn }catch(e){ A.gm_turn='' }
  window.__t597=toneWav;
-}catch(e){}})();</script><style id="lb601">#v7g>.v7c[data-a="lb"]{display:flex!important;grid-column:1/-1!important;order:99!important;min-height:0!important}#v7g>.v7c[data-a="more501"]{order:98!important}</style><style id="s601cls">html{padding-top:0!important}</style></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
+}catch(e){}})();</script><style id="lb601">#v7g>.v7c[data-a="lb"]{display:flex!important;grid-column:1/-1!important;order:99!important;min-height:0!important}#v7g>.v7c[data-a="more501"]{order:98!important}</style><style id="s601cls">html{padding-top:0!important}</style><script id="scroll601">
+(function(){
+ var st=window.scrollTo;
+ window.scrollTo=function(){
+  try{var m=document.getElementById('mxm');
+   if(m&&getComputedStyle(m).display!=='none'&&getComputedStyle(m).visibility!=='hidden'){return}}
+  catch(e){}
+  return st.apply(window,arguments);
+ };
+})();
+</script></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
 [200,800,1800,3500].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit)})()</script><script>(function(){function hdr(){var row=document.querySelector('#hfbar #idl>div:first-child');if(!row||!window.CHIMG)return;var tb=row.querySelector('div:not(#v9b)');if(!tb)return;if(!document.getElementById('chimg')){var im=document.createElement('img');im.id='chimg';im.alt='كنيسة الشهداء بأسيوط';im.src=window.CHIMG;row.insertBefore(im,row.firstChild)}
 var k=tb.children;if(k[2]&&!k[2].getAttribute('data-t')){k[2].innerHTML='اجتماعنا كل يوم <span style="color:#f2c94c;font-weight:800">أحد</span> من ٧ لـ ٩ مساءً'.replace('من ٧ لـ ٩ مساءً','<span style="white-space:nowrap">من ٧ لـ ٩ مساءً</span>');k[2].setAttribute('data-t','1')}
 var v=document.getElementById('v9b');if(v&&v.parentElement!==tb)tb.appendChild(v);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
