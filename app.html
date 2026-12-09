@@ -8633,7 +8633,7 @@ function gm505round(){
   while(opts.length<4&&guard<400){guard++;var k=keys[Math.floor(Math.random()*keys.length)];if(opts.indexOf(k)<0)opts.push(k)}
   opts=shuf5(opts);
   b.innerHTML='';
-  var head=el5('div',null,'سؤال '+ar(G5.rounds)+' · نقاط: '+G5.score);
+  var head=el5('div',null,'سؤال '+A5(G5.rounds)+' · نقاط: '+G5.score);
   head.style.cssText='font-size:13px;opacity:.85;margin-bottom:10px';b.appendChild(head);
   var lbl=el5('div',null,'القول ده لمين؟');
   lbl.style.cssText='font-size:15px;opacity:.85;margin-bottom:8px';b.appendChild(lbl);
@@ -8666,7 +8666,7 @@ function gm505round(){
   while(opts.length<4&&guard<400){guard++;var o=A[Math.floor(Math.random()*A.length)].n;if(opts.indexOf(o)<0)opts.push(o)}
   opts=shuf5(opts);
   b.innerHTML='';
-  var head=el5('div',null,'سؤال '+ar(G5.rounds)+' · نقاط: '+G5.score);
+  var head=el5('div',null,'سؤال '+A5(G5.rounds)+' · نقاط: '+G5.score);
   head.style.cssText='font-size:13px;opacity:.85;margin-bottom:10px';b.appendChild(head);
   var lbl=el5('div',null,'مين الشخصية دي؟ (من السنكسار)');
   lbl.style.cssText='font-size:15px;opacity:.85;margin-bottom:8px';b.appendChild(lbl);
