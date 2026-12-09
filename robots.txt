@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /a/
+Disallow: /d/
+Disallow: /dl/
+Disallow: /api/
+Disallow: /nashr.html
+Disallow: /app.test.html
+
+Sitemap: https://shabab-el-masih.pages.dev/sitemap.xml
