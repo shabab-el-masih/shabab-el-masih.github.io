@@ -39,5 +39,16 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
   <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.</div>
 </main>
 <footer>شباب المسيح — كنيسة الشهداء بأسيوط</footer>
+<script>/*download: APK باسم يحمل رقم الإصدار*/
+(function(){function apk(v){return "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v"+v+"/shabab-"+v+".apk"}
+try{fetch("./version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+var v=String((j&&(j.apkVersion||j.version||j.v))||"");if(!v)return;
+var as=document.querySelectorAll('a[href*="/dl/shabab.apk"]');
+for(var i=0;i<as.length;i++){var a=as[i];a.href=apk(v);a.setAttribute("download","shabab-"+v+".apk")}
+var ver=document.querySelector(".ver");if(ver)ver.textContent="V"+v;
+if(j.apkBytes){var sz=document.querySelector("a.apk .sz");if(sz)sz.textContent=(Math.round(j.apkBytes/100000)/10).toString().replace(".",",")+" ميجا"}
+var inst=document.getElementById("inst");if(inst){var t=(inst.textContent||"").replace(/\s+$/,"");if(t.indexOf(v)<0)inst.textContent=t+" — V"+v}
+})}catch(e){}})();
+</script>
 </body>
 </html>

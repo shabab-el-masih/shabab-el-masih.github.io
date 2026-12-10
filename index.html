@@ -106,5 +106,16 @@ h1{font-size:27px;margin:6px 0 4px;font-weight:800;letter-spacing:.2px}
   });
 })();
 </script>
+<script>/*download: APK باسم يحمل رقم الإصدار*/
+(function(){function apk(v){return "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v"+v+"/shabab-"+v+".apk"}
+try{fetch("./version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+var v=String((j&&(j.apkVersion||j.version||j.v))||"");if(!v)return;
+var as=document.querySelectorAll('a[href*="/dl/shabab.apk"]');
+for(var i=0;i<as.length;i++){var a=as[i];a.href=apk(v);a.setAttribute("download","shabab-"+v+".apk")}
+var ver=document.querySelector(".ver");if(ver)ver.textContent="V"+v;
+if(j.apkBytes){var sz=document.querySelector("a.apk .sz");if(sz)sz.textContent=(Math.round(j.apkBytes/100000)/10).toString().replace(".",",")+" ميجا"}
+var inst=document.getElementById("inst");if(inst){var t=(inst.textContent||"").replace(/\s+$/,"");if(t.indexOf(v)<0)inst.textContent=t+" — V"+v}
+})}catch(e){}})();
+</script>
 </body>
 </html>

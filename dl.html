@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="cache-control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<title>شباب المسيح — تحميل أحدث نسخة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1f4d;color:#fff;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:18px}
+.box{width:100%;max-width:420px;background:#fff;color:#0b1f4d;border:3px solid #f2c94c;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 8px 26px #0006}
+h1{margin:0 0 4px;font-size:19px;letter-spacing:.3px}
+h1 span{color:#14327a}
+.sub{margin:0 0 14px;font-size:13px;color:#5f6f93}
+.ver{font-size:34px;font-weight:900;color:#14327a;line-height:1.1}
+.sz{font-size:13px;font-weight:800;color:#8a6d0b;background:#fff7dc;border:1px solid #f2c94c;border-radius:10px;display:inline-block;padding:3px 12px;margin:8px 0 14px}
+a.btn{display:block;text-decoration:none;font-weight:900;font-size:17px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#0b1f4d,#1d47a8);color:#ffe066;border:2px solid #f2c94c}
+.note{margin:12px 0 0;font-size:12.5px;color:#5f6f93;line-height:1.8}
+.fb{display:inline-block;margin-top:10px;font-size:12px;color:#5f6f93;text-decoration:underline}
+.bar{margin-top:14px;height:6px;border-radius:6px;background:#e8edf9;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#f2c94c,#d4a017);animation:mv 1.4s linear infinite}
+@keyframes mv{0%{transform:translateX(120%)}100%{transform:translateX(-260%)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>✝ <span>شباب المسيح</span> ✝</h1>
+  <p class="sub">بيبدأ التحميل لوحده… استنى ثانية</p>
+  <div class="ver" id="ver">V…</div>
+  <div class="sz" id="sz">بيتجهّز</div>
+  <a class="btn" id="go" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk">⬇ حمّل نسخة الأندرويد (APK)</a>
+  <div class="bar"><i></i></div>
+  <p class="note">اللينك ده ثابت، وبينزّل أحدث نسخة تلقائيًا.</p>
+  <a class="fb" id="fb" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk">لو التحميل ما بدأش، دوس هنا</a>
+</div>
+<script>
+(function(){
+var GH='https://github.com/shabab-el-masih/shabab-el-masih.github.io';
+var FB=GH+'/releases/latest/download/shabab.apk';
+function U(v){return GH+'/releases/download/v'+v+'/shabab-'+v+'.apk'}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]})}
+var q=document.getElementById('ver'),sz=document.getElementById('sz'),go=document.getElementById('go'),fb=document.getElementById('fb');
+var started=false;
+function start(u){
+ if(started)return;started=true;
+ try{go.href=u;var n=u.split('/').pop();go.setAttribute('download',n)}catch(e){}
+ setTimeout(function(){try{location.replace(u)}catch(e){location.href=u}},1400);
+}
+function apiCheck(v,cb){
+ var fin=false;
+ function fin_(r){if(fin)return;fin=true;cb(r)}
+ var t=setTimeout(function(){fin_(null)},1800);
+ try{
+  fetch('https://api.github.com/repos/shabab-el-masih/shabab-el-masih.github.io/releases/tags/v'+v,{cache:'no-store'}).then(function(r){
+   if(!r){fin_(null);return}
+   if(r.status===404){clearTimeout(t);fin_('no');return}
+   if(!r.ok){fin_(null);return}
+   return r.json().then(function(j){
+    var ok=false,as=(j&&j.assets)||[];
+    for(var i=0;i<as.length;i++){if(String(as[i].name)==='shabab-'+v+'.apk'){ok=true;break}}
+    clearTimeout(t);fin_(ok?'yes':'no');
+   });
+  }).catch(function(){fin_(null)});
+ }catch(e){fin_(null)}
+}
+function fallback(){q.textContent='أحدث نسخة';sz.textContent='APK';fb.href=FB;start(FB)}
+try{
+ fetch('/version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r||!r.ok)throw new Error('v');return r.json()}).then(function(j){
+  var v=String((j&&(j.apkVersion||j.version||j.v))||'');if(!v)throw new Error('v');
+  q.textContent='V'+v;
+  if(j.apkBytes){sz.textContent=ar((Math.round(j.apkBytes/100000)/10).toString().replace('.',','))+' ميجا'}
+  fb.href=FB;
+  var url=U(v);
+  apiCheck(v,function(r){start(r==='no'?FB:url)});
+ }).catch(fallback);
+}catch(e){fallback()}
+})();
+</script>
+</body>
+</html>
