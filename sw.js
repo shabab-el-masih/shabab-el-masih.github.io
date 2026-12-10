@@ -1,5 +1,5 @@
 /* شباب المسيح، service worker v371: الصفحة تشتغل من غير نت بعد أول فتح */
-var C = 'shabab-offline-v610';
+var C = 'shabab-offline-v612c';
 var PFX = 'shabab-offline-';
 var DOC = './app.html';
 var MIN_DOC = 2500000;
@@ -57,6 +57,48 @@ function timeoutFetch(req, ms) {
   });
 }
 
+
+/* v612b: تسجيل الكلمة يتخزن عند الطلب، وبيتخدم منه طلبات Range عشان الـseek يشتغل أوفلاين */
+var RECBG = {};
+async function rangeFromCache(req, cached) {
+  var buf = await cached.clone().arrayBuffer();
+  var size = buf.byteLength;
+  var m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+  var start = (m && m[1]) ? parseInt(m[1], 10) : 0;
+  var end = (m && m[2]) ? parseInt(m[2], 10) : size - 1;
+  if (end >= size) end = size - 1;
+  if (start > end) start = 0;
+  var chunk = buf.slice(start, end + 1);
+  var h = new Headers();
+  h.set('Content-Type', cached.headers.get('Content-Type') || 'video/mpeg');
+  h.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+  h.set('Content-Length', String(chunk.byteLength));
+  h.set('Accept-Ranges', 'bytes');
+  return new Response(chunk, { status: 206, statusText: 'Partial Content', headers: h });
+}
+function recBg(url) {
+  if (RECBG[url]) return;
+  RECBG[url] = 1;
+  try {
+    fetch(new Request(url, { cache: 'reload' })).then(function (r) {
+      if (r && r.ok && r.status === 200) {
+        return caches.open(C).then(function (c) { return c.put(url, r); });
+      }
+    }).catch(function () { RECBG[url] = 0; });
+  } catch (_) { RECBG[url] = 0; }
+}
+
+self.addEventListener('message', function (e) {
+  try {
+    var d = e.data || {};
+    if (!d.dl) return;
+    var u2 = new URL(d.dl, self.location.origin);
+    if (u2.origin !== self.location.origin) return;
+    if (!/^\/a\/rec\//.test(u2.pathname)) return;
+    recBg(u2.origin + u2.pathname);
+  } catch (_) {}
+});
+
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET') return;
@@ -66,6 +108,34 @@ self.addEventListener('fetch', function (e) {
   var p = u.pathname;
   if (/\/(version|sw-off)\.json$/.test(p)) return;
   if (/^\/a\/(q|s|v)\//.test(p) || /^\/_vercel\//.test(p) || /\/sw\.js$/.test(p)) return;
+  if (/^\/a\/rec\//.test(p)) {
+    e.respondWith((async function () {
+      var key = u.origin + u.pathname;
+      var cc = null;
+      try { cc = await caches.open(C); } catch (_) {}
+      var hit = null;
+      try { if (cc) hit = await cc.match(key, { ignoreSearch: true }); } catch (_) {}
+      var wantsRange = !!r.headers.get('range');
+      if (wantsRange) {
+        try {
+          var rs = await fetch(r);
+          if (rs && (rs.status === 200 || rs.status === 206)) { return rs; }
+        } catch (_) {}
+        if (hit) { try { return await rangeFromCache(r, hit); } catch (_) {} }
+        return new Response('', { status: 504, statusText: 'offline' });
+      }
+      if (hit) return hit;
+      try {
+        var r2 = await fetch(r);
+        if (r2 && r2.ok) {
+          if (r2.status === 200 && cc) { try { await cc.put(key, r2.clone()); } catch (_) {} }
+          return r2;
+        }
+      } catch (_) {}
+      return new Response('', { status: 504, statusText: 'offline' });
+    })());
+    return;
+  }
   var isStatic = /\.(png|jpg|jpeg|webp|gif|svg|ico|woff2?|ttf|mp3|ogg|mp4|webm|css)$/.test(p) || (/^\/a\//.test(p) && !/\.js$/.test(p) && !/^\/a\/(kd|yb)\//.test(p));
   if (isStatic) {
     e.respondWith((async function () {

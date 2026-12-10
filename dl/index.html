@@ -31,13 +31,30 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
 </header>
 <main>
   <div class="card">
-    <div class="ver">V484</div>
-    <div class="date">6 ديسمبر 2026</div>
-    <a class="btn apk" href="/dl/shabab.apk">⬇ حمّل نسخة الأندرويد (APK)<span class="sz">47,2 ميجا</span></a>
-    <a class="btn web" href="/dl/shabab.html">📄 حمّل نسخة الموقع (ملف واحد)<span class="sz">15,4 ميجا</span></a>
+    <div class="ver" id="dlver">V—</div>
+    <div class="date" id="dldate">—</div>
+    <a class="btn apk" id="dlapk" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk">⬇ حمّل نسخة الأندرويد (APK)<span class="sz" id="dlapksz">…</span></a>
+    <a class="btn web" id="dlweb" href="/app.html">📄 افتح نسخة الموقع<span class="sz" id="dlwebsz">…</span></a>
   </div>
   <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.</div>
 </main>
 <footer>شباب المسيح — كنيسة الشهداء بأسيوط</footer>
+<script>
+(function(){
+ function AR(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+ function MB(b){var m=b/1000000;var s=(Math.round(m*10)/10).toFixed(1);return AR(s.replace('.','٫'))+' ميجا'}
+ function set(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt}
+ fetch('info.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(j.version)set('dlver','V'+AR(j.version));
+  if(j.apkBytes)set('dlapksz',MB(j.apkBytes));
+  if(j.htmlBytes)set('dlwebsz',MB(j.htmlBytes));
+  if(j.apk){var a=document.getElementById('dlapk');if(a)a.setAttribute('href',j.apk)}
+  if(j.html){var w=document.getElementById('dlweb');if(w)w.setAttribute('href',j.html)}
+  var d=new Date();
+  var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  set('dldate',AR(d.getDate())+' '+months[d.getMonth()]+' '+AR(d.getFullYear()));
+ }).catch(function(){set('dlver','V');set('dlapksz','');set('dlwebsz','')});
+})();
+</script>
 </body>
 </html>
