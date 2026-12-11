@@ -8743,8 +8743,8 @@ window.__MEAL501=[[1,"01/01","\u0662\u0663 \u0643\u064a\u0647\u0643","\u0642\u06
    var vv=vt?vt.textContent.replace(/^\u00ab|\u00bb$/g,''):'',rr=vr?vr.textContent:'';
    var txt=qq;
    if(aa)txt+='\n\u0627\u0644\u0625\u062c\u0627\u0628\u0629: '+aa;
-   if(vv)txt+='\n\u00ab'+vv+'\u00bb'+(rr?' ('+rr+')':'');
-   try{if(window.__shCard){window.__shCard(txt,1080);return}}catch(e){}
+   if(vv)txt+='\n\u00ab'+vv+'\u00bb';
+   try{if(window.__shCard){window.__shCard(txt,1080,rr);return}}catch(e){}
    try{share502(vv,rr,aa)}catch(e){}
   };
   g('q501s').onclick=function(){
@@ -12136,7 +12136,7 @@ document.addEventListener('keydown',function(e){try{
   function imgs(){try{var a=[].slice.call(document.querySelectorAll('#h293 img')).filter(function(i){return i.complete&&i.naturalWidth});return a}catch(e){return []}}
   function contain(x,im,bx,by,bs){if(!im)return;var s=bs/im.naturalHeight,w=im.naturalWidth*s,h=bs;if(w>bs){s=bs/im.naturalWidth;w=bs;h=im.naturalHeight*s}x.drawImage(im,bx+(bs-w)/2,by+(bs-h)/2,w,h)}
   function sqLogo(x,im,bx,by,bs,r,z){if(!im)return;z=z||1;var nw=im.naturalWidth,nh=im.naturalHeight,q=Math.min(nw,nh)/z,sx=(nw-q)/2,sy=(nh-q)/2;x.save();rr(x,bx,by,bs,bs,r);x.clip();x.drawImage(im,sx,sy,q,q,bx,by,bs,bs);x.restore();x.save();x.strokeStyle='rgba(255,212,90,.85)';x.lineWidth=Math.max(3,Math.round(bs*0.018));rr(x,bx+1.5,by+1.5,bs-3,bs-3,Math.max(4,r-1));x.stroke();x.restore()}
-  function build(text,H){
+  function build(text,H,ref){
     var W=1080,c=document.createElement('canvas');c.width=W;c.height=H;
     var x=c.getContext('2d');x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
     var F='"Cairo","Tajawal",system-ui,sans-serif';
@@ -12174,22 +12174,28 @@ document.addEventListener('keydown',function(e){try{
     x.fillStyle='#fffaf0';x.font='bold 24px '+F;x.fillText('صلوا من أجل تادرس بهجت',W/2,y+52);
     x.shadowBlur=0;
     x.fillStyle='#d4a017';x.fillRect(W/2-100,y+86,200,5);
-    var top=H>1500?581:430;
-    // الشريط الدهبي تحت — نفسه في المقاسين
-    var qs=Math.max(140,Math.round(Math.min(H*0.13,150))),qy=H-qs-136;var barH=H-(qy-40),barY=H-barH;
+    var stH=Math.round(H*0.079),stY=H-stH-Math.round(H*0.032),stX=Math.round(W*0.055),stW=W-2*stX;
+    var labF=Math.round(H*0.027);
+    var qs=Math.max(120,Math.round(H*0.128));
+    var qy=stY-Math.round(H*0.024)-Math.round(labF*2.7)-qs;
+    var barY=qy-Math.round(H*0.018);
+    var top=Math.round(H*0.235);
     // النص
-    var body=clean(text),maxW=W-190,fs=Math.round(H*0.118),lines=[],lh=0,avail=barY-top-16;
+    var body=clean(text),maxW=W-190,fs=Math.round(H*0.155),lines=[],lh=0,avail=barY-top-16;
+    var refStr=ref?('('+String(ref).replace(/\s+/g,'\u2009 ').trim()+')'):'';
     var qPart=body,aPart='',qi=body.indexOf('؟');
     if(qi>0&&body.length>qi+8){qPart=body.slice(0,qi+1);aPart=body.slice(qi+1).replace(/^\s+/,'')}
-    var afs=0,aLines=[],alh=0;
+    var afs=0,aLines=[],alh=0,rfs=0,rlh=0;
     for(;fs>=26;fs-=2){
       x.font='bold '+fs+'px '+F;lines=[];qPart.split('\n').forEach(function(p){lines=lines.concat(wrap(x,p,maxW))});lh=Math.round(fs*1.55);
       aLines=[];afs=aPart?Math.round(fs*0.72):0;
       if(aPart){x.font='bold '+afs+'px '+F;aPart.split('\n').forEach(function(p){aLines=aLines.concat(wrap(x,p,maxW))});alh=Math.round(afs*1.55)}
-      var tot=lines.length*lh+(aLines.length?alh+Math.round(fs*0.5)+aLines.length*alh:0);
+      rfs=0;rlh=0;
+      if(refStr){rfs=Math.max(20,Math.round(fs*0.60));x.font='bold '+rfs+'px '+F;while(rfs>14&&x.measureText(refStr).width>maxW){rfs-=1;x.font='bold '+rfs+'px '+F}rlh=Math.round(rfs*1.6)}
+      var tot=lines.length*lh+(aLines.length?alh+Math.round(fs*0.5)+aLines.length*alh:0)+(rfs?Math.round(fs*0.42)+rlh:0);
       if(tot<=avail)break
     }
-    var th=lines.length*lh+(aLines.length?Math.round(fs*0.5)+aLines.length*alh:0),ty=Math.round(top+(avail-th)/2+lh/2);
+    var th=lines.length*lh+(aLines.length?Math.round(fs*0.5)+aLines.length*alh:0)+(rfs?Math.round(fs*0.42)+rlh:0),ty=Math.round(top+(avail-th)/2+lh/2);
     var cyv=Math.round(top+avail/2),ryv=Math.max(Math.round(th*0.95),Math.round(fs*2.2)),rxv=Math.round(W*0.66);
     var rg=x.createRadialGradient(W/2,cyv,Math.round(ryv*0.15),W/2,cyv,rxv);
     rg.addColorStop(0,'rgba(6,14,40,.60)');rg.addColorStop(.45,'rgba(6,14,40,.42)');rg.addColorStop(.75,'rgba(6,14,40,.16)');rg.addColorStop(1,'rgba(6,14,40,0)');
@@ -12202,6 +12208,11 @@ document.addEventListener('keydown',function(e){try{
       x.fillStyle='#fff3cf';x.font='bold '+afs+'px '+F;
       aLines.forEach(function(L){x.fillText(L,W/2,ty);ty+=alh});
     }
+    if(rfs){
+      ty+=Math.round(fs*0.42)-alh+rlh;
+      x.fillStyle='#ffe9a3';x.font='bold '+rfs+'px '+F;
+      x.fillText(refStr,W/2,ty);
+    }
     x.shadowBlur=0;
     // الشريط
     // QR صغيرين على الجنبين + سطر «امسح وحمّل» — بدون شريط دهبي
@@ -12211,16 +12222,32 @@ document.addEventListener('keydown',function(e){try{
       x.fillStyle='#0b1f4d';
       for(var r=0;r<QN;r++)for(var cc=0;cc<QN;cc++){if(bits.charCodeAt(r*QN+cc)===49)x.fillRect(dx+cc*mod,dy+r*mod,mod+0.5,mod+0.5)}
     }
-    var qm=60;
+    var qm=Math.round(W*0.055);
     qrDraw(Q1,W-qm-qs,qy,qs);
     qrDraw(Q2,qm,qy,qs);
-    x.fillStyle='#ffffff';x.font='bold '+Math.round(qs*0.21)+'px '+F;
-    x.fillText('حمّل',W-qm-qs/2,qy+qs+Math.round(qs*0.30));
-    x.fillText('أونلاين',qm+qs/2,qy+qs+Math.round(qs*0.30));
+    x.fillStyle='#ffffff';x.font='bold '+labF+'px Tahoma,Arial,sans-serif';
+    x.fillText('للأجهزة الأندرويد',W-qm-qs/2,qy+qs+Math.round(labF*1.75));
+    x.fillText('لأي جهاز',qm+qs/2,qy+qs+Math.round(labF*1.75));
+    // الشريط الدهبي: صليب أخضر + حمل دلوقتي + سهم + اللينك
+    x.fillStyle='#f2c94c';rr(x,stX,stY,stW,stH,Math.round(stH*0.30));x.fill();
+    var cf=Math.round(stH*0.42),cy=stY+Math.round(stH*0.36),f1=Math.round(stH*0.40);
+    x.font='bold '+f1+'px '+F;
+    var t1='حمل دلوقتي',w1=x.measureText(t1).width,gp=Math.round(cf*0.55),aw=Math.round(cf*0.85);
+    var totw=cf+gp+w1+gp+aw,sx=W/2-totw/2;
+    x.fillStyle='#1e9e4a';x.beginPath();x.arc(sx+cf/2,cy,cf*0.52,0,Math.PI*2);x.fill();
+    x.strokeStyle='#ffffff';x.lineWidth=Math.max(3,Math.round(cf*0.16));x.lineCap='round';x.lineJoin='round';
+    x.beginPath();x.moveTo(sx+cf*0.26,cy+cf*0.02);x.lineTo(sx+cf*0.44,cy+cf*0.20);x.lineTo(sx+cf*0.76,cy-cf*0.22);x.stroke();
+    x.fillStyle='#0b1f4d';x.font='bold '+f1+'px '+F;
+    x.fillText(t1,sx+cf+gp+w1/2,cy);
+    var ax=sx+cf+gp+w1+gp+aw/2;
+    x.fillRect(ax-aw*0.13,cy-cf*0.52,aw*0.26,cf*0.34);
+    x.beginPath();x.moveTo(ax-aw*0.42,cy-cf*0.16);x.lineTo(ax+aw*0.42,cy-cf*0.16);x.lineTo(ax,cy+cf*0.40);x.closePath();x.fill();
+    x.fillStyle='#0b1f4d';x.font='bold '+Math.round(stH*0.30)+'px '+F;
+    x.fillText('shabab-el-masih.github.io/dl',W/2,stY+Math.round(stH*0.78));
     window.__shLast={w:W,h:H,lines:lines.length};
     return c;
   }
-  window.__shCard=function(text,H){var c=build(text,H||1080);window.__shCanvas=c;
+  window.__shCard=function(text,H,ref){var c=build(text,H||1080,ref);window.__shCanvas=c;
     c.toBlob(function(b){try{
       var BT=window.AndroidTTS;
       var cap=String(text||'')+'\n\n✝ برنامج شباب المسيح ✝\n'+((window.SITE||'shabab-el-masih.github.io')+'/dl');
@@ -12242,7 +12269,10 @@ document.addEventListener('keydown',function(e){try{
 /* 626b: كل مسارات الشير تعدي على البطاقة الموحّدة */
 (function(){
   function ov(name){try{window[name]=function(t){return window.__shCard(t,1080)}}catch(e){}}
-  ov('__shareImg');ov('shVerse');ov('shDo');
+  ov('__shareImg');ov('shDo');
+  try{window.shVerse=function(t,r){var _x=String(t==null?'':t),_r='';try{if(r)_r=String(r).replace(/\s+/g,' ').trim()}catch(e){}
+   try{var mm=_x.match(/\(([^()]{3,70})\)\s*$/);if(mm){if(!_r)_r=mm[1].replace(/\s+/g,' ').trim();_x=_x.slice(0,mm.index).replace(/\s+$/,'')}}catch(e){}
+   return window.__shCard(_x,1080,_r)}}catch(e){}
 })();
 </script>
 <script id="shmenu621">(function(){
