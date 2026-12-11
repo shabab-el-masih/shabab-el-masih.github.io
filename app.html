@@ -12557,6 +12557,24 @@ setInterval(function(){put();try{var b=document.querySelectorAll('.shAllBtn,.shv
    },200);
   }catch(_){}
  },true);
+}catch(e){}})();</script><style id="soal626">#soal431c button,#soal431c .srow431,#soal431c .srow431 button{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:8px auto!important;float:none!important;text-align:center!important}#soal431c .srow431{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;width:100%!important}#soal431sh,#soal431next,#soal431prev,#soal431cp,#soal431see{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important}</style><script id="shSoal626js">(function(){try{
+ function mk(){
+  var b=null;var bs=document.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++){if((bs[i].textContent||'').replace(/\s+/g,' ').trim()==='شوف الإجابة'){b=bs[i];break}}
+  if(!b)return;
+  var card=b.closest('.cd')||b.parentNode.parentNode;
+  if(!card||card.querySelector('#shSoal626'))return;
+  var q='';var ps=card.querySelectorAll('h3,.sq431,p,div');
+  for(var j=0;j<ps.length;j++){if(ps[j].children.length)continue;var t=(ps[j].textContent||'').replace(/\s+/g,' ').trim();if(t.length>12&&t.length<220){q=t;break}}
+  var btn=document.createElement('button');
+  btn.id='shSoal626';btn.type='button';btn.setAttribute('aria-label','مشاركة السؤال');
+  btn.textContent='↗';
+  btn.style.cssText='position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;background:transparent;border:1.5px solid rgba(212,175,55,.95);color:#0b1f4d;font:900 17px Tahoma,Arial;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5';
+  try{var cs=getComputedStyle(card);if(cs.position==='static')card.style.position='relative'}catch(_){}
+  btn.onclick=function(ev){ev.stopPropagation();try{window.shVerse('',q,{qa:{q:q,a:'',v:''}})}catch(_){try{window.shVerse(q)}catch(__){}}};
+  card.appendChild(btn);
+ }
+ setInterval(mk,1000);document.addEventListener('click',function(){setTimeout(mk,500)},true);
 }catch(e){}})();</script></body><script>(function(){function fit(){[].forEach.call(document.querySelectorAll('#v7 .v7c[data-a=bo] b,#v7 .v7c[data-a=bo] small,#v7 .v7c[data-a=sx] b,#v7 .v7c[data-a=sx] small'),function(e){var p=e.parentElement;if(!p||!p.clientWidth)return;var fs=14;e.style.setProperty('font-size',fs+'px','important');var lim=p.clientWidth-8;while(e.scrollWidth>lim&&fs>10.5){fs-=0.5;e.style.setProperty('font-size',fs+'px','important')}})}
 [200,800,1800,3500].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit)})()</script><script>(function(){function hdr(){var row=document.querySelector('#hfbar #idl>div:first-child');if(!row||!window.CHIMG)return;var tb=row.querySelector('div:not(#v9b)');if(!tb)return;if(!document.getElementById('chimg')){var im=document.createElement('img');im.id='chimg';im.alt='كنيسة الشهداء بأسيوط';im.src=window.CHIMG;row.insertBefore(im,row.firstChild)}
 var k=tb.children;if(k[2]&&!k[2].getAttribute('data-t')){k[2].innerHTML='اجتماعنا كل يوم <span style="color:#f2c94c;font-weight:800">أحد</span> من ٧ لـ ٩ مساءً'.replace('من ٧ لـ ٩ مساءً','<span style="white-space:nowrap">من ٧ لـ ٩ مساءً</span>');k[2].setAttribute('data-t','1')}
