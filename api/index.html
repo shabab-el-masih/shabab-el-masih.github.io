@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API محتوى برنامج شباب المسيح</title>
+<style>
+:root{--navy:#0b1f4d;--ink:#16233d;--mut:#5b6780;--line:#dbe2ef;--bg:#f5f7fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+header{background:var(--navy);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;color:#c8d4ec;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+h2{font-size:20px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:17px;margin:18px 0 6px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:top}
+th{background:#eef2fa;font-weight:700;color:var(--navy)}
+a{color:#1d4ed8}
+pre{direction:ltr;text-align:left;background:#0f172a;color:#e6edf7;border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{background:#fff8e6;border-color:#f2d58a}
+.note ul{margin:8px 0 0;padding-inline-start:20px}
+.sm{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:#eef2fa;color:var(--navy);border-radius:999px;padding:2px 10px;font-size:13px;margin-inline-end:6px}
+details summary{cursor:pointer;color:var(--navy);font-weight:700;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>API محتوى برنامج شباب المسيح</h1>
+  <p>آيات، أقوال، أسئلة، سنكسار، والكتاب المقدس — كملفات JSON ثابتة تقرا منها من أي برنامج تاني.</p>
+  <p class="sm" style="color:#9fb2d6;margin-top:8px">نسخة البرنامج 653 · اتولّد ١٢ ديسمبر ٢٠٢٦</p>
+</header>
+
+<div class="card">
+  <h2>إيه اللي متاح</h2>
+  <p class="sm">كل ملف تحت ده لينك مباشر. تقدر تفتحه في المتصفح أو تقرا منه بكود.</p>
+  <table>
+    <thead><tr><th>الملف</th><th>إيه فيه</th><th>العدد</th></tr></thead>
+    <tbody><tr><td dir="ltr"><a href="v1/days.json">v1/days.json</a></td><td>الـ٣٦٦ يوم: موضوع، صلاة، آية، قول، سؤال، سطر سنكسار</td><td>٣٦٦</td></tr><tr><td dir="ltr"><a href="v1/questions.json">v1/questions.json</a></td><td>الأسئلة لوحدها: سؤال + إجابة + مرجع الآية</td><td>٣٦٦</td></tr><tr><td dir="ltr"><a href="v1/sayings.json">v1/sayings.json</a></td><td>أقوال الآباء: النص بالعامية + النص الفصيح الأصلي</td><td>٣٦٦</td></tr><tr><td dir="ltr"><a href="v1/daily-verses.json">v1/daily-verses.json</a></td><td>آية لكل يوم مع مرجعها</td><td>٣٦٦</td></tr><tr><td dir="ltr"><a href="v1/verses/index.json">v1/verses/index.json</a></td><td>فهرس أسفار الكتاب المقدس</td><td>٧٦ سفر</td></tr><tr><td dir="ltr"><code>v1/verses/{book}.json</code></td><td>سفر واحد كامل (gen.json · psa.json · jhn.json …)</td><td>٣٥٧٩٧ آية</td></tr><tr><td dir="ltr"><a href="v1/synaxarium.json">v1/synaxarium.json</a></td><td>السنكسار اليومي كامل (١٣ شهر قبطي)</td><td>٨٧٢ مدخل</td></tr><tr><td dir="ltr"><code>v1/synaxarium/{month}.json</code></td><td>شهر واحد لوحده — أسرع لو محتاج يوم واحد بس</td><td>١٣ ملف</td></tr><tr><td dir="ltr"><a href="v1/synaxarium-youth.json">v1/synaxarium-youth.json</a></td><td>سنكسار مختصر بأسلوب شبابي (سير وشخصيات)</td><td>٤٠٦</td></tr><tr><td dir="ltr"><a href="v1/meta.json">v1/meta.json</a></td><td>بيانات النسخة والأعداد وروابط كل حاجة</td><td>—</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>مثال لكل نوع</h2>
+  <h3>الأيام</h3>
+  <p class="sm">كل يوم فيه موضوعه وصلاته وآيته وقوله وسؤاله.</p>
+  <pre dir="ltr"><code>fetch(&#x27;v1/days.json&#x27;)
+  .then(r =&gt; r.json())
+  .then(d =&gt; {
+    const day = d.days[0];            // اليوم الأول
+    console.log(day.topic);           // قوّم ضهرك وكمّل
+    console.log(day.verse.ref);       // سفر يشوع ١: ٩
+    console.log(day.question.question);
+  });</code></pre>
+  <h3>الأسئلة</h3>
+  <pre dir="ltr"><code>fetch(&#x27;v1/questions.json&#x27;)
+  .then(r =&gt; r.json())
+  .then(d =&gt; {
+    const q = d.questions[123];       // يوم ١٢٤
+    console.log(q.question, q.answer, q.verse_ref);
+  });</code></pre>
+  <h3>الأقوال</h3>
+  <pre dir="ltr"><code>fetch(&#x27;v1/sayings.json&#x27;)
+  .then(r =&gt; r.json())
+  .then(d =&gt; {
+    const s = d.sayings[0];
+    console.log(s.father, s.text, s.original);
+  });</code></pre>
+  <h3>الكتاب المقدس</h3>
+  <pre dir="ltr"><code>// فهرس الأسفار الأول، بعدين السفر اللي انت عايزه
+const index = await fetch(&#x27;v1/verses/index.json&#x27;).then(r =&gt; r.json());
+const psalm = index.books.find(b =&gt; b.key === &#x27;PSA&#x27;);
+
+const book = await fetch(&#x27;v1/verses/&#x27; + psalm.file + &#x27;.json&#x27;).then(r =&gt; r.json());
+const v23 = book.verses.find(v =&gt; v.ch === 23 &amp;&amp; v.v === 1);
+console.log(book.book.name, v23.text);</code></pre>
+  <h3>السنكسار</h3>
+  <pre dir="ltr"><code>// سنكسار شهر واحد بس (توت مثلاً)
+const month = await fetch(&#x27;v1/synaxarium/tot.json&#x27;).then(r =&gt; r.json());
+const day1 = month.days_data[0];
+console.log(day1.coptic_date);        // ١ توت
+day1.entries.forEach(x =&gt; console.log(x.title));</code></pre>
+</div>
+
+<div class="card note">
+  <h2>ملاحظات لازم تعرفها</h2>
+  <ul>
+    <li><b>مفيش مفاتيح.</b> مفيش تسجيل ولا token. افتح اللينك واقرا.</li>
+    <li><b>مفيش حدود.</b> الملفات ثابتة وبتتقدم زي أي ملف على الموقع.</li>
+    <li><b>المحتوى ثابت.</b> كله متولّد من نسخة 653، ومش بيتغيّر لوحده. لو البرنامج اتحدّث، الـAPI بيتولّد من النسخة الجديدة.</li>
+    <li><b>النصوص زي ما هي.</b> مفيش تعديل في أي آية أو قول أو سؤال، ولا في التشكيل. الأرقام جوه النصوص عربية (١٢٣).</li>
+    <li><b>اللينكات نسبية</b> في الأمثلة (زي <code dir="ltr">v1/days.json</code>) عشان تشتغل على أي استضافة. لو بتقرا من موقع تاني، حطّ عنوان الـAPI كامل قبله.</li>
+    <li><b>CORS مفتوح</b> على الاستضافة الحالية، فتقدر تنادي الملفات من صفحة على دومين تاني.</li>
+    <li><b>الوصف الرسمي</b> للـendpoints في <a href="openapi.json">openapi.json</a> (OpenAPI 3.1) لو عايز تولّد كلاينت منه.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>الكتاب المقدس — الأسفار</h2>
+  <p class="sm">٧٦ سفر، ٣٥٧٩٧ آية، بنفس تقسيم البرنامج. كل سفر في ملف لوحده.</p>
+  <details>
+    <summary>افتح قايمة الأسفار</summary>
+    <table>
+      <thead><tr><th>#</th><th>السفر</th><th>الملف</th><th>إصحاحات</th><th>آيات</th></tr></thead>
+      <tbody><tr><td>١</td><td>تكوين</td><td dir="ltr"><a href="v1/verses/gen.json">gen.json</a></td><td>٥٠</td><td>١٥٣٣</td></tr><tr><td>٢</td><td>خروج</td><td dir="ltr"><a href="v1/verses/exo.json">exo.json</a></td><td>٤٠</td><td>١٢١٣</td></tr><tr><td>٣</td><td>اَللَّاوِيِّينَ</td><td dir="ltr"><a href="v1/verses/lev.json">lev.json</a></td><td>٢٧</td><td>٨٥٩</td></tr><tr><td>٤</td><td>عدد</td><td dir="ltr"><a href="v1/verses/num.json">num.json</a></td><td>٣٦</td><td>١٢٨٨</td></tr><tr><td>٥</td><td>تثنية</td><td dir="ltr"><a href="v1/verses/deu.json">deu.json</a></td><td>٣٤</td><td>٩٥٩</td></tr><tr><td>٦</td><td>يشوع</td><td dir="ltr"><a href="v1/verses/jos.json">jos.json</a></td><td>٢٤</td><td>٦٥٨</td></tr><tr><td>٧</td><td>اَلْقُضَاة</td><td dir="ltr"><a href="v1/verses/jdg.json">jdg.json</a></td><td>٢١</td><td>٦١٨</td></tr><tr><td>٨</td><td>رَاعُوث</td><td dir="ltr"><a href="v1/verses/rut.json">rut.json</a></td><td>٤</td><td>٨٥</td></tr><tr><td>٩</td><td>صَمُوئِيلَ ٱلْأَوَّلُ</td><td dir="ltr"><a href="v1/verses/1sa.json">1sa.json</a></td><td>٣١</td><td>٨١٠</td></tr><tr><td>١٠</td><td>صَمُوئِيلَ ٱلثَّانِي</td><td dir="ltr"><a href="v1/verses/2sa.json">2sa.json</a></td><td>٢٤</td><td>٦٩٥</td></tr><tr><td>١١</td><td>اَلْمُلُوكِ ٱلْأَوَّلُ</td><td dir="ltr"><a href="v1/verses/1ki.json">1ki.json</a></td><td>٢٢</td><td>٨١٦</td></tr><tr><td>١٢</td><td>اَلْمُلُوكِ ٱلثَّانِي</td><td dir="ltr"><a href="v1/verses/2ki.json">2ki.json</a></td><td>٢٥</td><td>٧١٩</td></tr><tr><td>١٣</td><td>أَخْبَارِ ٱلْأَيَّامِ ٱلْأَوَّلُ</td><td dir="ltr"><a href="v1/verses/1ch.json">1ch.json</a></td><td>٢٩</td><td>٩٤٢</td></tr><tr><td>١٤</td><td>أَخْبَارِ ٱلْأَيَّامِ ٱلثَّانِي</td><td dir="ltr"><a href="v1/verses/2ch.json">2ch.json</a></td><td>٣٦</td><td>٨٢٢</td></tr><tr><td>١٥</td><td>عَزْرَا</td><td dir="ltr"><a href="v1/verses/ezr.json">ezr.json</a></td><td>١٠</td><td>٢٨٠</td></tr><tr><td>١٦</td><td>نحميا</td><td dir="ltr"><a href="v1/verses/neh.json">neh.json</a></td><td>١٣</td><td>٤٠٦</td></tr><tr><td>١٧</td><td>أَسْتِير</td><td dir="ltr"><a href="v1/verses/est.json">est.json</a></td><td>١٠</td><td>١٦٧</td></tr><tr><td>١٨</td><td>أيوب</td><td dir="ltr"><a href="v1/verses/job.json">job.json</a></td><td>٤٢</td><td>١٠٧٠</td></tr><tr><td>١٩</td><td>مزمور</td><td dir="ltr"><a href="v1/verses/psa.json">psa.json</a></td><td>١٥٠</td><td>٢٤٦١</td></tr><tr><td>٢٠</td><td>أمثال</td><td dir="ltr"><a href="v1/verses/pro.json">pro.json</a></td><td>٣١</td><td>٩١٥</td></tr><tr><td>٢١</td><td>جامعة</td><td dir="ltr"><a href="v1/verses/ecc.json">ecc.json</a></td><td>١٢</td><td>٢٢٢</td></tr><tr><td>٢٢</td><td>نَشِيدُ ٱلْأَنْشَادِ</td><td dir="ltr"><a href="v1/verses/sng.json">sng.json</a></td><td>٨</td><td>١١٧</td></tr><tr><td>٢٣</td><td>إشعياء</td><td dir="ltr"><a href="v1/verses/isa.json">isa.json</a></td><td>٦٦</td><td>١٢٩٢</td></tr><tr><td>٢٤</td><td>إرميا</td><td dir="ltr"><a href="v1/verses/jer.json">jer.json</a></td><td>٥٢</td><td>١٣٦٤</td></tr><tr><td>٢٥</td><td>مراثي</td><td dir="ltr"><a href="v1/verses/lam.json">lam.json</a></td><td>٥</td><td>١٥٤</td></tr><tr><td>٢٦</td><td>حزقيال</td><td dir="ltr"><a href="v1/verses/ezk.json">ezk.json</a></td><td>٤٨</td><td>١٢٧٣</td></tr><tr><td>٢٧</td><td>دانيال</td><td dir="ltr"><a href="v1/verses/dan.json">dan.json</a></td><td>١٢</td><td>٣٥٧</td></tr><tr><td>٢٨</td><td>هُوشَع</td><td dir="ltr"><a href="v1/verses/hos.json">hos.json</a></td><td>١٤</td><td>١٩٧</td></tr><tr><td>٢٩</td><td>يُوئِيل</td><td dir="ltr"><a href="v1/verses/jol.json">jol.json</a></td><td>٣</td><td>٧٣</td></tr><tr><td>٣٠</td><td>عَامُوس</td><td dir="ltr"><a href="v1/verses/amo.json">amo.json</a></td><td>٩</td><td>١٤٦</td></tr><tr><td>٣١</td><td>عُوبَدْيَا</td><td dir="ltr"><a href="v1/verses/oba.json">oba.json</a></td><td>١</td><td>٢١</td></tr><tr><td>٣٢</td><td>يُونَان</td><td dir="ltr"><a href="v1/verses/jon.json">jon.json</a></td><td>٤</td><td>٤٨</td></tr><tr><td>٣٣</td><td>ميخا</td><td dir="ltr"><a href="v1/verses/mic.json">mic.json</a></td><td>٧</td><td>١٠٥</td></tr><tr><td>٣٤</td><td>نَاحُوم</td><td dir="ltr"><a href="v1/verses/nam.json">nam.json</a></td><td>٣</td><td>٤٧</td></tr><tr><td>٣٥</td><td>حبقوق</td><td dir="ltr"><a href="v1/verses/hab.json">hab.json</a></td><td>٣</td><td>٥٦</td></tr><tr><td>٣٦</td><td>صَفَنْيَا</td><td dir="ltr"><a href="v1/verses/zep.json">zep.json</a></td><td>٣</td><td>٥٣</td></tr><tr><td>٣٧</td><td>حَجَّي</td><td dir="ltr"><a href="v1/verses/hag.json">hag.json</a></td><td>٢</td><td>٣٨</td></tr><tr><td>٣٨</td><td>زَكَريَّا</td><td dir="ltr"><a href="v1/verses/zec.json">zec.json</a></td><td>١٤</td><td>٢١١</td></tr><tr><td>٣٩</td><td>مَلَاخِي</td><td dir="ltr"><a href="v1/verses/mal.json">mal.json</a></td><td>٤</td><td>٥٥</td></tr><tr><td>٤٠</td><td>متى</td><td dir="ltr"><a href="v1/verses/mat.json">mat.json</a></td><td>٢٨</td><td>١٠٧١</td></tr><tr><td>٤١</td><td>مرقس</td><td dir="ltr"><a href="v1/verses/mrk.json">mrk.json</a></td><td>١٦</td><td>٦٧٨</td></tr><tr><td>٤٢</td><td>لوقا</td><td dir="ltr"><a href="v1/verses/luk.json">luk.json</a></td><td>٢٤</td><td>١١٥١</td></tr><tr><td>٤٣</td><td>يوحنا</td><td dir="ltr"><a href="v1/verses/jhn.json">jhn.json</a></td><td>٢١</td><td>٨٧٩</td></tr><tr><td>٤٤</td><td>أَعْمَالُ ٱلرُّسُلِ</td><td dir="ltr"><a href="v1/verses/act.json">act.json</a></td><td>٢٨</td><td>١٠٠٧</td></tr><tr><td>٤٥</td><td>رومية</td><td dir="ltr"><a href="v1/verses/rom.json">rom.json</a></td><td>١٦</td><td>٤٣٣</td></tr><tr><td>٤٦</td><td>١ كورنثوس</td><td dir="ltr"><a href="v1/verses/1co.json">1co.json</a></td><td>١٦</td><td>٤٣٧</td></tr><tr><td>٤٧</td><td>٢ كورنثوس</td><td dir="ltr"><a href="v1/verses/2co.json">2co.json</a></td><td>١٣</td><td>٢٥٧</td></tr><tr><td>٤٨</td><td>غلاطية</td><td dir="ltr"><a href="v1/verses/gal.json">gal.json</a></td><td>٦</td><td>١٤٩</td></tr><tr><td>٤٩</td><td>أفسس</td><td dir="ltr"><a href="v1/verses/eph.json">eph.json</a></td><td>٦</td><td>١٥٥</td></tr><tr><td>٥٠</td><td>فيلبي</td><td dir="ltr"><a href="v1/verses/php.json">php.json</a></td><td>٤</td><td>١٠٤</td></tr><tr><td>٥١</td><td>كولوسي</td><td dir="ltr"><a href="v1/verses/col.json">col.json</a></td><td>٤</td><td>٩٥</td></tr><tr><td>٥٢</td><td>١ تسالونيكي</td><td dir="ltr"><a href="v1/verses/1th.json">1th.json</a></td><td>٥</td><td>٨٩</td></tr><tr><td>٥٣</td><td>رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلثَّانِيةُ إِلَى أَهْلِ تَسَالُونِيكِي</td><td dir="ltr"><a href="v1/verses/2th.json">2th.json</a></td><td>٣</td><td>٤٧</td></tr><tr><td>٥٤</td><td>١ تيموثاوس</td><td dir="ltr"><a href="v1/verses/1ti.json">1ti.json</a></td><td>٦</td><td>١١٤</td></tr><tr><td>٥٥</td><td>٢ تيموثاوس</td><td dir="ltr"><a href="v1/verses/2ti.json">2ti.json</a></td><td>٤</td><td>٨٣</td></tr><tr><td>٥٦</td><td>رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى تِيطُسَ</td><td dir="ltr"><a href="v1/verses/tit.json">tit.json</a></td><td>٣</td><td>٤٦</td></tr><tr><td>٥٧</td><td>رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى فِلِيمُونَ</td><td dir="ltr"><a href="v1/verses/phm.json">phm.json</a></td><td>١</td><td>٢٥</td></tr><tr><td>٥٨</td><td>عبرانيين</td><td dir="ltr"><a href="v1/verses/heb.json">heb.json</a></td><td>١٣</td><td>٣٠٣</td></tr><tr><td>٥٩</td><td>يعقوب</td><td dir="ltr"><a href="v1/verses/jas.json">jas.json</a></td><td>٥</td><td>١٠٨</td></tr><tr><td>٦٠</td><td>١ بطرس</td><td dir="ltr"><a href="v1/verses/1pe.json">1pe.json</a></td><td>٥</td><td>١٠٥</td></tr><tr><td>٦١</td><td>رِسَالَةُ بُطْرُسَ ٱلرَّسُولِ ٱلثَّانِيَةُ</td><td dir="ltr"><a href="v1/verses/2pe.json">2pe.json</a></td><td>٣</td><td>٦١</td></tr><tr><td>٦٢</td><td>١ يوحنا</td><td dir="ltr"><a href="v1/verses/1jn.json">1jn.json</a></td><td>٥</td><td>١٠٥</td></tr><tr><td>٦٣</td><td>رِسَالَةُ يُوحَنَّا ٱلرَّسُولِ ٱلثَّانِيَةُ</td><td dir="ltr"><a href="v1/verses/2jn.json">2jn.json</a></td><td>١</td><td>١٣</td></tr><tr><td>٦٤</td><td>٣ يوحنا</td><td dir="ltr"><a href="v1/verses/3jn.json">3jn.json</a></td><td>١</td><td>١٥</td></tr><tr><td>٦٥</td><td>يهوذا</td><td dir="ltr"><a href="v1/verses/jud.json">jud.json</a></td><td>١</td><td>٢٥</td></tr><tr><td>٦٦</td><td>رؤيا</td><td dir="ltr"><a href="v1/verses/rev.json">rev.json</a></td><td>٢٢</td><td>٤٠٤</td></tr><tr><td>٦٧</td><td>طوبيت</td><td dir="ltr"><a href="v1/verses/tob.json">tob.json</a></td><td>١٤</td><td>٢٩٧</td></tr><tr><td>٦٨</td><td>يهوديت</td><td dir="ltr"><a href="v1/verses/jdt.json">jdt.json</a></td><td>١٦</td><td>٣٤٦</td></tr><tr><td>٦٩</td><td>تتمة أستير</td><td dir="ltr"><a href="v1/verses/esg.json">esg.json</a></td><td>١٦</td><td>١١١</td></tr><tr><td>٧٠</td><td>سفر الحكمة</td><td dir="ltr"><a href="v1/verses/wis.json">wis.json</a></td><td>١٩</td><td>٤٣٩</td></tr><tr><td>٧١</td><td>يشوع بن سيراخ</td><td dir="ltr"><a href="v1/verses/sir.json">sir.json</a></td><td>٥١</td><td>١٥٩٠</td></tr><tr><td>٧٢</td><td>باروخ</td><td dir="ltr"><a href="v1/verses/bar.json">bar.json</a></td><td>٦</td><td>٢٠٩</td></tr><tr><td>٧٣</td><td>تتمة دانيال</td><td dir="ltr"><a href="v1/verses/dag.json">dag.json</a></td><td>١٤</td><td>٢٠٦</td></tr><tr><td>٧٤</td><td>المزمور ١٥١</td><td dir="ltr"><a href="v1/verses/ps2.json">ps2.json</a></td><td>١</td><td>٨</td></tr><tr><td>٧٥</td><td>المكابيين الأول</td><td dir="ltr"><a href="v1/verses/1ma.json">1ma.json</a></td><td>١٦</td><td>٩٢٩</td></tr><tr><td>٧٦</td><td>المكابيين الثاني</td><td dir="ltr"><a href="v1/verses/2ma.json">2ma.json</a></td><td>١٥</td><td>٥٥٨</td></tr></tbody>
+    </table>
+  </details>
+</div>
+
+<div class="card">
+  <h2>السنكسار — الشهور</h2>
+  <p class="sm">١٣ شهر قبطي. الملف الكامل موجود، وكل شهر كمان لوحده.</p>
+  <table>
+    <thead><tr><th>#</th><th>الشهر</th><th>الملف</th><th>أيام</th><th>مداخل</th></tr></thead>
+    <tbody><tr><td>١</td><td>توت</td><td dir="ltr"><a href="v1/synaxarium/tot.json">tot.json</a></td><td>٣٠</td><td>٧٨</td></tr><tr><td>٢</td><td>بابه</td><td dir="ltr"><a href="v1/synaxarium/baba.json">baba.json</a></td><td>٣٠</td><td>٥٥</td></tr><tr><td>٣</td><td>هاتور</td><td dir="ltr"><a href="v1/synaxarium/hatour.json">hatour.json</a></td><td>٣٠</td><td>٨٩</td></tr><tr><td>٤</td><td>كيهك</td><td dir="ltr"><a href="v1/synaxarium/kiahk.json">kiahk.json</a></td><td>٣٠</td><td>٩٥</td></tr><tr><td>٥</td><td>طوبة</td><td dir="ltr"><a href="v1/synaxarium/touba.json">touba.json</a></td><td>٣٠</td><td>٩٠</td></tr><tr><td>٦</td><td>أمشير</td><td dir="ltr"><a href="v1/synaxarium/amshir.json">amshir.json</a></td><td>٣٠</td><td>٦٥</td></tr><tr><td>٧</td><td>برمهات</td><td dir="ltr"><a href="v1/synaxarium/baramhat.json">baramhat.json</a></td><td>٣٠</td><td>٧٥</td></tr><tr><td>٨</td><td>برمودة</td><td dir="ltr"><a href="v1/synaxarium/baramouda.json">baramouda.json</a></td><td>٣٠</td><td>٦٤</td></tr><tr><td>٩</td><td>بشنس</td><td dir="ltr"><a href="v1/synaxarium/bashans.json">bashans.json</a></td><td>٣٠</td><td>٦٢</td></tr><tr><td>١٠</td><td>بؤونة</td><td dir="ltr"><a href="v1/synaxarium/baouna.json">baouna.json</a></td><td>٣٠</td><td>٦٩</td></tr><tr><td>١١</td><td>أبيب</td><td dir="ltr"><a href="v1/synaxarium/abib.json">abib.json</a></td><td>٣٠</td><td>٦٨</td></tr><tr><td>١٢</td><td>مسرى</td><td dir="ltr"><a href="v1/synaxarium/misra.json">misra.json</a></td><td>٣٠</td><td>٤٩</td></tr><tr><td>١٣</td><td>النسيء</td><td dir="ltr"><a href="v1/synaxarium/nasi.json">nasi.json</a></td><td>٦</td><td>١٣</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <p class="sm">المحتوى من برنامج شباب المسيح — كنيسة الشهداء بأسيوط. الاستخدام حر في الخدمة.</p>
+</div>
+</div>
+</body>
+</html>

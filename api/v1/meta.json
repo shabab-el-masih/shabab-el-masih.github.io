@@ -1,0 +1,54 @@
+{
+ "api": "v1",
+ "app": "برنامج شباب المسيح — كنيسة الشهداء بأسيوط",
+ "app_version": "653",
+ "source": "https://shabab-masih-app.pages.dev/app.html",
+ "generated_at": "2026-12-12T18:41:51+02:00",
+ "counts": {
+  "days": 366,
+  "questions": 366,
+  "sayings": 366,
+  "daily_verses": 366,
+  "bible_books": 76,
+  "bible_verses": 35797,
+  "synaxarium_entries": 872,
+  "synaxarium_days": 366,
+  "synaxarium_youth": 406
+ },
+ "endpoints": {
+  "meta": "v1/meta.json",
+  "days": "v1/days.json",
+  "questions": "v1/questions.json",
+  "sayings": "v1/sayings.json",
+  "daily_verses": "v1/daily-verses.json",
+  "synaxarium": "v1/synaxarium.json",
+  "synaxarium_youth": "v1/synaxarium-youth.json",
+  "bible_index": "v1/verses/index.json",
+  "bible_book": "v1/verses/{book}.json",
+  "synaxarium_index": "v1/synaxarium/index.json",
+  "synaxarium_month": "v1/synaxarium/{month}.json"
+ },
+ "notes": [
+  "المحتوى ثابت (ملفات JSON)، مفيش مفاتيح ومفيش حدود.",
+  "أرقام الأيام ١..٣٦٦ بترتيب البرنامج نفسه.",
+  "تاريخ اليوم (date) بصيغة يوم/شهر DD/MM زي البرنامج، والسنكسار بيومه وشهره القبطي.",
+  "قول كل يوم (saying) جاي من مصفوفة الأقوال الرسمية ٣٦٦ قول بنفس رقم اليوم — زي ما البرنامج بيعرضه في «واجبك النهارده».",
+  "الأسفار بمفاتيح لاتينية صغيرة: gen.json, psa.json, 1co.json …",
+  "نص الكتاب المقدس كامل (٧٦ سفر) بنفس تقسيم البرنامج."
+ ],
+ "synaxarium_month_keys": [
+  "tot",
+  "baba",
+  "hatour",
+  "kiahk",
+  "touba",
+  "amshir",
+  "baramhat",
+  "baramouda",
+  "bashans",
+  "baouna",
+  "abib",
+  "misra",
+  "nasi"
+ ]
+}

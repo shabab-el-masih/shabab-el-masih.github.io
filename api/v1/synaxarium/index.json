@@ -1,0 +1,99 @@
+{
+ "api": "v1",
+ "app_version": "653",
+ "count": 13,
+ "note": "كل شهر قبطي في ملف لوحده. الشهر الواحد حوالي ١٣٠ كيلو، وده أسرع من تحميل السنكسار كله.",
+ "months": [
+  {
+   "month": 1,
+   "name": "توت",
+   "file": "tot",
+   "days": 30,
+   "entries": 78
+  },
+  {
+   "month": 2,
+   "name": "بابه",
+   "file": "baba",
+   "days": 30,
+   "entries": 55
+  },
+  {
+   "month": 3,
+   "name": "هاتور",
+   "file": "hatour",
+   "days": 30,
+   "entries": 89
+  },
+  {
+   "month": 4,
+   "name": "كيهك",
+   "file": "kiahk",
+   "days": 30,
+   "entries": 95
+  },
+  {
+   "month": 5,
+   "name": "طوبة",
+   "file": "touba",
+   "days": 30,
+   "entries": 90
+  },
+  {
+   "month": 6,
+   "name": "أمشير",
+   "file": "amshir",
+   "days": 30,
+   "entries": 65
+  },
+  {
+   "month": 7,
+   "name": "برمهات",
+   "file": "baramhat",
+   "days": 30,
+   "entries": 75
+  },
+  {
+   "month": 8,
+   "name": "برمودة",
+   "file": "baramouda",
+   "days": 30,
+   "entries": 64
+  },
+  {
+   "month": 9,
+   "name": "بشنس",
+   "file": "bashans",
+   "days": 30,
+   "entries": 62
+  },
+  {
+   "month": 10,
+   "name": "بؤونة",
+   "file": "baouna",
+   "days": 30,
+   "entries": 69
+  },
+  {
+   "month": 11,
+   "name": "أبيب",
+   "file": "abib",
+   "days": 30,
+   "entries": 68
+  },
+  {
+   "month": 12,
+   "name": "مسرى",
+   "file": "misra",
+   "days": 30,
+   "entries": 49
+  },
+  {
+   "month": 13,
+   "name": "النسيء",
+   "file": "nasi",
+   "days": 6,
+   "entries": 13
+  }
+ ]
+}

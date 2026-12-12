@@ -1,0 +1,578 @@
+{
+ "api": "v1",
+ "app_version": "653",
+ "count": 76,
+ "verses": 35797,
+ "books": [
+  {
+   "key": "GEN",
+   "file": "gen",
+   "name": "اَلتَّكْوِينُ",
+   "name_plain": "تكوين",
+   "chapters": 50,
+   "verses": 1533
+  },
+  {
+   "key": "EXO",
+   "file": "exo",
+   "name": "اَلْخُرُوجُ",
+   "name_plain": "خروج",
+   "chapters": 40,
+   "verses": 1213
+  },
+  {
+   "key": "LEV",
+   "file": "lev",
+   "name": "اَللَّاوِيِّينَ",
+   "chapters": 27,
+   "verses": 859
+  },
+  {
+   "key": "NUM",
+   "file": "num",
+   "name": "اَلْعَدَد",
+   "name_plain": "عدد",
+   "chapters": 36,
+   "verses": 1288
+  },
+  {
+   "key": "DEU",
+   "file": "deu",
+   "name": "اَلتَّثْنِيَة",
+   "name_plain": "تثنية",
+   "chapters": 34,
+   "verses": 959
+  },
+  {
+   "key": "JOS",
+   "file": "jos",
+   "name": "يَشُوع",
+   "name_plain": "يشوع",
+   "chapters": 24,
+   "verses": 658
+  },
+  {
+   "key": "JDG",
+   "file": "jdg",
+   "name": "اَلْقُضَاة",
+   "chapters": 21,
+   "verses": 618
+  },
+  {
+   "key": "RUT",
+   "file": "rut",
+   "name": "رَاعُوث",
+   "chapters": 4,
+   "verses": 85
+  },
+  {
+   "key": "1SA",
+   "file": "1sa",
+   "name": "صَمُوئِيلَ ٱلْأَوَّلُ",
+   "chapters": 31,
+   "verses": 810
+  },
+  {
+   "key": "2SA",
+   "file": "2sa",
+   "name": "صَمُوئِيلَ ٱلثَّانِي",
+   "chapters": 24,
+   "verses": 695
+  },
+  {
+   "key": "1KI",
+   "file": "1ki",
+   "name": "اَلْمُلُوكِ ٱلْأَوَّلُ",
+   "chapters": 22,
+   "verses": 816
+  },
+  {
+   "key": "2KI",
+   "file": "2ki",
+   "name": "اَلْمُلُوكِ ٱلثَّانِي",
+   "chapters": 25,
+   "verses": 719
+  },
+  {
+   "key": "1CH",
+   "file": "1ch",
+   "name": "أَخْبَارِ ٱلْأَيَّامِ ٱلْأَوَّلُ",
+   "chapters": 29,
+   "verses": 942
+  },
+  {
+   "key": "2CH",
+   "file": "2ch",
+   "name": "أَخْبَارِ ٱلْأَيَّامِ ٱلثَّانِي",
+   "chapters": 36,
+   "verses": 822
+  },
+  {
+   "key": "EZR",
+   "file": "ezr",
+   "name": "عَزْرَا",
+   "chapters": 10,
+   "verses": 280
+  },
+  {
+   "key": "NEH",
+   "file": "neh",
+   "name": "نَحَمْيَا",
+   "name_plain": "نحميا",
+   "chapters": 13,
+   "verses": 406
+  },
+  {
+   "key": "EST",
+   "file": "est",
+   "name": "أَسْتِير",
+   "chapters": 10,
+   "verses": 167
+  },
+  {
+   "key": "JOB",
+   "file": "job",
+   "name": "أَيُّوبَ",
+   "name_plain": "أيوب",
+   "chapters": 42,
+   "verses": 1070
+  },
+  {
+   "key": "PSA",
+   "file": "psa",
+   "name": "اَلْمَزَامِيرُ",
+   "name_plain": "مزمور",
+   "chapters": 150,
+   "verses": 2461
+  },
+  {
+   "key": "PRO",
+   "file": "pro",
+   "name": "أَمْثَالٌ",
+   "name_plain": "أمثال",
+   "chapters": 31,
+   "verses": 915
+  },
+  {
+   "key": "ECC",
+   "file": "ecc",
+   "name": "اَلْجَامِعَةِ",
+   "name_plain": "جامعة",
+   "chapters": 12,
+   "verses": 222
+  },
+  {
+   "key": "SNG",
+   "file": "sng",
+   "name": "نَشِيدُ ٱلْأَنْشَادِ",
+   "chapters": 8,
+   "verses": 117
+  },
+  {
+   "key": "ISA",
+   "file": "isa",
+   "name": "إِشَعْيَاءَ",
+   "name_plain": "إشعياء",
+   "chapters": 66,
+   "verses": 1292
+  },
+  {
+   "key": "JER",
+   "file": "jer",
+   "name": "إِرْمِيَا",
+   "name_plain": "إرميا",
+   "chapters": 52,
+   "verses": 1364
+  },
+  {
+   "key": "LAM",
+   "file": "lam",
+   "name": "مَرَاثِي إِرْمِيَا",
+   "name_plain": "مراثي",
+   "chapters": 5,
+   "verses": 154
+  },
+  {
+   "key": "EZK",
+   "file": "ezk",
+   "name": "حِزْقِيَال",
+   "name_plain": "حزقيال",
+   "chapters": 48,
+   "verses": 1273
+  },
+  {
+   "key": "DAN",
+   "file": "dan",
+   "name": "دَانِيآل",
+   "name_plain": "دانيال",
+   "chapters": 12,
+   "verses": 357
+  },
+  {
+   "key": "HOS",
+   "file": "hos",
+   "name": "هُوشَع",
+   "chapters": 14,
+   "verses": 197
+  },
+  {
+   "key": "JOL",
+   "file": "jol",
+   "name": "يُوئِيل",
+   "chapters": 3,
+   "verses": 73
+  },
+  {
+   "key": "AMO",
+   "file": "amo",
+   "name": "عَامُوس",
+   "chapters": 9,
+   "verses": 146
+  },
+  {
+   "key": "OBA",
+   "file": "oba",
+   "name": "عُوبَدْيَا",
+   "chapters": 1,
+   "verses": 21
+  },
+  {
+   "key": "JON",
+   "file": "jon",
+   "name": "يُونَان",
+   "chapters": 4,
+   "verses": 48
+  },
+  {
+   "key": "MIC",
+   "file": "mic",
+   "name": "مِيخَا",
+   "name_plain": "ميخا",
+   "chapters": 7,
+   "verses": 105
+  },
+  {
+   "key": "NAM",
+   "file": "nam",
+   "name": "نَاحُوم",
+   "chapters": 3,
+   "verses": 47
+  },
+  {
+   "key": "HAB",
+   "file": "hab",
+   "name": "حَبَقُّوق",
+   "name_plain": "حبقوق",
+   "chapters": 3,
+   "verses": 56
+  },
+  {
+   "key": "ZEP",
+   "file": "zep",
+   "name": "صَفَنْيَا",
+   "chapters": 3,
+   "verses": 53
+  },
+  {
+   "key": "HAG",
+   "file": "hag",
+   "name": "حَجَّي",
+   "chapters": 2,
+   "verses": 38
+  },
+  {
+   "key": "ZEC",
+   "file": "zec",
+   "name": "زَكَريَّا",
+   "chapters": 14,
+   "verses": 211
+  },
+  {
+   "key": "MAL",
+   "file": "mal",
+   "name": "مَلَاخِي",
+   "chapters": 4,
+   "verses": 55
+  },
+  {
+   "key": "MAT",
+   "file": "mat",
+   "name": "إِنْجِيلُ مَتَّى",
+   "name_plain": "متى",
+   "chapters": 28,
+   "verses": 1071
+  },
+  {
+   "key": "MRK",
+   "file": "mrk",
+   "name": "إِنْجِيلُ مَرْقُسَ",
+   "name_plain": "مرقس",
+   "chapters": 16,
+   "verses": 678
+  },
+  {
+   "key": "LUK",
+   "file": "luk",
+   "name": "إِنْجِيلُ لُوقَا",
+   "name_plain": "لوقا",
+   "chapters": 24,
+   "verses": 1151
+  },
+  {
+   "key": "JHN",
+   "file": "jhn",
+   "name": "إِنْجِيلُ يُوحَنَّا",
+   "name_plain": "يوحنا",
+   "chapters": 21,
+   "verses": 879
+  },
+  {
+   "key": "ACT",
+   "file": "act",
+   "name": "أَعْمَالُ ٱلرُّسُلِ",
+   "chapters": 28,
+   "verses": 1007
+  },
+  {
+   "key": "ROM",
+   "file": "rom",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى أَهْلِ رُومِيَةَ",
+   "name_plain": "رومية",
+   "chapters": 16,
+   "verses": 433
+  },
+  {
+   "key": "1CO",
+   "file": "1co",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلأُولَى إِلَى أَهْلِ كُورِنْثُوسَ",
+   "name_plain": "١ كورنثوس",
+   "chapters": 16,
+   "verses": 437
+  },
+  {
+   "key": "2CO",
+   "file": "2co",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلثَّانِيةُ إِلَى أَهْلِ كُورِنْثُوسَ",
+   "name_plain": "٢ كورنثوس",
+   "chapters": 13,
+   "verses": 257
+  },
+  {
+   "key": "GAL",
+   "file": "gal",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى أَهْلِ غَلَاطِيَّةَ",
+   "name_plain": "غلاطية",
+   "chapters": 6,
+   "verses": 149
+  },
+  {
+   "key": "EPH",
+   "file": "eph",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى أَهْلِ أَفَسُسَ",
+   "name_plain": "أفسس",
+   "chapters": 6,
+   "verses": 155
+  },
+  {
+   "key": "PHP",
+   "file": "php",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى أَهْلِ فِيلِبِّي",
+   "name_plain": "فيلبي",
+   "chapters": 4,
+   "verses": 104
+  },
+  {
+   "key": "COL",
+   "file": "col",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى أَهْلِ كُولُوسِّي",
+   "name_plain": "كولوسي",
+   "chapters": 4,
+   "verses": 95
+  },
+  {
+   "key": "1TH",
+   "file": "1th",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلأُولَى إِلَى أَهْلِ تَسَالُونِيكِي",
+   "name_plain": "١ تسالونيكي",
+   "chapters": 5,
+   "verses": 89
+  },
+  {
+   "key": "2TH",
+   "file": "2th",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلثَّانِيةُ إِلَى أَهْلِ تَسَالُونِيكِي",
+   "chapters": 3,
+   "verses": 47
+  },
+  {
+   "key": "1TI",
+   "file": "1ti",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلْأُولَى إِلَى تِيمُوثَاوُسَ",
+   "name_plain": "١ تيموثاوس",
+   "chapters": 6,
+   "verses": 114
+  },
+  {
+   "key": "2TI",
+   "file": "2ti",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ ٱلثَّانِيةُ إِلَى تِيمُوثَاوُسَ",
+   "name_plain": "٢ تيموثاوس",
+   "chapters": 4,
+   "verses": 83
+  },
+  {
+   "key": "TIT",
+   "file": "tit",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى تِيطُسَ",
+   "chapters": 3,
+   "verses": 46
+  },
+  {
+   "key": "PHM",
+   "file": "phm",
+   "name": "رِسَالَةُ بُولُسَ ٱلرَّسُولِ إِلَى فِلِيمُونَ",
+   "chapters": 1,
+   "verses": 25
+  },
+  {
+   "key": "HEB",
+   "file": "heb",
+   "name": "اَلرِّسَالَةُ إِلَى ٱلْعِبْرَانِيِّينَ",
+   "name_plain": "عبرانيين",
+   "chapters": 13,
+   "verses": 303
+  },
+  {
+   "key": "JAS",
+   "file": "jas",
+   "name": "رِسَالَةُ يَعْقُوبَ",
+   "name_plain": "يعقوب",
+   "chapters": 5,
+   "verses": 108
+  },
+  {
+   "key": "1PE",
+   "file": "1pe",
+   "name": "رِسَالَةُ بُطْرُسَ ٱلرَّسُولِ ٱلْأُولَى",
+   "name_plain": "١ بطرس",
+   "chapters": 5,
+   "verses": 105
+  },
+  {
+   "key": "2PE",
+   "file": "2pe",
+   "name": "رِسَالَةُ بُطْرُسَ ٱلرَّسُولِ ٱلثَّانِيَةُ",
+   "chapters": 3,
+   "verses": 61
+  },
+  {
+   "key": "1JN",
+   "file": "1jn",
+   "name": "رِسَالَةُ يُوحَنَّا ٱلرَّسُولِ ٱلْأُولَى",
+   "name_plain": "١ يوحنا",
+   "chapters": 5,
+   "verses": 105
+  },
+  {
+   "key": "2JN",
+   "file": "2jn",
+   "name": "رِسَالَةُ يُوحَنَّا ٱلرَّسُولِ ٱلثَّانِيَةُ",
+   "chapters": 1,
+   "verses": 13
+  },
+  {
+   "key": "3JN",
+   "file": "3jn",
+   "name": "رِسَالَةُ يُوحَنَّا ٱلرَّسُولِ ٱلثَّالِثَةُ",
+   "name_plain": "٣ يوحنا",
+   "chapters": 1,
+   "verses": 15
+  },
+  {
+   "key": "JUD",
+   "file": "jud",
+   "name": "رِسَالَةُ يَهُوذَا",
+   "name_plain": "يهوذا",
+   "chapters": 1,
+   "verses": 25
+  },
+  {
+   "key": "REV",
+   "file": "rev",
+   "name": "رُؤْيَا يُوحَنَّا ٱللَّاهُوتِيِّ",
+   "name_plain": "رؤيا",
+   "chapters": 22,
+   "verses": 404
+  },
+  {
+   "key": "TOB",
+   "file": "tob",
+   "name": "طوبيت",
+   "chapters": 14,
+   "verses": 297
+  },
+  {
+   "key": "JDT",
+   "file": "jdt",
+   "name": "يهوديت",
+   "chapters": 16,
+   "verses": 346
+  },
+  {
+   "key": "ESG",
+   "file": "esg",
+   "name": "تتمة أستير",
+   "chapters": 16,
+   "verses": 111
+  },
+  {
+   "key": "WIS",
+   "file": "wis",
+   "name": "سفر الحكمة",
+   "chapters": 19,
+   "verses": 439
+  },
+  {
+   "key": "SIR",
+   "file": "sir",
+   "name": "يشوع بن سيراخ",
+   "chapters": 51,
+   "verses": 1590
+  },
+  {
+   "key": "BAR",
+   "file": "bar",
+   "name": "باروخ",
+   "chapters": 6,
+   "verses": 209
+  },
+  {
+   "key": "DAG",
+   "file": "dag",
+   "name": "تتمة دانيال",
+   "chapters": 14,
+   "verses": 206
+  },
+  {
+   "key": "PS2",
+   "file": "ps2",
+   "name": "المزمور ١٥١",
+   "chapters": 1,
+   "verses": 8
+  },
+  {
+   "key": "1MA",
+   "file": "1ma",
+   "name": "المكابيين الأول",
+   "chapters": 16,
+   "verses": 929
+  },
+  {
+   "key": "2MA",
+   "file": "2ma",
+   "name": "المكابيين الثاني",
+   "chapters": 15,
+   "verses": 558
+  }
+ ]
+}

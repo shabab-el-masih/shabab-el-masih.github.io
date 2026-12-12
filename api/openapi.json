@@ -1,0 +1,824 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "API محتوى برنامج شباب المسيح",
+  "version": "653",
+  "summary": "محتوى برنامج شباب المسيح (آيات، أقوال، أسئلة، سنكسار) كملفات JSON ثابتة — قراءة بس، من غير مفاتيح.",
+  "description": "المحتوى كله متولّد من نسخة البرنامج 653 ومش بيتغيّر. مفيش مفاتيح ومفيش حدود، وCORS مفتوح. الأرقام بالأرقام العربية جوه النصوص زي المصدر.",
+  "license": {
+   "name": "استخدام حر في الخدمة الكنسية"
+  }
+ },
+ "servers": [
+  {
+   "url": "/api",
+   "description": "المسار اللي الملفات هتتنشر عليه جنب البرنامج"
+  }
+ ],
+ "paths": {
+  "/v1/meta.json": {
+   "get": {
+    "summary": "بيانات النسخة والأعداد",
+    "operationId": "getMeta",
+    "responses": {
+     "200": {
+      "description": "عدد كل نوع وروابط الـendpoints",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/days.json": {
+   "get": {
+    "summary": "الـ٣٦٦ يوم كاملة",
+    "operationId": "getDays",
+    "responses": {
+     "200": {
+      "description": "كل يوم: موضوع، صلاة، آية، قول، سؤال، سطر سنكسار",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "count",
+          "days"
+         ],
+         "properties": {
+          "api": {
+           "type": "string"
+          },
+          "app_version": {
+           "type": "string"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "days": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Day"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/questions.json": {
+   "get": {
+    "summary": "الـ٣٦٦ سؤال لوحدهم",
+    "operationId": "getQuestions",
+    "responses": {
+     "200": {
+      "description": "سؤال وجواب مع الآية",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "questions": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Question"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sayings.json": {
+   "get": {
+    "summary": "أقوال الآباء",
+    "operationId": "getSayings",
+    "responses": {
+     "200": {
+      "description": "٣٦٦ قول بالعامية والنص الفصيح، مرقّمين بأرقام أيام البرنامج",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "sayings": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Saying"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/daily-verses.json": {
+   "get": {
+    "summary": "آية لكل يوم",
+    "operationId": "getDailyVerses",
+    "responses": {
+     "200": {
+      "description": "٣٦٦ آية مع مرجعها",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "verses": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/DailyVerse"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/synaxarium.json": {
+   "get": {
+    "summary": "السنكسار كامل (١٣ شهر)",
+    "operationId": "getSynaxarium",
+    "responses": {
+     "200": {
+      "description": "ملف كبير (حوالي ١٫٧ ميجا) — الأفضل تستخدم ملف الشهر",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "months": {
+           "type": "integer"
+          },
+          "days": {
+           "type": "integer"
+          },
+          "days_data": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SynaxDay"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/synaxarium/index.json": {
+   "get": {
+    "summary": "فهرس شهور السنكسار",
+    "operationId": "getSynaxariumIndex",
+    "responses": {
+     "200": {
+      "description": "قايمة الشهور وأسماء ملفاتها",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "months": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "month": {
+              "type": "integer"
+             },
+             "name": {
+              "type": "string"
+             },
+             "file": {
+              "type": "string"
+             },
+             "days": {
+              "type": "integer"
+             },
+             "entries": {
+              "type": "integer"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/synaxarium/{month}.json": {
+   "get": {
+    "summary": "السنكسار شهر واحد",
+    "operationId": "getSynaxariumMonth",
+    "parameters": [
+     {
+      "name": "month",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tot",
+        "baba",
+        "hatour",
+        "kiahk",
+        "touba",
+        "amshir",
+        "baramhat",
+        "baramouda",
+        "bashans",
+        "baouna",
+        "abib",
+        "misra",
+        "nasi"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "أيام شهر قبطي واحد",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "month": {
+           "type": "integer"
+          },
+          "name": {
+           "type": "string"
+          },
+          "days": {
+           "type": "integer"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "days_data": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SynaxDay"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/synaxarium-youth.json": {
+   "get": {
+    "summary": "سنكسار مختصر بأسلوب شبابي",
+    "operationId": "getSynaxariumYouth",
+    "responses": {
+     "200": {
+      "description": "٤٠٦ مدخل (سير قديسين وشخصيات كتابية)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "entries": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SynaxYouth"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/verses/index.json": {
+   "get": {
+    "summary": "فهرس أسفار الكتاب المقدس",
+    "operationId": "getBibleIndex",
+    "responses": {
+     "200": {
+      "description": "٧٦ سفر بأعداد الإصحاحات والآيات",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "verses": {
+           "type": "integer"
+          },
+          "books": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/BookInfo"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/verses/{book}.json": {
+   "get": {
+    "summary": "سفر واحد كامل",
+    "operationId": "getBibleBook",
+    "parameters": [
+     {
+      "name": "book",
+      "in": "path",
+      "required": true,
+      "description": "مفتاح السفر بحروف صغيرة",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "gen",
+        "exo",
+        "lev",
+        "num",
+        "deu",
+        "jos",
+        "jdg",
+        "rut",
+        "1sa",
+        "2sa",
+        "1ki",
+        "2ki",
+        "1ch",
+        "2ch",
+        "ezr",
+        "neh",
+        "est",
+        "job",
+        "psa",
+        "pro",
+        "ecc",
+        "sng",
+        "isa",
+        "jer",
+        "lam",
+        "ezk",
+        "dan",
+        "hos",
+        "jol",
+        "amo",
+        "oba",
+        "jon",
+        "mic",
+        "nam",
+        "hab",
+        "zep",
+        "hag",
+        "zec",
+        "mal",
+        "mat",
+        "mrk",
+        "luk",
+        "jhn",
+        "act",
+        "rom",
+        "1co",
+        "2co",
+        "gal",
+        "eph",
+        "php",
+        "col",
+        "1th",
+        "2th",
+        "1ti",
+        "2ti",
+        "tit",
+        "phm",
+        "heb",
+        "jas",
+        "1pe",
+        "2pe",
+        "1jn",
+        "2jn",
+        "3jn",
+        "jud",
+        "rev",
+        "tob",
+        "jdt",
+        "esg",
+        "wis",
+        "sir",
+        "bar",
+        "dag",
+        "ps2",
+        "1ma",
+        "2ma"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "السفر كامل: الاسم العربي والمفتاح ومصفوفة الآيات {ch,v,text}",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Book"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Ref": {
+    "type": "object",
+    "required": [
+     "book",
+     "book_ar",
+     "ch",
+     "v",
+     "v_to",
+     "ref_ar"
+    ],
+    "properties": {
+     "book": {
+      "type": "string"
+     },
+     "book_ar": {
+      "type": "string"
+     },
+     "ch": {
+      "type": "integer"
+     },
+     "v": {
+      "type": "integer"
+     },
+     "v_to": {
+      "type": "integer"
+     },
+     "ref_ar": {
+      "type": "string"
+     }
+    }
+   },
+   "Question": {
+    "type": "object",
+    "required": [
+     "day",
+     "topic",
+     "question",
+     "answer",
+     "verse_ref",
+     "refs"
+    ],
+    "properties": {
+     "day": {
+      "type": "integer"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "verse_ref": {
+      "type": "string"
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Ref"
+      }
+     }
+    }
+   },
+   "Day": {
+    "type": "object",
+    "required": [
+     "day",
+     "date",
+     "coptic_date",
+     "topic",
+     "prayer",
+     "verse",
+     "saying",
+     "question",
+     "synaxarium_note"
+    ],
+    "properties": {
+     "day": {
+      "type": "integer",
+      "description": "رقم اليوم في البرنامج ١..٣٦٦"
+     },
+     "date": {
+      "type": "string",
+      "description": "التاريخ الميلادي بصيغة يوم/شهر (DD/MM) زي البرنامج"
+     },
+     "coptic_date": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "prayer": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     "verse": {
+      "type": "object",
+      "properties": {
+       "ref": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     "saying": {
+      "type": "object",
+      "properties": {
+       "father": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "original": {
+        "type": "string",
+        "description": "النص الفصيح الأصلي"
+       }
+      }
+     },
+     "question": {
+      "$ref": "#/components/schemas/Question"
+     },
+     "synaxarium_note": {
+      "type": "string",
+      "description": "سطر السنكسار اللي بيظهر مع اليوم"
+     }
+    }
+   },
+   "Saying": {
+    "type": "object",
+    "required": [
+     "day",
+     "father",
+     "text",
+     "original"
+    ],
+    "properties": {
+     "day": {
+      "type": "integer"
+     },
+     "father": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "description": "النص بالعامية"
+     },
+     "original": {
+      "type": "string",
+      "description": "النص الفصيح الأصلي"
+     }
+    }
+   },
+   "DailyVerse": {
+    "type": "object",
+    "required": [
+     "day",
+     "ref",
+     "text"
+    ],
+    "properties": {
+     "day": {
+      "type": "integer"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   },
+   "SynaxEntry": {
+    "type": "object",
+    "required": [
+     "title",
+     "text",
+     "placeholder"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "placeholder": {
+      "type": "boolean",
+      "description": "true لو النص «لا يوجد معلومات» في المصدر"
+     }
+    }
+   },
+   "SynaxDay": {
+    "type": "object",
+    "required": [
+     "month",
+     "month_name",
+     "day",
+     "coptic_date",
+     "entries"
+    ],
+    "properties": {
+     "month": {
+      "type": "integer"
+     },
+     "month_name": {
+      "type": "string"
+     },
+     "day": {
+      "type": "integer"
+     },
+     "coptic_date": {
+      "type": "string"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SynaxEntry"
+      }
+     }
+    }
+   },
+   "SynaxYouth": {
+    "type": "object",
+    "required": [
+     "name",
+     "text",
+     "source"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   },
+   "BibleVerse": {
+    "type": "object",
+    "required": [
+     "ch",
+     "v",
+     "text"
+    ],
+    "properties": {
+     "ch": {
+      "type": "integer"
+     },
+     "v": {
+      "type": "integer"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   },
+   "BookInfo": {
+    "type": "object",
+    "required": [
+     "key",
+     "file",
+     "name",
+     "chapters",
+     "verses"
+    ],
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "name_plain": {
+      "type": "string"
+     },
+     "chapters": {
+      "type": "integer"
+     },
+     "verses": {
+      "type": "integer"
+     }
+    }
+   },
+   "Book": {
+    "type": "object",
+    "required": [
+     "book",
+     "chapters",
+     "count",
+     "verses"
+    ],
+    "properties": {
+     "api": {
+      "type": "string"
+     },
+     "app_version": {
+      "type": "string"
+     },
+     "book": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "file": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "name_plain": {
+        "type": "string"
+       }
+      }
+     },
+     "chapters": {
+      "type": "integer"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "verses": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BibleVerse"
+      }
+     }
+    }
+   }
+  }
+ }
+}
