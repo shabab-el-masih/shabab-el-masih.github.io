@@ -13178,6 +13178,7 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
 
 
 
+
 <script id="v652">/* v652 — شير موحّد (أيقونة واحدة + شيت ٤ اختيارات) + كارت «كل الأسئلة» بالبحث */
 (function () {
   if (window.__v652) return; window.__v652 = 1;
@@ -13202,7 +13203,7 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
       '.shb652 .sh652{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;display:inline-flex!important}',
       '.shx627:not(.shpill652),.shrIco:not(.shpill652),.shvBtn:not(.shpill652){display:none!important}',
       'html body #d501 #d501 .shx627:not(.shpill652),html body #d501 #d501 .shrIco:not(.shpill652),html body #d501 #d501 .shvBtn:not(.shpill652),html body #d501 #d501 .shx627.sh645keep{display:none!important;visibility:hidden!important}',
-      '.shrow652{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;width:100%!important;margin:0 0 10px!important;direction:rtl;overflow:visible!important}',
+      '.shrow652{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;width:auto!important;margin:9px 12px 8px!important;direction:rtl;overflow:visible!important}',
       '.shpill652{display:inline-flex!important;width:auto!important;max-width:max-content!important;flex:0 0 auto!important;align-self:flex-start!important;flex-direction:row!important;align-items:center!important;gap:7px!important;padding:6px 14px!important;border-radius:999px!important;background:#12224a!important;color:#f4e3b2!important;border:1px solid rgba(242,201,76,.5)!important;font-size:13px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;cursor:pointer!important;font-family:inherit!important;position:static!important;box-shadow:none!important}',
       '.shpill652 svg{width:20px!important;height:20px!important;display:block!important;flex:0 0 20px!important}',
       'html body .shrow652 .shpill652,html body #mxc .shrow652 .shpill652,html body #v7 .shrow652 .shpill652,html body #d501 .shrow652 .shpill652{width:max-content!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;align-self:flex-start!important;display:inline-flex!important}',
@@ -13537,7 +13538,9 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
       if (cardEl) cardEl.__sh654done = 1;
       var row = document.createElement('div');
       row.className = 'shrow652';
-      row.setAttribute('style', 'display:flex;flex-direction:row;justify-content:flex-start;align-items:center;width:100%;margin:0 0 10px;direction:rtl;overflow:visible');
+      var hasMark = false;
+      try { hasMark = !!cardEl.querySelector('.dutyMark'); } catch (e7) { }
+      row.setAttribute('style', 'display:flex;flex-direction:row;justify-content:' + (hasMark ? 'flex-end' : 'flex-start') + ';align-items:center;width:auto;margin:9px 12px 8px;direction:rtl;overflow:visible');
       var pill = document.createElement('div');
       pill.className = 'shpill652';
       pill.setAttribute('role', 'button');
@@ -13568,6 +13571,18 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
       row.appendChild(pill);
       host.insertBefore(row, host.firstChild);
     }
+    /* لو الكارت فيه العلامة الزخرفية .dutyMark نحط الحبة على الناحية التانية */
+    try {
+      var rws = document.querySelectorAll('.shrow652');
+      for (var rw = 0; rw < rws.length; rw++) {
+        var cEl = rws[rw].parentElement;
+        if (!cEl) continue;
+        var mk = cEl.querySelector ? cEl.querySelector('.dutyMark') : null;
+        rws[rw].style.setProperty('justify-content', mk ? 'flex-end' : 'flex-start', 'important');
+        rws[rw].style.setProperty('margin', '9px 12px 8px', 'important');
+        rws[rw].style.setProperty('width', 'auto', 'important');
+      }
+    } catch (e8) { }
     /* تثبيت مقاس الحبة على أي كارت */
     try {
       var pz = document.querySelectorAll('.shpill652');
