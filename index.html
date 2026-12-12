@@ -51,7 +51,7 @@ h1{font-size:27px;margin:6px 0 4px;font-weight:800;letter-spacing:.2px}
   <p class="meta">أندرويد · بيشتغل من غير نت بعد التحميل</p>
   <a class="call" id="call" href="https://wa.me/201201293933" target="_blank" rel="noopener">للاستفسار: 01201293933</a>
   <div class="seolinks" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 8px">
-    <a href="app.html" style="color:#f2c94c;font-weight:800;text-decoration:none">افتح البرنامج في المتصفح</a>
+    <a href="/app" style="color:#f2c94c;font-weight:800;text-decoration:none">افتح البرنامج في المتصفح</a>
     <a href="download.html" style="color:#f2c94c;font-weight:800;text-decoration:none">كل نسخ البرنامج والتحميل</a>
     <a href="nashr.html" style="color:#f2c94c;font-weight:800;text-decoration:none">إرسال إشعار للخدام</a>
   </div>
@@ -71,11 +71,11 @@ h1{font-size:27px;margin:6px 0 4px;font-weight:800;letter-spacing:.2px}
   function pct(p){bar.style.display='block';barI.style.width=Math.max(0,Math.min(100,p))+'%'}
   function mb(n){return ''}
   var went=false;
-  function go(){if(went)return;went=true;location.href='app.html'}
+  function go(){if(went)return;went=true;location.href='/app'}
   function cached(){
     try{
       if(!window.caches)return Promise.resolve(false);
-      return caches.open('shabab-offline-v490').then(function(c){return c.match('./app.html')}).then(function(h){return !!h}).catch(function(){return false});
+      return caches.open('shabab-offline-v490').then(function(c){return c.match('./app.html').then(function(h){return h||c.match('./app')})}).then(function(h){return !!h}).catch(function(){return false});
     }catch(e){return Promise.resolve(false)}
   }
   btn.addEventListener('click',function(){
@@ -85,7 +85,7 @@ h1{font-size:27px;margin:6px 0 4px;font-weight:800;letter-spacing:.2px}
     cached().then(function(hit){
       if(hit){say('البرنامج محفوظ على جهازك — بيفتح دلوقتي');go();return}
       var r;
-      try{r=fetch('app.html',{cache:'force-cache'})}catch(e){go();return}
+      try{r=fetch('/app',{cache:'force-cache'})}catch(e){go();return}
       r.then(function(res){
         if(!res.ok)throw new Error('bad');
         var total=parseInt(res.headers.get('content-length')||'0',10);
