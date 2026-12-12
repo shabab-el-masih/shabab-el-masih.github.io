@@ -13154,6 +13154,8 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
 
 
 
+
+
 <script id="v652">/* v652 — شير موحّد (أيقونة واحدة + شيت ٤ اختيارات) + كارت «كل الأسئلة» بالبحث */
 (function () {
   if (window.__v652) return; window.__v652 = 1;
@@ -13517,9 +13519,27 @@ html.v7n body #list .card[data-id] .fvb,html.night626 body #list .card[data-id] 
         var pcs = getComputedStyle(el), rr = el.getBoundingClientRect();
         var small = (pcs.position === 'absolute') || (rr.width && rr.width <= 60);
         if (small) {
-          el.style.padding = '0';
-          el.style.borderRadius = '12px';
-          el.style.gap = '0';
+          var imp = function (k, v) { el.style.setProperty(k, v, 'important'); };
+          imp('width', 'auto'); imp('height', 'auto');
+          imp('padding', '6px 12px'); imp('border-radius', '999px');
+          imp('font-size', '13px'); imp('line-height', '1');
+          imp('background', '#12224a'); imp('color', '#f4e3b2');
+          imp('border', '1px solid rgba(242,201,76,.5)');
+          imp('gap', '7px'); imp('flex-direction', 'row'); imp('align-items', 'center');
+          imp('white-space', 'nowrap'); imp('justify-content', 'center');
+          try {
+            var ks = el.children;
+            for (var ki = 0; ki < ks.length; ki++) {
+              var kk = ks[ki];
+              if (kk.classList && kk.classList.contains('sh652')) continue;
+              kk.style.setProperty('font-size', '13px', 'important');
+              kk.style.setProperty('color', '#f4e3b2', 'important');
+              kk.style.setProperty('width', 'auto', 'important');
+              kk.style.setProperty('max-width', 'none', 'important');
+              kk.style.setProperty('opacity', '1', 'important');
+              kk.style.setProperty('display', 'inline-block', 'important');
+            }
+          } catch (e) { }
         } else {
           el.style.background = '#0b1f4d';
           el.style.color = '#f4e3b2';
