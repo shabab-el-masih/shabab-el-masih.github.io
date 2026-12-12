@@ -20,9 +20,9 @@ header p{margin:0;font-size:13px;color:#c9d4ef;line-height:1.7}
 footer{text-align:center;font-size:12px;color:#6b7794;padding:18px 12px 0}
 </style><style>.sec{font-size:14px;font-weight:800;color:#1b2a52;margin:16px 2px 8px}</style></head><body>
 <header><h1>كل نسخ برنامج شباب المسيح</h1>
-<p>157 نسخة، من الأحدث للأقدم — كل حجم متقاس من ملف APK نفسه على GitHub، وكل لينك متأكد إنه شغال.</p></header>
+<p><span id="vcount">…</span> نسخة، من الأحدث للأقدم — كل حجم متقاس من ملف APK نفسه على GitHub، وكل لينك متأكد إنه شغال.</p></header>
 <div class="wrap">
-<div class="note">أحدث نسخة هي <b>654</b> — حجمها 63,225,836 بايت. النسخ اللي مش موجود لها ملف على GitHub مش مكتوبة هنا خالص.</div>
+<div class="note">أحدث نسخة هي <b id="vnote">…</b><span id="vnote2"></span>. النسخ اللي مش موجود لها ملف على GitHub مش مكتوبة هنا خالص.</div>
 <div class="sec">نسخ برنامج شباب المسيح</div>
 <div class="row"><div class="num">654</div><div class="meta"><div class="d">نسخة 654 <span class="reb">الأحدث</span></div><div class="s">٦٣,٢٢٥,٨٣٦ بايت · ٦٠٫٣ ميجا</div></div><a class="dl" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v654/shabab_v654.apk" download>تحميل</a></div>
 <div class="row"><div class="num">653</div><div class="meta"><div class="d">نسخة 653</div><div class="s">٦٣,٢٢١,٧٤٠ بايت · ٦٠٫٣ ميجا</div></div><a class="dl" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v653/shabab_v653.apk" download>تحميل</a></div>
@@ -183,4 +183,39 @@ footer{text-align:center;font-size:12px;color:#6b7794;padding:18px 12px 0}
 <div class="row"><div class="num">107</div><div class="meta"><div class="d">نسخة 107</div><div class="s">4,076,528 بايت · 3,9 ميجا</div></div><a class="dl" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/archive/salawat-107.apk" download>تحميل</a></div>
 <div class="row"><div class="num">106</div><div class="meta"><div class="d">نسخة 106</div><div class="s">4,076,528 بايت · 3,9 ميجا</div></div><a class="dl" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/archive/salawat-106.apk" download>تحميل</a></div>
 <footer>لينكات التحميل مستضافة على GitHub — مابتخلصش زي لينكات فيرسل.</footer>
-</div></body></html>
+</div>
+<script>
+(function(){
+var AR='٠١٢٣٤٥٦٧٨٩',BASE='https://github.com/shabab-el-masih/shabab-el-masih.github.io';
+function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d]})}
+function commas(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function mbs(n){return ar((Math.round(n/104857.6)/10).toFixed(1).replace('.','٫'))}
+function setBadge(row,on){
+  var d=row.querySelector('.d');if(!d)return;
+  var b=d.querySelector('.reb');
+  if(on){if(!b){b=document.createElement('span');b.className='reb';b.textContent='الأحدث';d.appendChild(document.createTextNode(' '));d.appendChild(b)}}
+  else if(b){if(b.previousSibling&&b.previousSibling.nodeType===3)d.removeChild(b.previousSibling);d.removeChild(b)}
+}
+fetch('dl/info.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  var v=j.version;if(!v)return;
+  var n1=document.getElementById('vnote');if(n1)n1.textContent=String(v);
+  var n2=document.getElementById('vnote2');
+  if(n2&&j.apkBytes)n2.textContent=' — حجمها '+ar(commas(j.apkBytes))+' بايت';
+  var rows=[].slice.call(document.querySelectorAll('.row')),match=null;
+  rows.forEach(function(r){var n=r.querySelector('.num');if(n&&n.textContent.trim()===String(v))match=r});
+  if(match){
+    rows.forEach(function(r){setBadge(r,r===match)});
+    var a=match.querySelector('a.dl');
+    if(a)a.setAttribute('href',BASE+'/releases/latest/download/shabab.apk');
+  }else if(j.apkBytes){
+    var sec=document.querySelector('.sec'),host=sec?sec.parentNode:document.querySelector('.wrap');
+    var div=document.createElement('div');div.className='row';
+    div.innerHTML='<div class="num">'+v+'</div><div class="meta"><div class="d">نسخة '+v+' <span class="reb">الأحدث</span></div><div class="s">'+ar(commas(j.apkBytes))+' بايت · '+mbs(j.apkBytes)+' ميجا</div></div><a class="dl" href="'+BASE+'/releases/latest/download/shabab.apk" download>تحميل</a>';
+    rows.forEach(function(r){setBadge(r,false)});
+    if(sec&&sec.nextSibling)host.insertBefore(div,sec.nextSibling);else host.appendChild(div);
+  }
+  var c=document.getElementById('vcount');if(c)c.textContent=ar(document.querySelectorAll('.row').length);
+}).catch(function(){});
+})();
+</script>
+</body></html>
