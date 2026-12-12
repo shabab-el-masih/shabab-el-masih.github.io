@@ -1,9 +1,9 @@
 /* شباب المسيح، service worker v371: الصفحة تشتغل من غير نت بعد أول فتح */
-var C = 'shabab-offline-v616a';
+var C = 'shabab-offline-v651';
 var PFX = 'shabab-offline-';
 var DOC = './app.html';
 var MIN_DOC = 2500000;
-var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js', './aud.json', './d/agz.b64', './d/bibz.b64', './d/jrz.b64', './d/katz.b64', './d/khz.b64', './d/synz.b64'];
+var PRE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './a/kd/pgs.js', './a/yb/ybs.js', './aud.json', './d/agz.b64', './d/bibz.b64', './d/jrz.b64', './d/katz.b64', './d/khz.b64', './d/synz.b64', './a/narr/exp-ag.ogg', './a/narr/exp-alm.ogg', './a/narr/exp-arnote.ogg', './a/narr/exp-bb.ogg', './a/narr/exp-bet.ogg', './a/narr/exp-bk.ogg', './a/narr/exp-bkp.ogg', './a/narr/exp-bo.ogg', './a/narr/exp-cf.ogg', './a/narr/exp-ch.ogg', './a/narr/exp-chn.ogg', './a/narr/exp-enc.ogg', './a/narr/exp-fe.ogg', './a/narr/exp-feel.ogg', './a/narr/exp-fv.ogg', './a/narr/exp-gm.ogg', './a/narr/exp-hbt.ogg', './a/narr/exp-hy.ogg', './a/narr/exp-jr0.ogg', './a/narr/exp-jr1.ogg', './a/narr/exp-kat.ogg', './a/narr/exp-kd.ogg', './a/narr/exp-kh.ogg', './a/narr/exp-kids.ogg', './a/narr/exp-lb.ogg', './a/narr/exp-md.ogg', './a/narr/exp-meal.ogg', './a/narr/exp-mf.ogg', './a/narr/exp-p.ogg', './a/narr/exp-past.ogg', './a/narr/exp-pj.ogg', './a/narr/exp-pry.ogg', './a/narr/exp-pt.ogg', './a/narr/exp-qa.ogg', './a/narr/exp-qd.ogg', './a/narr/exp-rec.ogg', './a/narr/exp-sar.ogg', './a/narr/exp-sc.ogg', './a/narr/exp-smk.ogg', './a/narr/exp-swm.ogg', './a/narr/exp-sx.ogg', './a/narr/exp-tl.ogg', './a/narr/exp-voice.ogg', './a/narr/exp-vr.ogg', './a/narr/exp-yb.ogg', './a/narr/exp-ywm.ogg', './a/narr/intro-1.ogg', './a/narr/intro-10.ogg', './a/narr/intro-11.ogg', './a/narr/intro-12.ogg', './a/narr/intro-13.ogg', './a/narr/intro-14.ogg', './a/narr/intro-15.ogg', './a/narr/intro-16.ogg', './a/narr/intro-17.ogg', './a/narr/intro-2.ogg', './a/narr/intro-3.ogg', './a/narr/intro-4.ogg', './a/narr/intro-5.ogg', './a/narr/intro-6.ogg', './a/narr/intro-7.ogg', './a/narr/intro-8.ogg', './a/narr/intro-9.ogg'];
 
 async function killIfOff() {
   try {
