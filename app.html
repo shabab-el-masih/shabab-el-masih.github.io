@@ -7342,4 +7342,48 @@ html[data-af] body,html[data-af] body *{font-family:var(--appfont)!important}
 html[data-af] body .khc,html[data-af] body .khc *{font-family:'CSAvva',serif!important}
 </style>
 
+<script id="rnjs">/* إشعار السيرفر — يظهر مرة واحدة لكل إشعار، ويشتغل بس لما يكون فيه نت */
+(function(){try{
+var API='https://shabab-notify.pages.dev/api/notif';
+var KEY='rn.seen.v1';
+var busy=false,shown=false;
+function seen(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Object.prototype.toString.call(a)==='[object Array]'?a:[]}catch(e){return[]}}
+function mark(id){try{var a=seen();if(a.indexOf(id)<0)a.push(id);if(a.length>80)a=a.slice(a.length-80);localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function el(t,s){var d=document.createElement(t);if(s)d.setAttribute('style',s);return d}
+function show(n){
+ if(shown)return;shown=true;
+ try{
+ var wrap=el('div','position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(3,10,28,.78);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit');
+ var card=el('div','background:linear-gradient(165deg,#0b1f4d,#153a86);color:#fff;border:2px solid #f2c94c;border-radius:20px;max-width:430px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:18px 16px 14px;text-align:right');
+ var head=el('div','display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;font-weight:900;color:#ffe066');
+ head.textContent='🔔 إشعار من الخدمة';
+ card.appendChild(head);
+ if(n.title){var t=el('div','font-size:17px;font-weight:900;margin:0 0 8px;color:#fff');t.textContent=String(n.title);card.appendChild(t)}
+ var b=el('div','font-size:16px;line-height:1.9;white-space:pre-wrap;word-break:break-word');
+ b.textContent=String(n.text);card.appendChild(b);
+ var btn=el('button','display:block;width:100%;margin-top:16px;padding:13px;border-radius:14px;border:2px solid #f2c94c;background:linear-gradient(135deg,#0b1f4d,#1d47a8);color:#ffe066;font:inherit;font-size:17px;font-weight:900;cursor:pointer');
+ btn.type='button';btn.textContent='تمام، شفت';
+ btn.onclick=function(){mark(n.id);try{wrap.parentNode.removeChild(wrap)}catch(e){}shown=false;};
+ card.appendChild(btn);wrap.appendChild(card);document.body.appendChild(wrap);
+ }catch(e){}
+}
+function check(){
+ if(busy||shown)return;
+ if(!navigator.onLine)return;
+ busy=true;
+ var ctl=null,t=null,fin=function(){busy=false;if(t)clearTimeout(t)};
+ try{ctl=new AbortController();t=setTimeout(function(){try{ctl.abort()}catch(e){}},7000)}catch(e){}
+ try{
+  fetch(API+'?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r&&r.ok?r.json():null})
+  .then(function(j){fin();if(!j||!j.id||!j.text)return;if(seen().indexOf(String(j.id))>=0)return;show(j)})
+  .catch(function(){fin()});
+ }catch(e){fin()}
+}
+function go(){setTimeout(check,1500)}
+try{if(document.readyState==='complete')go();else window.addEventListener('load',go)}catch(e){}
+try{window.addEventListener('online',function(){setTimeout(check,700)})}catch(e){}
+try{document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(check,400)})}catch(e){}
+}catch(e){}})();</script>
+
 </html>
