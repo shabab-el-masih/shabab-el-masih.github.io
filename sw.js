@@ -1,5 +1,5 @@
 /* شباب المسيح، service worker v371: الصفحة تشتغل من غير نت بعد أول فتح */
-var C = 'shabab-offline-v773';
+var C = 'shabab-offline-v774';
 var PFX = 'shabab-offline-';
 var DOC = './app.html';
 var MIN_DOC = 2500000;
