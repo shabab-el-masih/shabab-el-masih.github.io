@@ -1783,8 +1783,48 @@ function vFav(){var L=(window.__fvList?window.__fvList():[]),V=g('fvv',[]),Q=fvq
  [].forEach.call(C.querySelectorAll('[data-fqg]'),function(b){b.onclick=function(){var n=+b.getAttribute('data-fqg');go('qa');setTimeout(function(){var el=C.querySelector('.qac[data-n="'+n+'"]');if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid #f2c94c';setTimeout(function(){el.style.outline=''},2500)}},150)}})}
 function vBkp(){var h='<div class="cd" style="text-align:center"><h3>💾 النسخة الاحتياطية</h3><div class="sm">تصدير بياناتك في ملف، واسترجاعها على جهاز تاني. الاسترجاع بيستبدل البيانات اللي على الجهاز — مش بيضيف عليها.</div></div>';
  h+='<div class="cd"><h3>⬇️ تصدير</h3><div class="sm">بيتصدّر: النقط، الاسم، التقدّم، الأعياد المختارة، إعدادات الصوت والسرعة.</div><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px"><input type="checkbox" id="bkcf" style="width:20px;height:20px"><span>ضمّن قائمة الاعتراف كمان (افتراضيًا مش بتتصدّر)</span></label><button type="button" class="bt" id="bkex" style="width:100%;margin-top:10px">⬇️ نزّل ملف النسخة الاحتياطية</button><button type="button" class="bt" id="bksh" style="width:100%;margin-top:8px">📤 مشاركة الملف (واتساب أو أي تطبيق)</button><div class="sm" style="margin-top:6px">بيفتح قائمة المشاركة في جهازك وتبعت الملف لنفسك أو لأي خادم.</div></div>';
- h+='<div class="cd"><h3>⬆️ استرجاع</h3><div class="sm">اختار ملف النسخة الاحتياطية. هيتعرضلك ملخص قبل أي استبدال، ومش هيحصل استبدال غير لما توافق.</div><input type="file" id="bkin" accept=".json,application/json" style="margin-top:10px;width:100%"><div id="bkinfo" class="sm" style="margin-top:8px"></div><button type="button" class="bt" id="bkgo" style="width:100%;margin-top:8px;display:none">♻️ استبدال البيانات بالنسخة دي</button></div>';
+ h+='<div class="cd" style="border:3px solid #C9A648"><h3>📦 تصدير كل البيانات / استيرادها</h3><div class="sm">بيصدّر كل حاجة محفوظة على الجهاز في ملف JSON واحد (النقط والمستوى والمفضلة والملاحظات والإعدادات والاسم وأي حاجة تانية). الملف بيشتغل من غير نت.</div><button type="button" class="bt pri" id="fxall" style="width:100%;margin-top:10px">⬇️ تصدير كل البيانات</button><div class="sm" style="margin-top:6px">الملف بينزل باسم «بيانات-شباب-المسيح.json» وتقدر تحفظه على واتساب أو درايف.</div><button type="button" class="bt" id="fxinb" style="width:100%;margin-top:12px">📂 اختار ملف البيانات (JSON)</button><input type="file" id="fxin" accept=".json,application/json" style="display:none"><div id="fxinfo" class="sm" style="margin-top:8px"></div><button type="button" class="bt" id="fxgo" style="width:100%;margin-top:8px;display:none">♻️ استيراد البيانات دي</button></div>';
+ h+='<div class="cd"><h3>⬆️ استرجاع</h3><div class="sm">اختار ملف النسخة الاحتياطية. هيتعرضلك ملخص قبل أي استبدال، ومش هيحصل استبدال غير لما توافق.</div><button type="button" class="bt" id="bkinb" style="width:100%;margin-top:10px">📂 اختار ملف النسخة الاحتياطية</button><input type="file" id="bkin" accept=".json,application/json" style="display:none"><div id="bkinfo" class="sm" style="margin-top:8px"></div><button type="button" class="bt" id="bkgo" style="width:100%;margin-top:8px;display:none">♻️ استبدال البيانات بالنسخة دي</button></div>';
  C.innerHTML=h;
+ (function(){
+  var fx=document.getElementById('fxall');
+  if(fx)fx.onclick=function(){
+   try{
+    var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k)o[k]=localStorage.getItem(k)}
+    var obj={app:'shabab-el-masih',type:'full-backup',v:window.APPV||'',ts:new Date().toISOString(),count:Object.keys(o).length,data:o};
+    var txt=JSON.stringify(obj,null,1),b=new Blob([txt],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download='بيانات-شباب-المسيح.json';document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);
+    toast('اتصدّر '+ar(Object.keys(o).length)+' مفتاح',4000);
+   }catch(e){toast('المتصفح مش سامح بالتنزيل هنا',4000)}
+  };
+  var finb=document.getElementById('fxinb');if(finb)finb.onclick=function(){var i=document.getElementById('fxin');if(i)i.click()};
+ var fin=document.getElementById('fxin'),fgo=document.getElementById('fxgo'),finfo=document.getElementById('fxinfo'),PEND=null;
+  if(fin)fin.onchange=function(){
+   PEND=null;fgo.style.display='none';finfo.textContent='';
+   var f=fin.files&&fin.files[0];if(!f){return}
+   var r=new FileReader();
+   r.onload=function(){
+    var obj=null;
+    try{obj=JSON.parse(String(r.result))}catch(e){finfo.textContent='الملف مش JSON صالح — اترفض، وبياناتك زي ما هي.';return}
+    if(!obj||typeof obj!=='object'||!obj.data||typeof obj.data!=='object'||Array.isArray(obj.data)){finfo.textContent='الملف مش نسخة بيانات من البرنامج — اترفض، وبياناتك زي ما هي.';return}
+    var n=0,bad=0;for(var k in obj.data){if(!obj.data.hasOwnProperty(k))continue;var v=obj.data[k];if(typeof v!=='string'&&typeof v!=='number'&&typeof v!=='boolean'){bad++}else n++}
+    if(!n){finfo.textContent='الملف مفيهوش أي بيانات صالحة — اترفض.';return}
+    PEND=obj.data;
+    finfo.textContent='جاهز للاستيراد: '+ar(n)+' مفتاح'+(bad?(' · '+ar(bad)+' مفتاح بصيغة غلط هيتجاهل'):'')+' · من تاريخ '+String(obj.ts||'غير معروف').slice(0,10);
+    fgo.style.display='block';
+   };
+   r.onerror=function(){finfo.textContent='مقدرتش أقرا الملف.'};
+   r.readAsText(f);
+  };
+  if(fgo)fgo.onclick=function(){
+   if(!PEND){return}
+   var n=0;try{for(var k in PEND){if(!PEND.hasOwnProperty(k))continue;var v=PEND[k];if(typeof v==='string'||typeof v==='number'||typeof v==='boolean'){localStorage.setItem(k,String(v));n++}}}catch(e){toast('حصلت مشكلة في الاستيراد');return}
+   toast('تم استيراد '+ar(n)+' مفتاح — البرنامج هيتحدّث دلوقتي',4000);
+   setTimeout(function(){try{location.reload()}catch(e){}},900);
+  };
+ })();
+ var binb=document.getElementById('bkinb');if(binb)binb.onclick=function(){var i=document.getElementById('bkin');if(i)i.click()};
  var ex=document.getElementById('bkex');if(ex)ex.onclick=function(){
   var withCf=!!(document.getElementById('bkcf')||{}).checked;
   var obj=bkpBuild(withCf),txt=JSON.stringify(obj,null,1);
