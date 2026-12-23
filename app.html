@@ -1113,8 +1113,8 @@ function render(){
  document.getElementById('fact').textContent='خلصت '+n(dn)+' من '+n(APC().length)+' صلاة';document.getElementById('stk').innerHTML=stkText();
  document.getElementById('end').innerHTML='<div class="end"><button type="button" class="spk2" data-p="ce" aria-label="اسمع"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>اسمع</span></button>تعيش وتصلي<div class="ex3">عايزينك تصلي كل يوم</div><div class="ex">ومستنينك يوم الأحد من ٧ لـ ٩ مساءً في كنيسة الشهداء</div><div class="ex3">ابعت البرنامج لأصحابك وشجّعهم يصلوا بيه</div><div class="ex2">'+document.getElementById('prl').innerHTML+'</div><button type="button" id="toBb" class="hmgo">📖 كمّل بقراية الكتاب المقدس</button><div class="tph"><img src="'+TPH+'" alt="" width="150" height="150"></div><div style="margin-top:12px"><div style="font-weight:800;color:#14327a;margin-bottom:6px">البابا شنودة بيضحك عن تادرس</div><div id="tdvw"></div></div></div>';try{window.__vidMount&&window.__vidMount('tdvw','babashenouda-tadros.mp4')}catch(e){}
 
- var last='';AP().forEach(function(p){
-  if(p.sec!==last){last=p.sec;if(SEC[p.sec]){var h=document.createElement('h2');h.textContent=SEC[p.sec];L.appendChild(h)}}
+ var last='',__secSeen={};AP().forEach(function(p){
+  if(p.sec!==last){last=p.sec;if(SEC[p.sec]&&!__secSeen[p.sec]){__secSeen[p.sec]=1;var h=document.createElement('h2');h.textContent=SEC[p.sec];L.appendChild(h)}}
   var c=document.createElement('div');c.className='card'+(p.remaining===0?' done':'')+(p.id===nx?' next':'');c.dataset.id=p.id;
   var b=document.createElement('button');b.className='tap';b.type='button';b.dataset.a='tap';b.disabled=p.remaining===0;
   var s=document.createElement('span');s.textContent=p.text;b.appendChild(s);
