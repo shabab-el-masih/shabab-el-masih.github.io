@@ -46,7 +46,7 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
  function MB(b){var m=b/1000000;var s=(Math.round(m*10)/10).toFixed(1);return AR(s.replace('.','٫'))+' ميجا'}
  function set(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt}
  fetch('info.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  if(j.version)set('dlver','V'+AR(j.version));
+  if(j.version)set('dlver','شباب المسيح '+AR(j.version));
   if(j.apkBytes)set('dlapksz',MB(j.apkBytes));
   if(j.htmlBytes)set('dlwebsz',MB(j.htmlBytes));
   if(j.apk){var a=document.getElementById('dlapk');if(a)a.setAttribute('href',j.apk)}
