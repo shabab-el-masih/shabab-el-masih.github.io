@@ -1,8 +1,9 @@
 {
  "version": 959,
- "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
- "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
+ "apk": "https://shabab-el-masih.github.io/dl/shabab.apk",
+ "apkStable": "https://shabab-el-masih.github.io/dl/shabab.apk",
  "apkBytes": 88070770,
  "html": "/app",
- "htmlBytes": 26514146
+ "htmlBytes": 26514146,
+ "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk"
 }
