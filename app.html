@@ -1612,9 +1612,12 @@ function fvqTog(n){n=+n;var a=fvqGet(),i=a.indexOf(n);if(i>-1)a.splice(i,1);else
 function vQa(){
   var h='<div class="cd"><h3>📜 أقوال الآباء</h3><div class="sm">أقوال الآباء، بالعامية المصرية، ومعاها النص الأصلي وصوت لكل قول.</div></div>';
   h+='<div style="display:flex;gap:6px;margin-bottom:8px"><input id="qaGo" type="text" placeholder="اكتب رقم القول أو أول كلمة منه" style="flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border:2px solid #d4a017;border-radius:10px"><button type="button" class="bt pri" id="qaGoB" style="width:auto;margin:0;flex:0 0 auto;min-height:42px;font-size:16px">اذهب</button></div>';h+='<button type="button" class="bt pri" id="qaAll" style="width:100%;margin-bottom:8px">▶ شغّل الأقوال كلها بالترتيب</button>';
+  var __fats={};QL.forEach(function(r){__fats[r[1]]=(__fats[r[1]]||0)+1});
+  var __fkeys=Object.keys(__fats).sort(function(a,b){return __fats[b]-__fats[a]||a.localeCompare(b,'ar')});
+  h+='<div class="cd" style="padding:8px 10px"><div class="sm" style="font-weight:900;margin-bottom:6px">فلتر باسم القائل</div><select id="qaFat" style="width:100%;padding:10px;border-radius:12px;border:2px solid #d4a017;font:inherit;font-size:15px;background:#fff8dc;color:#0b1f4d"><option value="">كل الأقوال ('+ar(QL.length)+')</option>'+__fkeys.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+' ('+ar(__fats[k])+')</option>'}).join('')+'</select><div class="sm" id="qaFatN" style="margin-top:6px"></div></div>';
   h+='<div class="qag">';
   QL.forEach(function(r){
-    h+='<div class="cd qac" data-n="'+r[0]+'"><span class="tag">قول '+ar(r[0])+'</span><span class="tag">'+esc(r[1])+'</span><p>'+esc(r[2])+'</p>';
+    h+='<div class="cd qac" data-n="'+r[0]+'" data-fat="'+esc(r[1])+'"><span class="tag">قول '+ar(r[0])+'</span><span class="tag">'+esc(r[1])+'</span><p>'+esc(r[2])+'</p>';
     if(r[3])h+='<details><summary class="tag">النص الأصلي</summary><p>'+esc(r[3])+'</p></details>';
     h+='<button type="button" class="bt qap" data-n="'+r[0]+'">🔊 اسمع</button><button type="button" class="bt qfv" data-n="'+r[0]+'">'+(fvqHas(r[0])?'⭐ مفضل':'☆ مفضل')+'</button></div>';
   });
@@ -1622,6 +1625,18 @@ function vQa(){
   C.innerHTML=h;
   [].forEach.call(C.querySelectorAll('.qap'),function(b){b.onclick=function(){qaPlay(+b.getAttribute('data-n'),b)}});
   [].forEach.call(C.querySelectorAll('.qfv'),function(b){b.onclick=function(){var on=fvqTog(+b.getAttribute('data-n'));b.textContent=on?'⭐ مفضل':'☆ مفضل';toast(on?'القول اتضاف للمفضلة':'القول اتشال من المفضلة')}});
+  var __qsel=document.getElementById('qaFat');
+  function __qapply(){try{
+    var v=__qsel?__qsel.value:'';var n=0;
+    [].forEach.call(document.querySelectorAll('#mxc .qac'),function(c){
+      var ok=(!v)||c.getAttribute('data-fat')===v;
+      if(ok){c.style.removeProperty('display')}else{c.style.setProperty('display','none','important')}if(ok)n++;
+    });
+    var lab=document.getElementById('qaFatN');
+    if(lab)lab.textContent=(v?('بيبان '+ar(n)+' قول لـ'+v):('بيبان '+ar(n)+' قول'));
+  }catch(e){}}
+  if(__qsel)__qsel.onchange=function(){__qapply();[250,700,1500].forEach(function(t){setTimeout(__qapply,t)})};
+  __qapply();
   var qa0=document.getElementById('qaAll');if(qa0)qa0.onclick=function(){var q=document.getElementById('qat');if(q)q.click()};
 function __norm(t){return String(t||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ء').replace(/[^\u0621-\u064A0-9a-zA-Z ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
 function __dig(t){return String(t||'').replace(/[٠-٩]/g,function(c){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))})}
@@ -9550,7 +9565,7 @@ function asela(){
   L.innerHTML=o;
  }
 }
-function build(){card('bstcard805','🌿','بستان الرهبان','أقوال آباء البرية · حسب الأب',bustan);try{window.__asela904=asela}catch(e){}
+function build(){try{if(document.getElementById('bstcard805'))document.getElementById('bstcard805').remove()}catch(e){}try{window.__asela904=asela}catch(e){}
  /* 903: كارت «أسئلة الناس» اتشال — اتساب «أسئلة وأجوبة» */}
 setInterval(function(){try{var M=document.getElementById('mxm'),C=document.getElementById('mxc');if(!M||!C)return;if(!document.getElementById('asllist')&&!document.getElementById('bstlist'))M.classList.remove('sec805')}catch(e){}},800);
 build();[600,1500,3000,6000,10000].forEach(function(t){setTimeout(build,t)});setInterval(build,2500);
