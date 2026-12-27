@@ -1,7 +1,12 @@
 {
  "v": "959",
  "app": 959,
- "apkBytes": 88074866,
  "version": 959,
- "name": "شباب المسيح 959"
+ "name": "شباب المسيح 959",
+ "apkBytes": 156780281,
+ "htmlBytes": 115148416,
+ "apkUrl": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
+ "htmlUrl": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-959-2026-12-26-lean.html",
+ "appPath": "/app",
+ "appPathBytes": 26516214
 }
