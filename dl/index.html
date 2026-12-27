@@ -14,48 +14,30 @@ header p{margin:8px 0 0;font-size:13px;color:#ffe9a8}
 main{max-width:520px;margin:0 auto;padding:16px 12px 30px}
 .card{background:#fff;border:2px solid #d4a017;border-radius:16px;padding:16px 14px;text-align:center;box-shadow:0 2px 8px rgba(11,31,77,.08)}
 .ver{font-size:26px;font-weight:900;color:#14327a}
-.badge{display:inline-block;background:#f2c94c;color:#0b1f4d;font-size:12px;font-weight:800;border-radius:10px;padding:3px 10px;margin-bottom:8px}
-.date{font-size:13.5px;color:#5f6f93;margin:6px 0 16px}
-a.btn{display:block;text-decoration:none;font-weight:900;font-size:17px;padding:14px;border-radius:14px;margin:10px 0}
-a.apk{background:linear-gradient(135deg,#0b1f4d,#1d47a8);color:#ffe066;border:2px solid #f2c94c}
-a.web{background:#14327a;color:#fff;border:2px solid #14327a}
+.date{font-size:13.5px;color:#5f6f93;margin:6px 0 14px}
+a.btn{display:block;text-decoration:none;font-weight:900;border-radius:14px;margin:10px 0}
+a.apk{background:linear-gradient(135deg,#0b1f4d,#1d47a8);color:#ffe066;border:2px solid #f2c94c;font-size:19px;padding:18px 14px}
+a.web{background:#14327a;color:#fff;border:2px solid #14327a;font-size:16px;padding:14px}
 .sz{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:4px}
-.note{background:#fff;border:1px dashed #d4a017;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.8;margin-top:14px}
+.note{background:#fff;border:1px dashed #d4a017;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.8;margin-top:14px;text-align:right}
 footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5f6f93;line-height:1.8;text-align:center}
 </style>
 </head>
-<body><style>.bigdl{display:block;margin:14px 0;padding:16px 12px;border-radius:16px;background:#f2c94c;color:#0b1f4d;font-weight:900;font-size:19px;text-align:center;text-decoration:none;border:3px solid #d4a017}</style><a class="bigdl" href="/dl/%D8%B4%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%20959.apk" download="شباب المسيح 959.apk">⬇️ شباب المسيح ٩٥٩</a>
+<body>
 <header>
   <h1>✝ <span>شباب المسيح</span> ✝</h1>
   <p>النسخة الحالية للتحميل</p>
 </header>
 <main>
   <div class="card">
-    <div class="ver" id="dlver">V—</div>
-    <div class="date" id="dldate">—</div>
+    <div class="ver" id="dlver">شباب المسيح ٩٥٩</div>
+    <div class="date" id="dldate">٢٧ ديسمبر ٢٠٢٦</div>
     <div style="background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;line-height:1.9;text-align:center;margin:0 0 10px">⚠️ لو عندك نسخة أقدم من ٧٧٦، امسحها قبل ما تثبّت النسخة دي (التوقيع اتغيّر، فالنسخة الجديدة مش هتتثبت فوق القديمة).</div>
-  <a class="btn apk" id="dlapk" href="/dl/shabab.apk">⬇ حمّل نسخة الأندرويد (APK)<span class="sz" id="dlapksz">…</span></a>
-    <a class="btn web" id="dlweb" href="/app">📄 افتح نسخة الموقع<span class="sz" id="dlwebsz">…</span></a>
+    <a class="btn apk" id="dlapk" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk">نزّل البرنامج<span class="sz" id="dlapksz">١٥٦٫٨ ميجا</span></a>
+    <a class="btn web" id="dlweb" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-959-2026-12-26-lean.html">افتح النسخة في المتصفح<span class="sz" id="dlwebsz">١١٥٫١ ميجا</span></a>
   </div>
-  <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.<br>لينك ثابت بيديك أحدث نسخة دايمًا: <a href="/dl/shabab.apk">shabab.apk</a></div>
+  <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.</div>
 </main>
 <footer>شباب المسيح — كنيسة الشهداء بأسيوط</footer>
-<script>
-(function(){
- function AR(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
- function MB(b){var m=b/1000000;var s=(Math.round(m*10)/10).toFixed(1);return AR(s.replace('.','٫'))+' ميجا'}
- function set(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt}
- fetch('info.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  if(j.version)set('dlver','شباب المسيح '+AR(j.version));
-  if(j.apkBytes)set('dlapksz',MB(j.apkBytes));
-  if(j.htmlBytes)set('dlwebsz',MB(j.htmlBytes));
-  if(j.apk){var a=document.getElementById('dlapk');if(a)a.setAttribute('href',j.apk)}
-  if(j.html){var w=document.getElementById('dlweb');if(w)w.setAttribute('href',j.html)}
-  var d=new Date();
-  var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  set('dldate',AR(d.getDate())+' '+months[d.getMonth()]+' '+AR(d.getFullYear()));
- }).catch(function(){set('dlver','V');set('dlapksz','');set('dlwebsz','')});
-})();
-</script>
 </body>
 </html>
