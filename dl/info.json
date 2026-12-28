@@ -1,10 +1,12 @@
 {
- "version": 959,
- "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
- "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
- "apkBytes": 156780281,
- "html": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-959-2026-12-26-lean.html",
- "htmlBytes": 115148416,
- "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
- "name": "شباب المسيح 959"
+ "version": 960,
+ "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-960-2026-12-28.apk",
+ "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-960-2026-12-28.apk",
+ "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-960-2026-12-28.apk",
+ "apkBytes": 152123129,
+ "apkMd5": "8e030f5239f7e3438f2cc3a735f70801",
+ "html": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-960-2026-12-28.html",
+ "htmlBytes": 108999436,
+ "htmlMd5": "77d4d62cc276f5763d862e18282647a7",
+ "name": "شباب المسيح 960"
 }
