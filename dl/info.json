@@ -1,13 +1,13 @@
 {
- "version": 1007,
+ "version": 1008,
  "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-latest.apk",
  "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab.apk",
- "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-1007-2026-12-30.apk",
+ "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-1008-2026-12-30.apk",
  "apkBytes": 185689452,
- "apkMd5": "36e45dbc2a458ee7ca67edba9bdbdbd3",
- "html": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-1007-2026-12-30.html",
- "htmlBytes": 12518610,
- "htmlMd5": "d4520ffb73e96834a41b154c876ffefa",
+ "apkMd5": "08433b81fc1b80b0277968b89882c72e",
+ "html": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-1008-2026-12-30.html",
+ "htmlBytes": 12520072,
+ "htmlMd5": "",
  "web": "https://shabab-el-masih.github.io/app",
- "name": "شباب المسيح 1007"
+ "name": "شباب المسيح 1008"
 }
