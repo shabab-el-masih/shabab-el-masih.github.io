@@ -25,17 +25,27 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
 </head>
 <body>
 <header>
+<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px">
+  <img src="../assets/icon-192.png" alt="شباب المسيح" width="96" height="96" style="width:96px;height:96px;display:block">
+  <img src="../assets/church.webp" alt="كنيسة الشهداء بأسيوط" width="96" height="96" style="width:96px;height:96px;object-fit:cover;object-position:center;border-radius:50%;display:block">
+</div>
   <h1>✝ <span>شباب المسيح</span> ✝</h1>
   <p>النسخة الحالية</p>
 </header>
+<div style="text-align:center;margin:12px 0 0">
+  <p style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0b1f4d;line-height:1.6">يهمني أعرف رأيكم — ملاحظاتكم وتشجيعكم هيفرق معايا جدًا</p>
+  <a href="https://www.facebook.com/tadrousbahgat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:14px;border:2px solid #d4a017;background:#1877f2;color:#fff;font:inherit;font-weight:900;font-size:14px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true" style="flex:0 0 auto"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5V14h2.78v8h3.22z"/></svg>فيس بوك</a>
+</div>
+
 <main>
   <div class="card">
     <div class="ver" id="dlver">شباب المسيح</div>
     <div class="date" id="dldate">بيتحمّل…</div>
-    <div style="background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;line-height:1.9;text-align:center;margin:0 0 10px">⚠️ لو عندك نسخة أقدم من ٧٧٦، امسحها قبل ما تثبّت النسخة دي (التوقيع اتغيّر، فالنسخة الجديدة مش هتتثبت فوق القديمة).</div>
+    <div style="background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;line-height:1.9;text-align:center;margin:0 0 10px">⚠️ لو عندك نسخة قديمة اوي ومش بتتثبت فوقها، امسحها الأول وبعدين ثبّت النسخة دي.</div>
     <a class="btn apk" id="dlapk" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-latest.apk">نزّل البرنامج<span class="sz" id="dlapksz">كل حاجة جواه، شغال من غير نت</span></a>
     <a class="btn web" id="dlweb" href="https://shabab-masih-app.pages.dev/app">افتح النسخة أونلاين<span class="sz" id="dlwebsz">من غير تحميل — محتاج نت</span></a>
   </div>
+  <button type="button" onclick="pwaGo()" style="display:block;width:100%;margin:10px 0 0;padding:14px 18px;border-radius:14px;border:2px solid #d4a017;background:#0b1f4d;color:#ffe066;font:inherit;font-weight:900;font-size:16px;cursor:pointer">📲 ثبّت البرنامج من المتصفح (من غير APK)</button>
   <div class="note" style="margin-top:10px;font-size:12.5px">لو الأول مش فاتح، جرّب الاحتياطي: <a href="https://shabab-el-masih.github.io/app.html" style="color:#14327a;font-weight:800">shabab-el-masih.github.io/app.html</a></div>
   <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.</div>
 </main>
@@ -75,5 +85,36 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
     .catch(function(){});
 })();
 </script>
+
+<div id="pwaBox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px;direction:rtl">
+ <div style="background:#fffdf4;border:3px solid #d4a017;border-radius:18px;max-width:430px;width:100%;padding:18px;color:#0b1f4d;font-size:16px;line-height:1.9;text-align:right">
+  <b style="font-size:18px">تثبيت البرنامج من المتصفح</b>
+  <div id="pwaBoxBody" style="margin:10px 0 0"></div>
+  <button type="button" onclick="document.getElementById('pwaBox').style.display='none'" style="display:block;width:100%;margin-top:14px;padding:12px;border-radius:14px;border:2px solid #d4a017;background:#0b1f4d;color:#ffe066;font:inherit;font-weight:900;cursor:pointer">تمام</button>
+ </div>
+</div>
+<script>
+var __pwaDef=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();__pwaDef=e});
+function pwaGo(){
+ if(__pwaDef){try{__pwaDef.prompt()}catch(e){} __pwaDef=null; return}
+ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var h=ios?'<div>١. دوس على زرار <b>المشاركة</b> في سفاري.</div><div>٢. اختار <b>إضافة إلى الشاشة الرئيسية</b>.</div><div>٣. دوس <b>إضافة</b>.</div>'
+        :'<div>١. افتح البرنامج في <b>كروم</b> على الأندرويد.</div><div>٢. دوس على <b>التلات نقط</b> فوق على اليمين.</div><div>٣. اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</div><div>٤. دوس <b>تثبيت</b>.</div>';
+ document.getElementById('pwaBoxBody').innerHTML=h;
+ document.getElementById('pwaBox').style.display='flex';
+}
+</script>
+
+<footer id="creditFoot" style="direction:rtl;text-align:center;padding:22px 16px 30px;background:#0b1f4d;color:#fff;border-top:3px solid #f2c94c;font-family:inherit">
+  <div style="max-width:560px;margin:0 auto">
+    <div style="font-size:17px;font-weight:900;color:#ffe066;margin:0 0 14px">تطوير تادرس بهجت</div>
+    <div style="display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:nowrap">
+      <a href="https://www.facebook.com/tadrousbahgat" target="_blank" rel="noopener" style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid #f2c94c;background:#1877f2;color:#fff;font:inherit;font-weight:900;font-size:15px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true" style="flex:0 0 auto"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5V14h2.78v8h3.22z"/></svg>فيس بوك</a>
+      <a href="https://wa.me/201201293933" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب" style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:14px;border:2px solid #f2c94c;background:#25d366;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#06331a" aria-hidden="true" style="flex:0 0 auto"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 004.69 1.2c5.43 0 9.84-4.4 9.84-9.84C21.88 6.4 17.47 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.15-.2-1.17-1.56-1.17-2.97 0-1.4.73-2.1 1-2.39.26-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41z"/></svg></a>
+    </div>
+    <div style="margin:14px 0 0;font-size:15px;font-weight:800;color:#cfe0ff">صلوا من أجل الخدمة ومن أجلي</div>
+  </div>
+</footer>
 </body>
 </html>
