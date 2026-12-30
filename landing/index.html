@@ -75,11 +75,15 @@ img{max-width:100%;display:block}
 footer{background:#0B1F4D;color:#FFF6DC;text-align:center;padding:22px 16px 26px}
 footer p{margin:4px 0;font-size:14px}
 footer .church{font-weight:800;font-size:16px;color:#F2C94C}
-footer .wa{display:inline-flex;align-items:center;gap:10px;margin:14px auto 2px;
-  background:#0E6E60;color:#FFF6DC;text-decoration:none;font-weight:800;font-size:16px;
-  padding:12px 22px;border-radius:14px;border:2px solid #0E6E60}
-footer .wa svg{width:22px;height:22px;flex:0 0 auto}
-footer .wa span{display:inline-block}
+footer .dev{margin:10px 0 0;font-size:15px;color:#FFF6DC;font-weight:700}
+footer .social{display:flex;gap:12px;justify-content:center;align-items:stretch;
+  width:100%;max-width:340px;margin:14px auto 0}
+footer .sbtn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 8px;border-radius:14px;text-decoration:none;font-weight:800;font-size:15px;line-height:1}
+footer .sbtn svg{width:20px;height:20px;flex:0 0 auto}
+footer .fb{background:#0F56B3;color:#FFFFFF;border:2px solid #0F56B3}
+footer .wa{background:#0E6E60;color:#FFF6DC;border:2px solid #0E6E60}
+footer .pray-line{margin:16px 0 0;font-size:15px;font-weight:800;color:#F2C94C}
 
 @media (min-width:760px){
   .card.wide{flex-direction:row;justify-content:center;gap:16px;text-align:right;padding:20px 24px}
@@ -150,13 +154,17 @@ footer .wa span{display:inline-block}
 </main>
 
 <section class="words">
-  <p class="pray">صلوا من أجل الخدمة ومن أجلي</p>
   <p class="meet">تعيش وتصلي… ومستنينك يوم الحد من ٧ لـ ٩ مساء</p>
 </section>
 
 <footer>
   <p class="church">كنيسة الشهداء بأسيوط</p>
-  <a class="wa" href="https://wa.me/201201293933" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.02a9.9 9.9 0 0 0-8.5 14.95L2 22l5.16-1.5a9.9 9.9 0 1 0 4.88-18.48zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.08.9.87-3-.2-.31a8.2 8.2 0 1 1 6.89 3.73zm4.52-6.13c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.23-.16-.48-.29z"/></svg><span>كلّمنا على واتساب</span></a>
+  <p class="dev">تطوير تادرس بهجت</p>
+  <div class="social">
+    <a class="sbtn fb" href="https://www.facebook.com/tadrousbahgat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33v7.03C18.34 21.24 22 17.08 22 12.06z"/></svg><span>فيس بوك</span></a>
+    <a class="sbtn wa" href="https://wa.me/201201293933" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.02a9.9 9.9 0 0 0-8.5 14.95L2 22l5.16-1.5a9.9 9.9 0 1 0 4.88-18.48zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.08.9.87-3-.2-.31a8.2 8.2 0 1 1 6.89 3.73zm4.52-6.13c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.23-.16-.48-.29z"/></svg><span>واتساب</span></a>
+  </div>
+  <p class="pray-line">صلوا من أجل الخدمة ومن أجلي</p>
 </footer>
 
 </body>
