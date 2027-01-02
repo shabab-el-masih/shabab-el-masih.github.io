@@ -50,7 +50,7 @@
 
 <!-- build-stamp: 1798804635 -->
 
-<style id="noTTSstyle">#mh5{display:none!important}#scr [data-mshare="pray"]{display:none!important}#mxc .cd.mqhead #qaShareB,#mxc .cd.mqhead .cpb.shb{display:none!important}.mcd985 .ic b[title="فيه تسجيل صوتي"]{display:none!important}#smDock .sd-seek{display:none!important}#smDock{gap:4px!important;padding:6px!important}#smDock .sd-b{min-width:32px!important;height:32px!important;font-size:12.5px!important;padding:0 4px!important}#smMini{position:fixed;bottom:calc(var(--ftr) + 8px);left:10px;z-index:47;width:44px;height:44px;border-radius:99px;border:2px solid #d4a017;background:linear-gradient(#0d1b38,#060e1f);color:#ffe9a8;font-size:19px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35);padding:0}#smMini.on{display:flex}#sm-a-mini{display:none!important}audio{display:none!important}.pscr{display:flex;flex-direction:column}.pcard{display:flex;flex-direction:column;justify-content:center;gap:8px;background:linear-gradient(160deg,#fffdf5 0%,#fff4d6 55%,#ffefc2 100%);border:2px solid #d4a017;border-radius:20px;box-shadow:0 6px 18px rgba(11,31,77,.10),inset 0 1px 0 #fff;padding:18px 14px;transition:transform .25s ease;transform-origin:center}.pcard.pflipping{transform:rotateY(88deg)}.pface{display:none}.pface.on{display:block}.pflipTip{text-align:center;font-size:11.5px;color:#7b88a6;margin:6px 0 0}input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}input#pq{background-image:none}.cdexplain,.tabsearch .cdspk,#askSpeak,.bbf-listen,[data-a="spk"],[data-a="stop"]{display:none!important}.khtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+<style id="noTTSstyle">#mh5{display:none!important}#scr [data-mshare="pray"]{display:none!important}#mxc .cd.mqhead #qaShareB,#mxc .cd.mqhead .cpb.shb{display:none!important}.mcd985 .ic b[title="فيه تسجيل صوتي"]{display:none!important}#smDock .sd-seek{display:none!important}#smDock{gap:4px!important;padding:6px!important}#smDock .sd-b{min-width:32px!important;height:32px!important;font-size:12.5px!important;padding:0 4px!important}#smMini{position:fixed;bottom:calc(var(--ftr) + 8px);left:10px;z-index:47;width:44px;height:44px;border-radius:99px;border:2px solid #d4a017;background:linear-gradient(#0d1b38,#060e1f);color:#ffe9a8;font-size:19px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35);padding:0}#smMini.on{display:flex}#sm-a-mini{display:none!important}audio{display:none!important}.pscr{display:flex;flex-direction:column}.pcard{display:flex;flex-direction:column;justify-content:center;gap:8px;background:linear-gradient(160deg,#fffdf5 0%,#fff4d6 55%,#ffefc2 100%);border:2px solid #d4a017;border-radius:20px;box-shadow:0 6px 18px rgba(11,31,77,.10),inset 0 1px 0 #fff;padding:18px 14px;transition:transform .25s ease;transform-origin:center}.pcard.pflipping{transform:rotateY(88deg)}.pface{display:none}.pface.on{display:block}.pflipTip{text-align:center;font-size:11.5px;color:#7b88a6;margin:6px 0 0}input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}input#pq{background-image:none}.cdexplain,.tabsearch .cdspk,#askSpeak,[data-a="spk"],[data-a="stop"]{display:none!important}.khtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .khtoc .bt{margin:0;flex:0 0 auto;font-size:14px;padding:8px 12px}
 .khsec h3{color:inherit}
 .expd-body{font-size:15.5px;line-height:2;color:#0B1F4D;padding-top:4px}
@@ -63,12 +63,27 @@ html.night .expd-body{color:#EAF0FB}
 html.night #scr details.expd{background:#0f1a30;border-color:#C9A648}
 html.night #scr details.expd>summary{color:#FFE9A8}
 </style>
-<script id="noTTSshim">(function(){try{var s=window.speechSynthesis;if(s){['speak','cancel','pause','resume'].forEach(function(k){try{s[k]=function(){}}catch(e){}})}window.__noTTS=1;}catch(e){}})();</script>
+<script id="noTTSshim">(function(){try{
+  /* v1110: TTS مقفول في كل البرنامج زي الأول. شاشة الكتاب المقدس بس بتفتحه لنفسها عبر __ttsAllow */
+  window.__ttsAllow=false;
+  var s=window.speechSynthesis;
+  if(s){
+    var orig={};
+    ['speak','cancel','pause','resume'].forEach(function(k){
+      try{
+        orig[k]=s[k].bind(s);
+        s[k]=function(){ if(!window.__ttsAllow) return; return orig[k].apply(s,arguments); };
+      }catch(e){}
+    });
+    window.__ttsOrig=orig;
+  }
+  window.__noTTS=1;
+}catch(e){}})();</script>
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1109';try{document.documentElement.setAttribute('data-appv','1109')}catch(e){};</script>
+<script>window.APPV='1110';try{document.documentElement.setAttribute('data-appv','1109')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -374,7 +389,7 @@ html body #mxc .qag .cd, #scr .qag .cd *{text-align:center!important}
 html body #mxc .cd.mqhead#mxc .cd.mqhead, #scr .cd.mqhead{min-height:0!important;height:auto!important;padding-bottom:10px!important}
 #scr .cd.mqhead .mqday{line-height:1.35!important;margin:2px 0 6px!important}
 #scr .cd.mqhead .sm{margin:2px 0 0!important}
-#scr #mxm.rdt.rdf .mh, #scr #mxm.rdt.rdf .mt, #scr #mxm.rdt.rdf #mxc .sm, #scr #mxm.rdt.rdf #mxc .tag, #scr #mxm.rdt.rdf #mxc select, #scr #mxm.rdt.rdf #mxc .qag{display:none}
+
 #scr .qag.mw{display:block!important}
 #scr .qag.mw>.cd{width:100%!important;margin:0 0 10px!important;box-sizing:border-box}
 #scr .qag.mw .bt{width:100%;margin-top:8px}
@@ -926,6 +941,8 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
 
 <script src="alarms-bridge.js"></script>
 <script src="bible-feature.js"></script>
+<script src="online-room.js"></script>
+<script src="online-room-ui.js"></script>
 <script src="prod4-quiz-player.js"></script>
 <script src="stories-data.js"></script>
 <script src="stories.js"></script>
@@ -949,7 +966,8 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
     if(saveData())return;
     try{ if(typeof window._askData==='function') window._askData(); }catch(e){}
     /* v1109: تسخين بيانات الترانيم في الخلفية — التابة تفتح فورًا */
-    try{ if(!window.__HYALL && typeof loadScript==='function'){ loadScript('data/hy-all.js').then(function(){ try{ buildHyAll(); }catch(e){} }).catch(function(){}); } }catch(e){}
+    /* v1110: التسخين على واي فاي بس — ١٥ ميجا من بيانات الشاب مش حاجة ناخدها منه */
+    try{ var _cn=navigator.connection||null; if(_cn && _cn.type==='wifi' && !_cn.saveData && !window.__HYALL && typeof loadScript==='function'){ loadScript('data/hy-all.js').then(function(){ try{ buildHyAll(); }catch(e){} }).catch(function(){}); } }catch(e){}
     try{ if(!window.KATAMEROS_AR && typeof _inj==='function') _inj('data/KATAMEROS_AR.js').catch(function(){}); }catch(e){}
   }
   function start(){
@@ -1173,7 +1191,7 @@ function setScreen(html,title){
   if(CUR==='meal')try{mealFixDom()}catch(e){}
   try{explainAll(SCR)}catch(e){}
   try{if(CUR==='cf'&&window.__cfPaint)window.__cfPaint()}catch(e){}
-  try{if(CUR==='meal')faOrigWire()}catch(e){}
+  try{if(CUR==='meal'){faOrigWire();storiesWire()}}catch(e){}
   try{if(CUR==='meal'){auWire();setTimeout(auWire,400);setTimeout(auWire,1200);setTimeout(auWire,2500)}}catch(e){}
   try{if(CUR==='mbd')mbdMind()}catch(e){}   /* v1106: فورًا مع الرسم — مش بعد ٨٠ مللي (كان بيزحزح القايمة ١٤٢px) */
   try{if(CUR==='alm')almRem()}catch(e){}
@@ -1217,7 +1235,7 @@ function nightContrast(){
 function topBarHTML(){
   var nm=''; try{var o=JSON.parse(localStorage.getItem('shabab_user')||'null');nm=(o&&o.name)||''}catch(e){}
   var h='<div id="au3b"><button type="button" id="attb">'+(nm?('أهلاً '+esc(nm)):'دوس و سجل اسمك')+'<small>'+(nm?'اسمك محفوظ على جهازك':'اكتب اسمك مرة واحدة وكل ما تخلّص الصلوات بتاخد نقط')+'</small></button></div>';
-  h+='<div id="mxr"><button type="button" id="rdm">أ−</button><button type="button" id="rdp">أ+</button><button type="button" id="rdn">🌙 ليلي</button><button type="button" id="rdf">🎯 تركيز</button><button type="button" data-go="notif">🔔 الإشعارات</button></div>';
+  h+='<div id="mxr"><button type="button" id="rdm">أ−</button><button type="button" id="rdp">أ+</button><button type="button" id="rdn">🌙 ليلي</button><button type="button" data-go="notif">🔔 الإشعارات</button></div>';
   h+='<div class="qwrap"><input id="v7q" type="search" enterkeyhint="search" placeholder="دور في صلاة أو آية أو قول أو ترنيمة" autocomplete="off"></div>';
   return h;
 }
@@ -1335,6 +1353,18 @@ function mealHTML(){
     ref:_nref((D0&&D0.verseRef)||x.ref||''), say:(D0&&D0.saying)||'', father:(D0&&D0.father)||'',
     qq:(D0&&D0.question)||'', qa:(D0&&D0.answer)||'', lp:(D0&&D0.lordsPrayer)||'',
     note:(D0&&D0.note)||'', refl:(D0&&D0.reflect)||'', topic:(D0&&D0.title)||x.topic||'' };
+  /* v1110: المصدر الوحيد لليوم هو meal-final، مربوط بالتاريخ الفعلي (مش برقم يوم متسلسل) */
+  try{
+    if(!MDAY && window.SMMealCards){
+      var _mf=window.SMMealCards.today();
+      if(_mf){
+        if(_mf['عنوان اليوم'])M.topic=_mf['عنوان اليوم'];
+        if(_mf['أقرب آية'])M.verse=_mf['أقرب آية'];
+        if(_mf['المرجع'])M.ref=_nref(_mf['المرجع']);
+        if(_mf['الصلاة السهمية'])M.pray=_mf['الصلاة السهمية'];
+      } else if(!window.__MFLK){ window.__MFLK=1; try{ window.SMMealCards.load().then(function(){ window.__MFLK=0; if(CUR==='meal')setScreen(mealHTML(),TITLES.meal) }).catch(function(){window.__MFLK=0}) }catch(e){ window.__MFLK=0 } }
+    }
+  }catch(e){}
   var t=window.__MEAL_TPL||'';
   t=t.replace(/\{\{(\w+)\}\}/g,function(_,k){var v=M[k];return v==null?'':esc(v)});
   t=t.replace(/اليوم ٣٦٦|٣٦٦/g,ar(x.day));
@@ -1779,7 +1809,9 @@ function tplGo(k){
     mark();
   }).catch(function(){setScreen('<div class="cd">مش قادر أحمّل الشاشة</div>','شباب المسيح')});
 }
+try{ if(localStorage.getItem('rn.focus'))localStorage.removeItem('rn.focus'); document.documentElement.classList.remove('focusmode'); }catch(e){}
 function go(k){
+  try{ if(k!=='read'&&window.__bfStop) window.__bfStop(); }catch(e){}   /* v1110: نسيب الاستماع لما نخرج من الكتاب */
   if(TOP[k]){ try{SUB.classList.remove('on')}catch(e){} }
   if(typeof k==='string'&&k!=='night')CUR=k;
   try{
@@ -2896,7 +2928,7 @@ function meHTML(){
   h+='<a class="bt" style="display:block;text-align:center;text-decoration:none" href="'+esc(DEV_FB)+'" target="_blank" rel="noopener noreferrer">📘 صفحة المطور على فيسبوك</a>';
   h+='<a class="bt" style="display:block;text-align:center;text-decoration:none" href="'+esc(DEV_SARAHA)+'" target="_blank" rel="noopener noreferrer">✉️ ابعت على صراحة</a>';
   h+='</div>';
-  h+='<div class="cd"><h3>عن البرنامج</h3><div class="sm">شباب المسيح — إصدار جديد.</div>'+
+  h+='<div class="cd"><h3>عن البرنامج</h3><div class="sm">شباب المسيح — نسخة '+ar(String(window.APPV||''))+'</div>'+
      '<div class="sm" style="margin-top:6px">كل بياناتك محفوظة على جهازك.</div></div>';
   return h;
 }
@@ -3574,17 +3606,13 @@ function recHTML(){
 }
 function renderTl(){setScreen(recHTML(),'<b>🎙️</b> تسجيلات الاجتماع');mark()}
 function recFetch(){
-  if(navigator.onLine===false){REC_ST='عشان تجيب الجديد، افتح النت.';renderTl();return}
-  var url='https://drive.google.com/embeddedfolderview?id='+REC_FOLDER+'#list';
-  fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-    var re=/href="https?:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{20,})[^"]*"[^>]*>([^<]{2,200})</g,m,out=[];
-    while((m=re.exec(t)))out.push({id:m[1],raw:m[2].replace(/&amp;/g,'&').trim()});
-    if(out.length){
-      REC_LIVE=out.map(function(o){return {n:recName(o.raw),raw:o.raw,id:o.id}});
-      REC_ST='اتحدّثت من الدرايف: '+ar(REC_LIVE.length)+' تسجيل.';
-    } else REC_ST='باعرض اللي محفوظ عندك.';
-    if(CUR==='tl')renderTl();
-  }).catch(function(){try{ if(!(REC_LIVE&&REC_LIVE.length)) REC_ST=''; if(CUR==='tl')renderTl() }catch(e){}});
+  /* v1110: درايف مش بيبعت CORS — مفيش fetch للدرايف خلاص. القايمة محلية في sm-recordings.data.js */
+  REC_LIVE=null;
+  try{
+    var n=(typeof recList==='function')?recList().length:0;
+    REC_ST = n ? ('التسجيلات المحفوظة في البرنامج: '+ar(n)+' تسجيل.') : 'لسه مفيش تسجيلات محفوظة في البرنامج — افتح المجلد على درايف.';
+  }catch(e){ REC_ST='لسه مفيش تسجيلات محفوظة في البرنامج — افتح المجلد على درايف.'; }
+  if(CUR==='tl')renderTl();
 }
 function goTl(){REC_OPEN=-1;renderTl();recFetch()}
 /* ===== الأخيرة ===== */
@@ -3795,6 +3823,10 @@ function ggStop(){try{if(GG.tid){clearInterval(GG.tid);GG.tid=null}}catch(e){}}
 function ggState(){return GG}
 function ggSetupHTML(){
   var h='<div class="cd" style="text-align:center"><h3>🎲 لعبة جماعية على موبايل واحد</h3>'+
+    '<div class="sm">الهوست يفتح غرفة ويبعت الكود، والباقي ينضم بكوده.</div>'+
+    '<button class="bt pri" type="button" style="width:100%;margin-top:8px" onclick="try{SMOnlineUI.open({mount:document.getElementById(\'oronSlot\')})}catch(e){}">افتح الأونلاين</button>'+
+    '<div id="oronSlot"></div></div>'+
+    '<div class="cd" style="text-align:center"><h3>🎲 لعبة جماعية على موبايل واحد</h3>'+
     '<div class="sm">لاعبين كتير، أدوار، وقت، وترتيب في الآخر. الأسئلة من أسئلة الشباب اللي في البرنامج.</div></div>';
   h+='<div class="cd"><h3>عدد اللاعبين</h3><div class="setrow" style="flex-wrap:nowrap;gap:6px">';
   for(var n=2;n<=8;n++)h+='<button class="bt setb ggN'+(GG.players.length===n?' on':'')+'" data-gg="n" data-n="'+n+'" style="flex:1 1 0;min-width:0;width:auto;padding:10px 0">'+ar(String(n))+'</button>';
@@ -4172,7 +4204,11 @@ var GG={st:0,players:[],round:0,totalR:10,turn:0,q:null,left:30,tid:null,done:0}
 function ggStop(){try{if(GG.tid){clearInterval(GG.tid);GG.tid=null}}catch(e){}}
 function ggState(){return GG}
 function ggSetupHTML(){
-  var h='<div class="cd" style="text-align:center"><h3>🎲 لعبة جماعية على موبايل واحد</h3>'+
+  var h='<div class="cd" style="border-color:#0b1f4d"><h3>🌐 أونلاين — كل واحد على موبايله</h3>'+
+    '<div class="sm">الهوست يفتح غرفة ويبعت الكود، والباقي ينضم بكوده.</div>'+
+    '<button class="bt pri" type="button" style="width:100%;margin-top:8px" onclick="try{SMOnlineUI.open({mount:document.getElementById(\'oronSlot\')})}catch(e){}">افتح الأونلاين</button>'+
+    '<div id="oronSlot"></div></div>'+
+    '<div class="cd" style="text-align:center"><h3>🎲 لعبة جماعية على موبايل واحد</h3>'+
     '<div class="sm">لاعبين كتير، أدوار، وقت، وترتيب في الآخر. الأسئلة من أسئلة الشباب اللي في البرنامج.</div></div>';
   h+='<div class="cd"><h3>عدد اللاعبين</h3><div class="setrow" style="flex-wrap:nowrap;gap:6px">';
   for(var n=2;n<=8;n++)h+='<button class="bt setb ggN'+(GG.players.length===n?' on':'')+'" data-gg="n" data-n="'+n+'" style="flex:1 1 0;min-width:0;width:auto;padding:10px 0">'+ar(String(n))+'</button>';
@@ -4554,6 +4590,37 @@ function almRem(){
 
 
 /* ===== قول الأب: زرار «النص الأصلي» تحت العامية (مش بيظهر في الأيام اللي مفيهاش قول) ===== */
+function storiesWire(){
+  /* v1110: كارت «قصة اليوم» — نص حرفي من الأنبا تكلا + إسناد ولينك الصفحة */
+  try{
+    var box=SCR; if(!box)return;
+    if(box.querySelector('[data-story-card]'))return;
+    var nm=new Date();
+    var k=('0'+(nm.getMonth()+1)).slice(-2)+'-'+('0'+nm.getDate()).slice(-2);
+    function paint(){
+      try{
+        var S=window.SM_STORIES; if(!S||!S.days||!S.days.length)return;
+        var rec=null,i;
+        for(i=0;i<S.days.length;i++){ if(S.days[i].key===k){rec=S.days[i];break} }
+        if(!rec&&k==='02-29'){ for(i=0;i<S.days.length;i++){ if(S.days[i].key==='02-28'){rec=S.days[i];break} } }
+        if(!rec)return;
+        if(box.querySelector('[data-story-card]'))return;
+        var cd=document.createElement('div');
+        cd.className='cd'; cd.setAttribute('data-story-card','1');
+        var h='';
+        h+='<h3>'+esc(rec.card_label||'قصة اليوم')+'</h3>';
+        if(rec.title)h+='<div class="v" style="font-weight:800;margin-top:4px">'+esc(rec.title)+'</div>';
+        if(rec.text)h+='<div class="sm" style="margin-top:8px;text-align:right;line-height:1.95;white-space:pre-line">'+esc(rec.text)+'</div>';
+        h+='<div class="sm" style="margin-top:10px">'+esc(rec.attribution||rec.source||'المصدر: موقع الأنبا تكلا هيمانوت')+'</div>';
+        if(rec.url)h+='<a class="bt" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="'+esc(rec.url)+'" target="_blank" rel="noopener noreferrer">📖 افتح القصة على الأنبا تكلا</a>';
+        cd.innerHTML=h;
+        box.appendChild(cd);
+      }catch(e){}
+    }
+    if(window.SM_STORIES){ paint(); return }
+    try{ _inj('data/stories366.js').then(paint).catch(function(){}) }catch(e){}
+  }catch(e){}
+}
 function faOrigWire(){
   try{
     var box=SCR; if(!box||!window.SMMealCards)return;
@@ -4565,7 +4632,7 @@ function faOrigWire(){
     window.SMMealCards.load().then(function(){
       /* اليوم اللي معروض في الشاشة (مش بالضرورة النهارده) */
       var rec=null;
-      try{ var mc=(typeof mealCur==='function')?mealCur():null; if(mc&&mc.day!=null)rec=window.SMMealCards.byDay(mc.day) }catch(e){}
+      try{ rec=window.SMMealCards.today() }catch(e){}
       if(!rec)rec=window.SMMealCards.today();
       if(!rec)return;
       /* مصدر واحد للقول: meal-final — نكتبه فوق اللي جاي من DAYS */
@@ -5015,13 +5082,12 @@ try{document.getElementById('h2vnum').textContent=ar(String(window.APPV||'1102')
   function apply(){var v=fzGet();var sc=document.getElementById('scr');if(sc){try{sc.style.zoom=v}catch(e){}}}
   window.__fzStep=function(d){fzSet(fzGet()+(parseInt(d,10)||0)*0.05);var n=document.getElementById('fznow');if(n)n.textContent=ar(Math.round(fzGet()*100))+'٪';};
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('#rdm,#rdp,#rdn,#rdf,#attb'):null;
+    var t=e.target&&e.target.closest?e.target.closest('#rdm,#rdp,#rdn,#attb'):null;
     if(!t)return;
     var id=t.id;
     if(id==='rdm')fzSet(fzGet()-0.05);
     else if(id==='rdp')fzSet(fzGet()+0.05);
     else if(id==='rdn'){try{go('night')}catch(x){}}
-    else if(id==='rdf'){var __fo=document.documentElement.classList.toggle('focusmode');try{localStorage.setItem('rn.focus',__fo?'1':'0')}catch(x){}}
     else if(id==='attb'){
       var nm=null; if(window.__askText){ window.__askText('اكتب اسمك','',function(v){ if(v&&v.trim()){var o={};try{o=JSON.parse(localStorage.getItem('shabab_user')||'{}')||{}}catch(e){}o.name=v.trim();try{localStorage.setItem('shabab_user',JSON.stringify(o))}catch(e){}try{mark()}catch(e){}try{go('me')}catch(e){}} }); return; }
       if(nm&&nm.trim()){var o={};try{o=JSON.parse(localStorage.getItem('shabab_user')||'{}')||{}}catch(x){}
@@ -5266,8 +5332,6 @@ setTimeout(function(){
     var __on=h.classList.contains('night');
     ['v7n','rdn795','night626','easy1005'].forEach(function(c){document.body.classList.toggle(c,__on);h.classList.toggle(c,__on)});
     document.body.setAttribute('data-night',__on?'1':'0');
-    /* v1103: وضع التركيز محفوظ زي الليلي */
-    try{ if(localStorage.getItem('rn.focus')==='1')h.classList.add('focusmode'); }catch(e){}
   }catch(e){}
   /* v1103: إعادة جدولة المنبهات على النظام بعد أي فتحة */
   setTimeout(function(){ try{ if(window.AlarmBridge&&window.AlarmBridge.resync)window.AlarmBridge.resync(); }catch(e){} },2500);
@@ -7074,6 +7138,7 @@ html.night .rdqbtn{background:#12203f!important;color:#FFE9A8!important}
 })();
 </script>
 
+<style>html.night .cn,body.night .cn{color:#d9b45a!important}</style>
 <script id="confMerge">
 (function(){
  var done=false, cur='';
@@ -7083,7 +7148,11 @@ html.night .rdqbtn{background:#12203f!important;color:#FFE9A8!important}
   for(var i=0;i<D.sections.length;i++){
    var sc=D.sections[i];
    h+='<details style="margin:8px 0;border:1.5px solid #d4a017;border-radius:12px;padding:6px 10px"><summary style="font-weight:900;font-size:16px;cursor:pointer">'+esc(sc.n)+' ('+sc.items.length+')</summary>';
-   for(var j=0;j<sc.items.length;j++) h+='<div class="v" style="margin:6px 0;line-height:1.9">'+esc(sc.items[j])+'</div>';
+   var NN=(D.notes||[]).filter(function(x){return x.section===sc.n});
+   for(var j=0;j<sc.items.length;j++){ h+='<div class="v" style="margin:6px 0;line-height:1.9">'+esc(sc.items[j])+'</div>';
+     var nt=null; for(var q=0;q<NN.length;q++) if(+NN[q].item_no===j+1) nt=NN[q];
+     if(nt) h+='<div class="cn" style="font-size:12px;line-height:1.6;margin:0 0 8px;opacity:.85;color:#8a6d1f" onclick="event.stopPropagation()">'+esc(nt.label||'توضيح')+': '+esc(nt.note)+'</div>';
+   }
    h+='</details>';
   }
   if(D.extra&&D.extra.length){ h+='<details style="margin:8px 0"><summary style="font-weight:900">\u0645\u0644\u0627\u062d\u0638\u0627\u062a</summary>';
@@ -7299,5 +7368,29 @@ window.__askText=function(title,def,cb){
 #navBack{min-height:40px}
 #scr a[href^="http"]{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
 </style>
+
+<script id="hashRoute1110">(function(){
+  /* v1110: اللينك المباشر لتابة — /app#games يفتح الألعاب */
+  function target(h){
+    h=String(h||'').replace(/^#\/?/,'').split('?')[0];
+    try{ h=decodeURIComponent(h) }catch(e){}
+    if(!h)return null;
+    var T=null; try{ T=(typeof TITLES!=='undefined')?TITLES:window.TITLES }catch(e){}
+    if(T&&T[h])return h;
+    var HB=null; try{ HB=(typeof HUB!=='undefined')?HUB:window.HUB }catch(e){}
+    if(HB)for(var i=0;i<HB.length;i++)if(HB[i]&&HB[i][0]===h)return h;
+    var A={bible:'read',favorites:'fav',prayers:'pray'};
+    return A[h]||null;
+  }
+  function run(){
+    var k=target(location.hash); if(!k)return false;
+    try{ go(k) }catch(e){ return false }
+    try{ return window.CUR===k }catch(e){ return false }
+  }
+  window.addEventListener('hashchange',function(){ if(!run()){ var n=0; (function t(){ if(run()||++n>5)return; setTimeout(t,300) })() } });
+  (function(){ var n=0; (function t(){ if(run()||++n>5)return; setTimeout(t,300) })(); })();
+})();</script>
+
+
 </body>
 </html>

@@ -45,6 +45,7 @@
     '.bbf.bbf-night{--bb-bg:#0e1424;--bb-card:#101a33;--bb-ink:#FFF8DE;--bb-line:#C9A648;--bb-sub:#c9cde0;--bb-accent:#d4a017;--bb-on:#09204A}',
     '.bbf *{box-sizing:border-box}',
     '.bbf .bbf-bar{display:flex;gap:8px;align-items:center;height:52px;min-height:52px;max-height:52px}',
+    'html body #scr .bbf .bbf-bar .bbf-b, html body #scr .bbf .bbf-bar .bbf-c{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;font-size:15px!important;padding:0 8px!important;text-align:right!important}',
     '.bbf select,.bbf input[type=search]{flex:1 1 0;min-width:0;height:44px;border:2px solid var(--bb-line);border-radius:12px;',
     ' background:var(--bb-card);color:var(--bb-ink);font:inherit;font-size:15px;font-weight:700;padding:0 10px}',
     '.bbf .bbf-b{flex:1 1 auto;min-width:0;height:44px;min-height:44px;border:2px solid var(--bb-line);border-radius:12px;background:var(--bb-card);color:var(--bb-ink);font:inherit;font-weight:800;font-size:16px;padding:0 10px;cursor:pointer}',
@@ -61,6 +62,7 @@
     '.bbf .bbf-sm{font-size:14px;font-weight:700;color:var(--bb-sub);line-height:1.7}',
     '.bbf .bbf-h{font-size:18px;font-weight:900;margin:0 0 6px;text-align:center}',
     '.bbf .bbf-tx{font-size:21px;line-height:2.1}',
+    'html body #scr .bbf .bbf-tx, html body #scr .bbf .bbf-tx p{text-align:right!important}',
     '.bbf .bbf-tx p{margin:6px 0;cursor:pointer}',
     '.bbf .bbf-tx p sup{color:var(--bb-accent);font-weight:800;font-size:.7em;margin-inline-end:4px}',
     '.bbf .bbf-note{font-size:14px;line-height:1.7;margin-top:4px;border-inline-end:3px solid var(--bb-line);padding:4px 8px;color:var(--bb-sub)!important;background:rgba(201,166,72,.14);border-radius:6px;display:block}',
@@ -85,9 +87,10 @@
 
   /* ---------- الصوت ---------- */
   function makeSpeaker(opt) {
-    var token = 0, pending = null, current = null;
+    var token = 0, pending = null, current = null, vcTries = 0;
     function stop() {
-      token++; pending = null; current = null;
+      token++; pending = null; current = null; vcTries = 0;
+      try { if (window.__ttsAllow) { window.__ttsAllow = true; } } catch (e) {}
       try { if (opt.stopSpeak) opt.stopSpeak(); } catch (e) {}
       try { if (window.AndroidTTS && AndroidTTS.stop) AndroidTTS.stop(); } catch (e) {}
       try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
@@ -128,9 +131,14 @@
       if (!used) {
         try {
           if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+            /* v1110: لو الجهاز مفيهوش أصوات خالص، منسيبش الشاشة تلف في حلقة */
+            var ss = window.speechSynthesis;
+            var vs0 = (ss.getVoices && ss.getVoices()) || [];
+            if (!vs0.length) { clearTimeout(wd); return false; }
             var u = new SpeechSynthesisUtterance(String(text));
             u.lang = 'ar-EG'; u.rate = 0.95;
             var v = pickVoice(); if (v) u.voice = v;
+            try { window.__ttsAllow = true; } catch (e) {}   /* v1110: الكتاب المقدس بس */
             u.onend = function () { clearTimeout(wd); fin(); };
             u.onerror = function () { clearTimeout(wd); fin(); };
             window.speechSynthesis.speak(u); used = true;
@@ -167,7 +175,10 @@
     var BIB = null, ready = null, root = null, bodyEl = null;
     var S = {
       book: 0, chapter: 1, view: 'read', q: '', results: [], notes: {},
-      listening: false, i: 0, list: [], auto: true, sel: null
+      listening: false, i: 0, list: [], auto: true, sel: null,
+      fav: store.get('bbf_fav_v1') || {},
+      set: store.get('bbf_set_v1') || { diac: 1, nums: 1, lines: 0 },
+      last: store.get('bbf_last_v1') || null
     };
     var speaker = makeSpeaker(opt);
     var listeners = [];
@@ -227,6 +238,15 @@
       if (opt.injectCss !== false) {
         var st = document.createElement('style'); st.id = 'bbf-css'; st.textContent = CSS;
         (document.head || document.documentElement).appendChild(st);
+        var st2 = document.getElementById('bbf-css2');
+        if (!st2) { st2 = document.createElement('style'); st2.id = 'bbf-css2';
+          st2.textContent = '.bbf-set{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}' +
+            '.bbf-setl{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;opacity:.9}' +
+            '.bbf-star{background:none;border:0;font-size:19px;line-height:1;padding:0 2px;margin-inline-start:6px;color:#d4a017;cursor:pointer;vertical-align:middle}' +
+            '.bbf-star-on{color:#e8a600}' +
+            '.bbf-lines .bbf-tx p{display:block;border-bottom:1px dashed rgba(0,0,0,.08);padding-bottom:6px}' +
+            '.bbf-resume{border:2px solid #d4a017}';
+          (document.head || document.documentElement).appendChild(st2); }
       }
       root = document.createElement('div');
       root.className = 'bbf' + (opt.theme === 'night' ? ' bbf-night' : '');
@@ -246,6 +266,12 @@
         '  <label class="bbf-auto"><input type="checkbox" class="bbf-auto-cb" checked> تلقائي</label>' +
         '  <button type="button" class="bbf-btn bbf-notes"></button>' +
         '</div>' +
+        '<div class="bbf-set">' +
+        '  <label class="bbf-setl"><input type="checkbox" class="bbf-set-diac"> تشكيل</label>' +
+        '  <label class="bbf-setl"><input type="checkbox" class="bbf-set-nums"> أرقام</label>' +
+        '  <label class="bbf-setl"><input type="checkbox" class="bbf-set-lines"> سطر لكل آية</label>' +
+        '  <button type="button" class="bbf-btn bbf-favs">⭐ مفضلتي</button>' +
+        '</div>' +
         '<div class="bbf-body"></div>';
       mount.innerHTML = '';
       mount.appendChild(root);
@@ -259,6 +285,12 @@
       on(root.querySelector('.bbf-notes'), 'click', function () { S.view = 'notes'; paint(); });
       on(root.querySelector('.bbf-auto-cb'), 'change', function () { S.auto = !!this.checked; });
       root.querySelector('.bbf-auto-cb').checked = S.auto;
+      var sd = root.querySelector('.bbf-set-diac'), sn = root.querySelector('.bbf-set-nums'), sl = root.querySelector('.bbf-set-lines');
+      sd.checked = !!S.set.diac; sn.checked = !!S.set.nums; sl.checked = !!S.set.lines;
+      on(sd, 'change', function () { S.set.diac = this.checked ? 1 : 0; store.set('bbf_set_v1', S.set); paint(); });
+      on(sn, 'change', function () { S.set.nums = this.checked ? 1 : 0; store.set('bbf_set_v1', S.set); paint(); });
+      on(sl, 'change', function () { S.set.lines = this.checked ? 1 : 0; store.set('bbf_set_v1', S.set); paint(); });
+      on(root.querySelector('.bbf-favs'), 'click', function () { S.view = 'fav'; paint(); });
     }
 
     /* --- الرسم --- */
@@ -279,17 +311,41 @@
 
     function paintRead() {
       var b = BIB[S.book]; if (!b) { bodyEl.innerHTML = '<div class="bbf-card bbf-empty bbf-sm">مفيش بيانات.</div>'; return; }
-      var vs = b[2][S.chapter - 1] || [], h = '<div class="bbf-card"><div class="bbf-h">' + esc(refName()) + '</div><div class="bbf-tx">';
+      var vs = b[2][S.chapter - 1] || [], h = '';
+      if (S.last && !S.resumeSeen && (+S.last.book !== S.book || +S.last.chapter !== S.chapter)) {
+        var lb = BIB[+S.last.book];
+        if (lb) h += '<div class="bbf-card bbf-resume"><div class="bbf-sm">كمّل من حيث وقفت</div>' +
+          '<div class="bbf-row"><b>' + esc(lb[1]) + ' ' + AR(S.last.chapter) + '</b>' +
+          '<button type="button" class="bbf-btn bbf-pri bbf-resume-go">افتح</button></div></div>';
+      }
+      h += '<div class="bbf-card"><div class="bbf-h">' + esc(refName()) + '</div><div class="bbf-tx">';
       for (var i = 0; i < vs.length; i++) {
         if (!vs[i]) continue;
         var o = verseNote(S.book, S.chapter, i + 1);
+        var vt = vs[i];
+        if (!S.set.diac) vt = String(vt).replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+        var isF = !!S.fav[S.book + '.' + S.chapter + '.' + (i + 1)];
         h += '<p data-v="' + (i + 1) + '"' + (o && o.c != null ? ' style="background:' + COLORS[o.c] + ';color:#111;border-radius:8px"' : '') + '>' +
-          '<sup>' + AR(i + 1) + '</sup> ' + esc(vs[i]) +
+          (S.set.nums ? '<sup>' + AR(i + 1) + '</sup> ' : '') + esc(vt) +
+          '<button type="button" class="bbf-star' + (isF ? ' bbf-star-on' : '') + '" data-fv="' + (i + 1) + '" aria-label="مفضلة">' + (isF ? '★' : '☆') + '</button>' +
           (o && o.n ? '<span class="bbf-note">📝 ' + esc(o.n) + '</span>' : '') + '</p>';
       }
       h += '</div></div><div class="bbf-nv"><button type="button" class="bbf-btn bbf-prev"' + (S.chapter <= 1 ? ' disabled' : '') + '>الأصحاح اللي قبله</button>' +
         '<button type="button" class="bbf-btn bbf-next"' + (S.chapter >= b[2].length ? ' disabled' : '') + '>الأصحاح اللي بعده</button></div>';
       bodyEl.innerHTML = h;
+      bodyEl.classList.toggle('bbf-lines', !!S.set.lines);
+      var rg = bodyEl.querySelector('.bbf-resume-go');
+      if (rg) on(rg, 'click', function () { open(+S.last.book, +S.last.chapter); });
+      [].forEach.call(bodyEl.querySelectorAll('.bbf-star'), function (bt) {
+        on(bt, 'click', function (ev) {
+          ev.stopPropagation(); ev.preventDefault();
+          var v = bt.getAttribute('data-fv'), k = S.book + '.' + S.chapter + '.' + v;
+          if (S.fav[k]) delete S.fav[k]; else S.fav[k] = 1;
+          store.set('bbf_fav_v1', S.fav); paint();
+        });
+      });
+      S.resumeSeen = 1;
+      S.last = { book: S.book, chapter: S.chapter }; store.set('bbf_last_v1', S.last);
       var pv = bodyEl.querySelector('.bbf-prev'), nx = bodyEl.querySelector('.bbf-next');
       if (pv) on(pv, 'click', function () { step(-1); });
       if (nx) on(nx, 'click', function () { step(1); });
@@ -337,6 +393,33 @@
       });
     }
 
+    function paintFav() {
+      var ks = Object.keys(S.fav);
+      ks.sort(function (a, b) { var A = a.split('.').map(Number), B = b.split('.').map(Number); return A[0] - B[0] || A[1] - B[1] || A[2] - B[2]; });
+      var h = '<div class="bbf-card"><div class="bbf-h">⭐ مفضلتي</div><div class="bbf-sm">' +
+        (ks.length ? AR(ks.length) + ' آية في المفضلة. دوس على أي واحدة تروحلها.' : 'لسه مفيش آية في المفضلة. دوس على النجمة ☆ جنب أي آية.') + '</div></div>';
+      h += '<div class="bbf-card" style="padding:8px"><button type="button" class="bbf-btn bbf-back" style="width:100%">↩ رجوع للقراية</button></div>';
+      ks.forEach(function (k) {
+        var p = k.split('.'), bk = (BIB[+p[0]] && BIB[+p[0]][1]) || '';
+        var tx = (BIB[+p[0]] && BIB[+p[0]][2][+p[1] - 1] && BIB[+p[0]][2][+p[1] - 1][+p[2] - 1]) || '';
+        h += '<div class="bbf-card bbf-hit" data-b="' + p[0] + '" data-c="' + p[1] + '" data-v="' + p[2] + '">' +
+          '<div class="bbf-row"><span>' + esc(bk) + ' ' + AR(p[1]) + ': ' + AR(p[2]) + '</span>' +
+          '<button type="button" class="bbf-btn bbf-unfav" data-fk="' + k + '">✕</button></div>' +
+          (tx ? '<div class="bbf-tx" style="font-size:17px;line-height:1.9">' + esc(tx) + '</div>' : '') + '</div>';
+      });
+      bodyEl.innerHTML = h;
+      var back = bodyEl.querySelector('.bbf-back');
+      if (back) on(back, 'click', function () { S.view = 'read'; paint(); });
+      [].forEach.call(bodyEl.querySelectorAll('.bbf-unfav'), function (bt) {
+        on(bt, 'click', function (ev) {
+          ev.stopPropagation(); delete S.fav[bt.getAttribute('data-fk')]; store.set('bbf_fav_v1', S.fav); paint();
+        });
+      });
+      [].forEach.call(bodyEl.querySelectorAll('.bbf-hit'), function (e) {
+        on(e, 'click', function () { open(+e.getAttribute('data-b'), +e.getAttribute('data-c'), +e.getAttribute('data-v')); });
+      });
+    }
+
     function paint() {
       if (!BIB) return;
       paintBooks(); paintChapters();
@@ -344,6 +427,7 @@
       root.querySelector('.bbf-notes').textContent = '📝 ملاحظاتي (' + AR(n) + ')';
       if (S.view === 'search') paintSearch();
       else if (S.view === 'notes') paintNotes();
+      else if (S.view === 'fav') paintFav();
       else paintRead();
     }
 
@@ -528,7 +612,7 @@
     }
     function stopListen() {
       if (!S.listening) { clearHl(); return; }
-      S.listening = false; speaker.stop(); clearHl(); paintListen(); fire('listen-stop', {});
+      S.listening = false; speaker.stop(); try { window.__ttsAllow = false; } catch (e) {} clearHl(); paintListen(); fire('listen-stop', {});
     }
 
     /* ---------- الواجهة العامة ---------- */
@@ -536,6 +620,8 @@
       VERSION: VERSION,
       el: null,
       init: function () {
+        try { if (window.speechSynthesis && speechSynthesis.getVoices) speechSynthesis.getVoices(); } catch (e) {}
+        try { window.__bfStop = function () { try { stopListen(); } catch (e) {} try { window.__ttsAllow = false; } catch (e) {} }; } catch (e) {}
         build();
         api.el = root;
         return load().then(function () { paint(); return api; });
