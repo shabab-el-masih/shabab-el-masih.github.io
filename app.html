@@ -7170,6 +7170,8 @@ html.night .rdqbtn{background:#12203f!important;color:#FFE9A8!important}
 </script>
 
 <style>html.night .cn,body.night .cn{color:#d9b45a!important}
+html.night #mfk_p,html.night #mfk_n,body.night #mfk_p,body.night #mfk_n{color:#0b1f4d!important}
+
 .smg-order{display:flex;flex-direction:column;gap:6px}
 .smg-step,.smg-pair{height:auto!important;min-height:44px;font-size:13.5px;line-height:1.4;text-align:right;padding:8px 10px}
 .smg-step.is-picked,.smg-pair.is-picked{outline:2px solid #f2c94c;background:#fff8dc}
@@ -7481,6 +7483,20 @@ window.__askText=function(title,def,cb){
       if(Date.now()-t0>7000 && !shown){ shown=1; paint(); }
     }catch(e){}
   },700);
-})();</script>
+})();
+  /* v1110: تباين أزرار افتقادي في الليلي — كود الليل بيكتب color داخلي بـ!important فمحتاج نكتب فوقه */
+  setInterval(function(){
+    try{
+      var night=document.documentElement.classList.contains('night')||document.body.classList.contains('night');
+      if(!night)return;
+      ['mfk_p','mfk_r','mfk_f'].forEach(function(id){
+        var b=document.getElementById(id); if(!b)return;
+        if(b.getAttribute('data-nightfix')==='1')return;
+        b.style.setProperty('color','#0b1f4d','important');
+        b.setAttribute('data-nightfix','1');
+      });
+    }catch(e){}
+  },800);
+</script>
 </body>
 </html>
