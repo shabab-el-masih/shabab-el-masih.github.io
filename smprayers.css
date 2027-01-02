@@ -1,0 +1,63 @@
+/* SMPrayers — شاشة الصلوات السهمية | namespace: smp- | مفيش مكتبات خارجية */
+.smp-root{
+  --smp-card-h:180px; --smp-gap:12px; --smp-visible:3; --smp-line:30px; --smp-radius:18px;
+  --smp-bg:#f4f7fb; --smp-card:#ffffff; --smp-ink:#12203a; --smp-muted:#6b7b95;
+  --smp-line-c:#e3e9f2; --smp-gold:#b8862b; --smp-gold-soft:#fdf4e0;
+  --smp-accent:#1e3a6e; --smp-accent-ink:#ffffff; --smp-ok:#1c7a4a; --smp-shadow:0 2px 10px rgba(18,32,58,.07);
+  direction:rtl; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--smp-bg); color:var(--smp-ink); padding:12px 12px 16px; height:100%;
+  display:flex; flex-direction:column; gap:10px; box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+.smp-root[data-theme="night"]{
+  --smp-bg:#0d1524; --smp-card:#16223a; --smp-ink:#eef3fb; --smp-muted:#9fb0c9;
+  --smp-line-c:#26344f; --smp-gold:#f0c25c; --smp-gold-soft:#221f16;
+  --smp-accent:#2a4a86; --smp-accent-ink:#ffffff; --smp-ok:#5fd39a; --smp-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+/* الهيدر: الأبعاد محجوزة، مفيش حركة */
+.smp-head{flex:0 0 auto; background:var(--smp-card); border:1px solid var(--smp-line-c); border-radius:var(--smp-radius); box-shadow:var(--smp-shadow); padding:10px 12px;}
+.smp-head-row{display:flex; align-items:center; justify-content:space-between; gap:8px; height:30px;}
+.smp-count{font-size:17px; font-weight:700; letter-spacing:0;}
+.smp-count b{color:var(--smp-gold); font-size:19px;}
+.smp-tools{display:flex; gap:6px;}
+.smp-btn{height:30px; min-width:44px; padding:0 10px; border-radius:10px; border:1px solid var(--smp-line-c);
+  background:transparent; color:var(--smp-ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;}
+.smp-btn:active{transform:scale(.97);}
+.smp-btn[aria-pressed="true"]{background:var(--smp-accent); border-color:var(--smp-accent); color:var(--smp-accent-ink);}
+.smp-bar{height:6px; border-radius:99px; background:var(--smp-line-c); margin-top:8px; overflow:hidden;}
+.smp-bar>i{display:block; height:100%; width:0; border-radius:99px; background:var(--smp-gold);
+  transition:width 240ms cubic-bezier(.22,.61,.36,1);}
+/* الفيوبورت: ارتفاع ثابت بالبكسل، قصّ بالتحويل بس — مفيش سكرول برمجي */
+.smp-viewport{position:relative; overflow:hidden; flex:0 0 auto; min-height:0;
+  height:calc(var(--smp-card-h)*var(--smp-visible) + var(--smp-gap)*(var(--smp-visible) - 1));
+  border-radius:var(--smp-radius);}
+.smp-strip{position:absolute; inset:0 0 auto 0; will-change:transform;
+  transition:transform 260ms cubic-bezier(.22,.61,.36,1);}
+.smp-card{position:relative; box-sizing:border-box; height:var(--smp-card-h); margin-bottom:var(--smp-gap);
+  padding:12px 14px; background:var(--smp-card); border:1px solid var(--smp-line-c); border-radius:var(--smp-radius);
+  box-shadow:var(--smp-shadow); display:grid; grid-template-rows:32px 1fr; overflow:hidden;}
+.smp-card:last-child{margin-bottom:0;}
+.smp-card[data-active="1"]{border-color:var(--smp-gold); box-shadow:0 0 0 2px var(--smp-gold-soft), var(--smp-shadow);}
+.smp-card-row{height:32px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex:0 0 32px;}
+.smp-num{width:26px; height:26px; border-radius:9px; background:var(--smp-gold-soft); color:var(--smp-gold);
+  font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--smp-line-c);}
+.smp-card-tools{display:flex; align-items:center; gap:8px;}
+.smp-chip{min-width:32px; height:26px; padding:0 8px; border-radius:9px; border:1px solid var(--smp-line-c);
+  background:transparent; color:var(--smp-muted); font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;}
+.smp-chip[data-done="1"]{color:var(--smp-ok); border-style:solid; border-color:var(--smp-ok);}
+.smp-spk{width:40px; height:32px; border-radius:10px; border:1px solid var(--smp-accent); background:var(--smp-accent);
+  color:var(--smp-accent-ink); font-size:16px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;}
+.smp-spk[data-playing="1"]{background:var(--smp-gold); border-color:var(--smp-gold); color:#20180a;}
+.smp-prefix{color:var(--smp-gold); font-weight:800;}
+.smp-text{align-self:center; max-height:calc(var(--smp-line)*3); line-height:var(--smp-line);
+  font-size:19px; font-weight:700; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);}
+.smp-text::-webkit-scrollbar{width:0; height:0;}
+.smp-text[data-overflow="0"]{-webkit-mask-image:none; mask-image:none;}
+.smp-nav{display:flex; gap:8px; flex:0 0 auto;}
+.smp-nav .smp-btn{flex:1 1 0; height:40px; font-size:14px; background:var(--smp-card);}
+.smp-note{font-size:12px; color:var(--smp-muted); text-align:center; min-height:16px;}
+@media (prefers-reduced-motion:reduce){.smp-strip,.smp-bar>i{transition:none;}}

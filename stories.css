@@ -1,0 +1,337 @@
+/* ============================================================
+   stories.css — تبويب «حكايات القديسين»  |  namespace: .smst-
+   كل الأبعاد محجوزة مسبقًا: مفيش أي عنصر بيغيّر ارتفاعه بعد الرسم.
+   مفيش animation / transition على أي حاجة بتغيّر المساحة.
+   ============================================================ */
+
+.smst-root{
+  --smst-h: 620px;
+  --smst-card-h: 190px;
+  --smst-gap: 10px;
+  --smst-head-h: 58px;
+  --smst-filters-h: 46px;
+  --smst-shead-h: 50px;
+  --smst-radius: 16px;
+
+  --smst-bg: #f4f7fb;
+  --smst-card: #ffffff;
+  --smst-ink: #12263f;
+  --smst-soft: #5c6e86;
+  --smst-line: #e3e9f1;
+  --smst-gold: #a67c12;
+  --smst-navy: #16304f;
+  --smst-chip-bg: #e8eef7;
+  --smst-chip-on: #16304f;
+  --smst-chip-on-ink: #ffffff;
+  --smst-tag-shahid-bg: #fdeaea;
+  --smst-tag-shahid-ink: #96201f;
+  --smst-tag-nasek-bg: #e8f5ec;
+  --smst-tag-nasek-ink: #1c6b3a;
+  --smst-tag-ab-bg: #e9f0fb;
+  --smst-tag-ab-ink: #1e4b8f;
+  --smst-src-bg: #eef3fa;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--smst-h);
+  max-height: var(--smst-h);
+  overflow: hidden;
+  box-sizing: border-box;
+  direction: rtl;
+  text-align: right;
+  background: var(--smst-bg);
+  color: var(--smst-ink);
+  border-radius: 18px;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.smst-root *,
+.smst-root *::before,
+.smst-root *::after{ box-sizing: border-box; }
+.smst-root [hidden]{ display: none !important; }
+.smst-root p{ margin: 0; }
+.smst-root button{ font-family: inherit; }
+
+/* ---------- الوضع الليلي ---------- */
+html.night .smst-root,
+.smst-root.smst-night{
+  --smst-bg: #0d1725;
+  --smst-card: #16243a;
+  --smst-ink: #eaf0f8;
+  --smst-soft: #a7b6ca;
+  --smst-line: #24374f;
+  --smst-gold: #e8c25c;
+  --smst-navy: #1c3c62;
+  --smst-chip-bg: #1b2c44;
+  --smst-chip-on: #e8c25c;
+  --smst-chip-on-ink: #0d1725;
+  --smst-tag-shahid-bg: #3a1f24;
+  --smst-tag-shahid-ink: #ffb3b1;
+  --smst-tag-nasek-bg: #17332a;
+  --smst-tag-nasek-ink: #9fe3b4;
+  --smst-tag-ab-bg: #1a2a46;
+  --smst-tag-ab-ink: #a9c6f5;
+  --smst-src-bg: #1a2a42;
+}
+
+/* ---------- الهيدر ---------- */
+.smst-head{
+  height: var(--smst-head-h);
+  min-height: var(--smst-head-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--smst-line);
+  background: var(--smst-card);
+}
+.smst-head-txt{ display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1; }
+.smst-title{ font-size: 17px; line-height: 22px; height: 22px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.smst-sub{ font-size: 11px; line-height: 16px; height: 16px; color: var(--smst-soft); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.smst-count{
+  min-width: 34px; height: 26px; line-height: 26px;
+  text-align: center; font-size: 13px; font-weight: 700;
+  color: var(--smst-navy); background: var(--smst-chip-bg);
+  border-radius: 13px; padding: 0 8px;
+}
+html.night .smst-root .smst-count,
+.smst-root.smst-night .smst-count{ color: var(--smst-ink); }
+
+/* ---------- شرايط التصنيف ---------- */
+.smst-filters{
+  height: var(--smst-filters-h);
+  min-height: var(--smst-filters-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  overflow: hidden;
+}
+.smst-chip{
+  height: 30px; line-height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--smst-line);
+  border-radius: 15px;
+  background: var(--smst-chip-bg);
+  color: var(--smst-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.smst-chip.is-on{
+  background: var(--smst-chip-on);
+  color: var(--smst-chip-on-ink);
+  border-color: var(--smst-chip-on);
+}
+
+/* ---------- المسرح: العرضين بنفس المساحة بالظبط ---------- */
+.smst-stage{
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.smst-list{
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 2px 10px 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.smst-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--smst-gap);
+  align-items: start;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- الكارت ---------- */
+.smst-card{
+  display: flex;
+  flex-direction: column;
+  height: var(--smst-card-h);
+  min-height: var(--smst-card-h);
+  max-height: var(--smst-card-h);
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid var(--smst-line);
+  border-radius: var(--smst-radius);
+  background: var(--smst-card);
+  color: inherit;
+  text-align: right;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.smst-card:active{ background: var(--smst-src-bg); }
+.smst-tag{
+  display: inline-block;
+  height: 20px; line-height: 20px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+.smst-tag--shahid{ background: var(--smst-tag-shahid-bg); color: var(--smst-tag-shahid-ink); }
+.smst-tag--nasek{ background: var(--smst-tag-nasek-bg); color: var(--smst-tag-nasek-ink); }
+.smst-tag--ab{ background: var(--smst-tag-ab-bg); color: var(--smst-tag-ab-ink); }
+.smst-name{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 40px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.smst-era{
+  height: 16px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--smst-soft);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.smst-line{
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 51px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--smst-ink);
+}
+.smst-more{
+  margin-top: auto;
+  height: 16px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--smst-gold);
+  white-space: nowrap;
+}
+.smst-empty{
+  grid-column: 1 / -1;
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--smst-soft);
+}
+
+/* ---------- صفحة الحكاية ---------- */
+.smst-story{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--smst-bg);
+}
+.smst-shead{
+  height: var(--smst-shead-h);
+  min-height: var(--smst-shead-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--smst-line);
+  background: var(--smst-card);
+}
+.smst-back{
+  height: 32px; line-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--smst-line);
+  border-radius: 16px;
+  background: var(--smst-chip-bg);
+  color: var(--smst-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.smst-sname{
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+  height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.smst-sbody{
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 12px 14px 20px;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+.smst-smeta{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  margin-bottom: 8px;
+}
+.smst-smeta .smst-tag{ margin-bottom: 0; }
+.smst-sera{
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--smst-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smst-p{
+  font-size: 14.5px;
+  line-height: 25px;
+  margin-bottom: 10px;
+  color: var(--smst-ink);
+}
+.smst-src{
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--smst-src-bg);
+  border: 1px solid var(--smst-line);
+}
+.smst-src-lbl{
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--smst-ink);
+}
+.smst-src-a{
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--smst-gold);
+  word-break: break-all;
+  direction: ltr;
+  text-align: left;
+  text-decoration: underline;
+}

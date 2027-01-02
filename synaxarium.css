@@ -1,0 +1,305 @@
+/* ============================================================
+   السنكسار — smx-*
+   namespace واحد: كل الكلاسات بتبدأ بـ smx-
+   أبعاد محجوزة: ارتفاع ثابت للهيدر والزراير والكروت، صفر layout shift
+   ============================================================ */
+.smx, .smx * { box-sizing: border-box; }
+
+.smx {
+  --smx-bg: #f5f2ea;
+  --smx-card: #ffffff;
+  --smx-ink: #16202b;
+  --smx-soft: #55636f;
+  --smx-muted: #7b8794;
+  --smx-line: #e3ddd0;
+  --smx-btn: #ffffff;
+  --smx-btn-ink: #16202b;
+  --smx-gold: #b8912f;
+  --smx-gold-soft: rgba(184, 145, 47, .12);
+  --smx-head1: #14324f;
+  --smx-head2: #0a1f33;
+  --smx-card-h: 300px;
+
+  direction: rtl;
+  text-align: right;
+  background: var(--smx-bg);
+  color: var(--smx-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Kufi Arabic", sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 0 14px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.smx-night .smx, .smx.smx-night {
+  --smx-bg: #0b131d;
+  --smx-card: #141e2a;
+  --smx-ink: #e9eff6;
+  --smx-soft: #b3c0cd;
+  --smx-muted: #93a3b3;
+  --smx-line: #24303e;
+  --smx-btn: #17222f;
+  --smx-btn-ink: #e9eff6;
+  --smx-gold: #dcb45c;
+  --smx-gold-soft: rgba(220, 180, 92, .14);
+  --smx-head1: #0d2437;
+  --smx-head2: #06121e;
+}
+
+/* ---------- الهيدر: ارتفاع محجوز 116px ---------- */
+.smx-head {
+  position: relative;
+  height: 116px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--smx-head1), var(--smx-head2));
+  color: #fff;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+}
+.smx-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  height: 16px;
+  color: #cfdcea;
+  letter-spacing: .3px;
+}
+.smx-cop {
+  font-size: 27px;
+  line-height: 36px;
+  height: 36px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smx-greg {
+  font-size: 13px;
+  line-height: 18px;
+  height: 18px;
+  color: #c9d7e5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smx-theme {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---------- التنقّل: صف واحد بارتفاع محجوز ---------- */
+.smx-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+.smx-btn {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--smx-line);
+  background: var(--smx-btn);
+  color: var(--smx-btn-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smx-btn:active { background: var(--smx-gold-soft); }
+.smx-btn-today { color: var(--smx-gold); }
+
+/* ---------- التاريخ المخصّص: 52px ---------- */
+.smx-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 10px 12px 0;
+}
+.smx-pick-label {
+  font-size: 12.5px;
+  color: var(--smx-soft);
+  white-space: nowrap;
+}
+.smx-pick-fields {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 62px 1fr 78px;
+  gap: 6px;
+  height: 42px;
+}
+.smx-sel {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--smx-line);
+  background: var(--smx-btn);
+  color: var(--smx-btn-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding-block: 0;
+  padding-inline: 16px 4px;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+}
+
+/* ---------- الكروت: ارتفاع ثابت 300px ---------- */
+.smx-list {
+  padding: 10px 12px 0;
+  min-height: var(--smx-card-h);
+}
+.smx-card {
+  position: relative;
+  height: var(--smx-card-h);
+  display: flex;
+  flex-direction: column;
+  background: var(--smx-card);
+  border: 1px solid var(--smx-line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(15, 25, 35, .05);
+}
+.smx-card:last-child { margin-bottom: 0; }
+.smx-card-head {
+  flex: 0 0 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: linear-gradient(90deg, var(--smx-gold-soft), transparent);
+  border-bottom: 1px solid var(--smx-line);
+  overflow: hidden;
+}
+.smx-chip {
+  flex: 0 0 auto;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--smx-gold);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 26px;
+  text-align: center;
+}
+.smx-card-title {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--smx-ink);
+  max-height: 40px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.smx-card-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 10px 14px 46px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.smx-p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--smx-ink);
+}
+.smx-p:last-child { margin-bottom: 0; }
+.smx-card-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 34px;
+  height: 42px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--smx-card) 58%,
+    var(--smx-card) 100%);
+  display: none;
+}
+.smx-card.smx-has-more .smx-card-fade { display: block; }
+.smx-card-foot {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  background: var(--smx-card);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-top: 1px solid var(--smx-line);
+  font-size: 12px;
+  color: var(--smx-muted);
+}
+.smx-src-link {
+  color: var(--smx-gold);
+  text-decoration: none;
+  font-weight: 700;
+}
+.smx-card-note { font-size: 12px; color: var(--smx-muted); }
+
+/* ---------- حالة اليوم الفاضي: نفس ارتفاع الكارت ---------- */
+.smx-empty {
+  height: var(--smx-card-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: var(--smx-card);
+  border: 1px dashed var(--smx-line);
+  border-radius: 16px;
+  color: var(--smx-soft);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+/* ---------- سطر المصدر تحت القائمة ---------- */
+.smx-foot {
+  padding: 10px 14px 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--smx-muted);
+  text-align: center;
+}
+.smx-foot a { color: var(--smx-gold); text-decoration: none; white-space: nowrap; }
+
+/* ---------- منع أي حركة عند الضغط ---------- */
+.smx button, .smx input, .smx a { -webkit-tap-highlight-color: transparent; }

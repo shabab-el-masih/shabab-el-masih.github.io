@@ -1,328 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برنامج شباب المسيح · صلوات ووجبة يومية وأجبية وكتاب مقدس</title>
-<meta name="description" content="برنامج شباب المسيح: ٣٦٦ صلاة سهمية بالصوت، ووجبة كل يوم، والأجبية والكتاب المقدس والترانيم. مجاني بالكامل وبيشتغل من غير نت بعد التحميل.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1f4d">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="برنامج شباب المسيح">
-<meta property="og:description" content="صلواتك ووجبتك الروحية في مكان واحد. مجاني بالكامل، وبيشتغل من غير نت.">
-<meta property="og:image" content="assets/icon-512.png">
-<link rel="icon" type="image/png" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/styles.css">
+<title>شباب المسيح — نسخة جديدة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#eaf0fb;color:#10213f;font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8}
+#app{max-width:520px;margin:0 auto;padding:8px 10px 90px}
+header{background:#0b1f4d;color:#fff;border-radius:16px;padding:12px 14px;text-align:center;border:2px solid #f2c94c}
+header h1{margin:0;font-size:20px;color:#fff}
+header h1 span{color:#f2c94c}
+header .sub{margin:6px 0 0;font-size:13px;color:#ffe9a8}
+.cd{background:#fff;border:2px solid #d4a017;border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px rgba(11,31,77,.06)}
+.tag{display:inline-block;background:#fff3c4;border:1.5px solid #d4a017;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;color:#0b1f4d;margin:0 0 6px}
+.cd h2{margin:2px 0 8px;font-size:19px;color:#14327a}
+.cd p{margin:6px 0;font-size:16px}
+.ref{font-size:13px;color:#5f6f93}
+.q{font-weight:800}
+button{font:inherit;font-weight:800;border-radius:14px;border:2px solid #d4a017;background:#fff;color:#0b1f4d;padding:12px 14px;cursor:pointer;width:100%;margin:8px 0 0}
+button.pri{background:linear-gradient(135deg,#0b1f4d,#1d47a8);color:#ffe066;border-color:#f2c94c}
+button.done{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
+.hide{display:none}
+.score{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.score div{flex:1;background:#fff;border:2px solid #d4a017;border-radius:14px;padding:8px 4px;text-align:center}
+.score b{display:block;font-size:20px;color:#14327a}
+.score small{font-size:12px;color:#5f6f93}
+#tabs{display:flex;gap:8px;margin:10px 0 0}
+#tabs button{margin:0;padding:10px 8px;font-size:15px;background:#fff}
+#tabs button.on{background:#0b1f4d;color:#ffe066;border-color:#f2c94c}
+#boot{text-align:center;padding:40px 10px;color:#0b1f4d;font-weight:800}
+.sec{margin:16px 0 4px;font-size:14px;font-weight:900;color:#14327a}
+.pc{background:#fff;border:2px solid #d4a017;border-radius:14px;padding:10px 12px;margin:8px 0}
+.pc .tx{font-size:15.5px}
+.pc .ct{display:flex;align-items:center;gap:8px;margin-top:8px}
+.pc .ct b{font-size:18px;color:#14327a;min-width:44px;text-align:center}
+.pc .ct button{margin:0;padding:8px 12px;width:auto;min-width:52px}
+.pc.done{border-color:#2e7d32;background:#f1f8f1}
+</style>
 </head>
 <body>
-
-<!-- ================= الهيرو ================= -->
-<header class="hero">
-  <div class="wrap hero-in">
-    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px">
-      <img src="assets/church-square.webp" alt="كنيسة الشهداء بأسيوط" width="128" height="128" style="width:128px;height:128px;object-fit:cover;object-position:center;border-radius:22%;display:block">
-      <img class="app-icon" src="assets/icon-192.png" alt="أيقونة برنامج شباب المسيح" width="128" height="128" style="width:128px;height:128px;display:block;border-radius:22%">
-    </div>
-    <p class="eyebrow">اجتماع شباب في المسيح · كنيسة الشهداء بأسيوط</p>
-    <h1>برنامج شباب المسيح</h1>
-    <p class="lead">صلواتك ووجبتك الروحية في مكان واحد، وكلها شغالة من غير نت بعد التحميل.</p>
-
-    <div class="cta">
-      <a class="btn btn-gold" href="./app.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-        افتح البرنامج من غير تحميل (محتاج نت)
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1015/shabab-latest.apk">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
-        نزّل نسخة أندرويد (APK)
-      </a>
-      <button type="button" class="btn btn-ghost" id="pwaIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5M5 15v3a2 2 0 002 2h10a2 2 0 002-2v-3"/></svg>
-        ثبّت البرنامج من المتصفح
-      </button>
-    </div>
-
-    <p class="meta">الإصدار ١٠١٣ · ١٨٥٫٦ ميجا · مجاني بالكامل</p>
-
-    <ul class="badges">
-      <li>مجاني بالكامل</li>
-      <li>مفيش اشتراك</li>
-      <li>مفيش إعلانات</li>
-      <li>بيشتغل أوفلاين</li>
-    </ul>
-
-    <div style="margin:16px auto 0;max-width:440px">
-      <p style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#ffe9a8;line-height:1.7">يهمني أعرف رأيكم — ملاحظاتكم وتشجيعكم هيفرق معايا جدًا</p>
-      <a href="https://www.facebook.com/tadrousbahgat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:14px;border:2px solid #f2c94c;background:#1877f2;color:#fff;font:inherit;font-weight:900;font-size:15px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true" style="flex:0 0 auto"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5V14h2.78v8h3.22z"/></svg>فيس بوك</a>
-    </div>
+<div id="app">
+  <header>
+    <h1>✝ <span>شباب المسيح</span> ✝</h1>
+    <p class="sub" id="hdsub">وجبة النهارده</p>
+  </header>
+  <div id="tabs">
+    <button type="button" data-t="meal" class="on">وجبة النهارده</button>
+    <button type="button" data-t="pray">صلوات سهمية</button>
   </div>
-</header>
-
-<main>
-
-  <!-- ================= إيه هو ================= -->
-  <section class="sec" id="about">
-    <div class="wrap">
-      <h2>إيه هو برنامج شباب المسيح؟</h2>
-      <p class="about">
-        برنامج اتعمل لشباب <strong>اجتماع شباب في المسيح</strong> بكنيسة الشهداء بأسيوط، ومتاح لأي حد عايز يكمّل صلاته وسط يومه.
-        تفتحه، تختار إحساسك من «إيه اللي جواك؟»، وهو يوديك لصلاة تناسبك، ومعاها آية وقول من أقوال الآباء وسنكسار النهاردة.
-        وجواه كمان الأجبية والكتاب المقدس والترانيم ومحتوى الكنيسة، وكل ده بيشتغل من غير نت بعد ما تحمّله.
-      </p>
-
-      <ul class="stats">
-        <li><b>٣٦٦</b><span>صلاة سهمية بالصوت</span></li>
-        <li><b>٣٦٦</b><span>قول من أقوال الآباء</span></li>
-        <li><b>٦٦</b><span>سفر من الكتاب المقدس</span></li>
-        <li><b>١٦ ألف</b><span>ترنيمة مكتوبة</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= إيه اللي جواه ================= -->
-  <section class="sec sec-alt" id="features">
-    <div class="wrap">
-      <h2>إيه اللي جواه؟</h2>
-      <p class="sub">كل حاجة محتاجها في يومك، في مكان واحد.</p>
-
-      <div class="grid">
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span>
-          <h3>٣٦٦ صلاة سهمية</h3>
-          <p>صلوات قصيرة على حسب إحساسك: خوف، قلق، وحدة، دراسة، شغل، عيلة. و٣٣ صلاة يسوع تبدأ بيها.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.7-7 9-7 9z"/></svg></span>
-          <h3>إيه اللي جواك؟</h3>
-          <p>تختار إحساسك، والبرنامج يجهّزلك صلوات وآيات مناسبة للي إنت فيه.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
-          <h3>وجبة النهارده</h3>
-          <p>صلاة وآية وقول وسنكسار النهاردة في شاشة واحدة، وبتاخد ٥ دقايق.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z"/><path d="M8 7h7M8 11h7"/></svg></span>
-          <h3>الكتاب المقدس</h3>
-          <p>الـ٦٦ سفر كلهم جوه البرنامج، وكمان قراية على حسب مشاعرك.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></span>
-          <h3>الأجبية</h3>
-          <p>سواعي الأجبية على مدار اليوم، وكل ساعة تقدر تعدّل موعدها.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.3 5 4.3v13.2c2.5 0 5 .7 7 2.2 2-1.5 4.5-2.2 7-2.2V4.3c-2.5 0-5 .7-7 2.2z"/><path d="M12 6.5v13.2"/></svg></span>
-          <h3>السنكسار</h3>
-          <p>سير القديسين والشهداء بأسلوب شبابي، ومعاها القطمارس وقراءات اليوم.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
-          <h3>الترانيم</h3>
-          <p>١٦ ألف ترنيمة مكتوبة، ببحث وتصنيفات توصل بيها بسرعة.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 2.2-1.3 3.6-3.4 4M14 7h4v4c0 2.2-1.3 3.6-3.4 4"/></svg></span>
-          <h3>أقوال الآباء</h3>
-          <p>٣٦٦ قول بالصوت والنص الأصلي، وكمان بستان الرهبان.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="19" height="10" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16.5" cy="12" r="1"/><circle cx="18.5" cy="14" r="1"/></svg></span>
-          <h3>ألعاب ونقاط</h3>
-          <p>كمّل الآية، مين القائل، رتّب الأحداث، واللعبة الجماعية، وكله بنقاط ومستوى.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a1.8 1.8 0 003 0"/></svg></span>
-          <h3>المنبهات ومواعيد الصلاة</h3>
-          <p>تظبّط الصوت والتنبيهات، والبرنامج يفتح ويقفل الصوت لوحده في الميعاد.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4M10 4.5h4"/><path d="M5 21V11l7-4.5 7 4.5v10"/><path d="M10 21v-5h4v5"/></svg></span>
-          <h3>كنيسة الشهداء</h3>
-          <p>مواعيد القداسات والاجتماعات والاعتراف، وأعياد ومناسبات الكنيسة.</p>
-        </article>
-
-        <article class="card">
-          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg></span>
-          <h3>شير صورة</h3>
-          <p>أي صلاة أو آية أو سؤال تشيرها صورة على واتساب وفيسبوك.</p>
-        </article>
-
-      </div>
-
-      <p class="also">وكمان: المفكرة اللي تكتب فيها أو تسجّل صوتك، والنسخة الاحتياطية لبياناتك، ومواعيد الخدمات، وتحدي الأسبوع، ودليل الخدام.</p>
-    </div>
-  </section>
-
-  <!-- ================= التثبيت ================= -->
-  <section class="sec" id="install">
-    <div class="wrap">
-      <h2>التثبيت على تليفونك</h2>
-      <p class="sub">اختار نوع موبايلك وامشي على الخطوات.</p>
-
-      <div class="install">
-
-        <div class="panel">
-          <h3 class="panel-t">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
-            أندرويد
-          </h3>
-          <ol class="steps">
-            <li><span class="n">١</span><p>اضغط <b>«نزّل نسخة أندرويد (APK)»</b> فوق، وهتفتح لك صفحة التحميل.</p></li>
-            <li><span class="n">٢</span><p>نزّل ملف الـ APK واستنى التحميل يخلص.</p></li>
-            <li><span class="n">٣</span><p>لو الموبايل سأل «تسمح بالتثبيت من المصدر ده؟» اضغط <b>سماح</b>.</p></li>
-            <li><span class="n">٤</span><p>افتح الملف واضغط <b>تثبيت</b>، وهتلاقي البرنامج على شاشتك.</p></li>
-          </ol>
-        </div>
-
-        <div class="panel">
-          <h3 class="panel-t">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9 6h6"/></svg>
-            آيفون
-          </h3>
-          <ol class="steps">
-            <li><span class="n">١</span><p>افتح <b>«ثبّت التطبيق على تليفونك»</b> من متصفح <b>سفاري</b>.</p></li>
-            <li><span class="n">٢</span><p>اضغط زرار المشاركة ⬆️ تحت.</p></li>
-            <li><span class="n">٣</span><p>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</p></li>
-            <li><span class="n">٤</span><p>اضغط <b>إضافة</b>، وهتلاقي البرنامج على شاشتك.</p></li>
-          </ol>
-        </div>
-
-      </div>
-
-      <div class="notes">
-        <p>التحميل نفسه محتاج نت. بعد كده البرنامج شغال من غير نت.</p>
-        <p>لو عندك نسخة أقدم من ٧٧٦، امسحها الأول قبل ما تثبّت الجديدة.</p>
-        <p>نسخة الآيفون محتاجة نت أول مرة بس، وملهاش إشعارات.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= أسئلة ================= -->
-  <section class="sec sec-alt" id="faq">
-    <div class="wrap wrap-narrow">
-      <h2>أسئلة بتتكرر</h2>
-
-      <details class="qa" open>
-        <summary>البرنامج بفلوس؟</summary>
-        <p>لأ. مجاني بالكامل، مفيش اشتراك ومفيش إعلانات، ومفيش أي حاجة بتتطلب منك فلوس.</p>
-      </details>
-
-      <details class="qa">
-        <summary>بيشتغل من غير نت؟</summary>
-        <p>نسخة الأندرويد أيوه، بعد ما تحمّلها بقت شغالة من غير نت. التحميل نفسه محتاج نت.</p>
-      </details>
-
-      <details class="qa">
-        <summary>حجمه ليه كبير؟</summary>
-        <p>لأن كل حاجة جواه: الأصوات والترانيم والقراءات. عشان كده بيشتغل من غير نت، مش بيسحب من النت كل شوية.</p>
-      </details>
-
-      <details class="qa">
-        <summary>عندي نسخة قديمة، أعمل إيه؟</summary>
-        <p>ثبّت الجديدة فوقها عادي. ولو نسختك أقدم من ٧٧٦، امسحها الأول وبعدها ثبّت.</p>
-      </details>
-
-      <details class="qa">
-        <summary>ينفع أضيف صلواتي؟</summary>
-        <p>أيوه، فيه «ضيف صلاة خاصة». وصلواتك مش بتتمسح لما تصفّر العدادات.</p>
-      </details>
-
-      <details class="qa">
-        <summary>بيشتغل على آيفون؟</summary>
-        <p>أيوه من سفاري: المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». بس نسخة الموقع محتاجة نت أول مرة، وملهاش إشعارات.</p>
-      </details>
-
-    </div>
-  </section>
-
-  <section class="sec closing">
-    <div class="wrap wrap-narrow">
-      <p class="closing-t">جرّبه، وقوللنا رأيك.<br><span>وابعته لأي حد تحس إنه محتاجه.</span></p>
-    </div>
-  </section>
-
-</main>
-
-<!-- ================= الفوتر ================= -->
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div style="display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:0 0 6px">
-      <img src="assets/church-square.webp" alt="كنيسة الشهداء بأسيوط" width="56" height="56" style="width:56px;height:56px;object-fit:cover;object-position:center;border-radius:22%;display:block">
-      <img src="assets/icon-192.png" alt="برنامج شباب المسيح" width="56" height="56" class="foot-icon" style="width:56px;height:56px;object-fit:contain;display:block;border-radius:22%">
-    </div>
-    <p class="foot-name">برنامج شباب المسيح</p>
-    <p class="foot-line">من غير إعلانات، من غير اشتراك، بيشتغل أوفلاين.</p>
-    <nav class="foot-links">
-      <a href="./app.html">افتح البرنامج من غير تحميل (محتاج نت)</a>
-      <a href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1015/shabab-latest.apk">نزّل نسخة أندرويد (APK)</a>
-    </nav>
-    <div class="baklinks" style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);text-align:center"><span style="display:block;margin:0 0 4px;font-size:14px;font-weight:800;color:#e8f0ff">لو الموقع مش فاتح معاك، جرّب واحد من دول:</span><a href="https://shabab-masih-app.pages.dev/" style="color:#e8f0ff;text-decoration:underline;display:inline-block;padding:8px 12px;margin:0 3px;font-weight:800;font-size:14px">نسخة Cloudflare</a><a href="https://shabab-el-masih.github.io/" style="color:#e8f0ff;text-decoration:underline;display:inline-block;padding:8px 12px;margin:0 3px;font-weight:800;font-size:14px">نسخة GitHub</a><a href="https://shabab-el-masih.surge.sh/" style="color:#e8f0ff;text-decoration:underline;display:inline-block;padding:8px 12px;margin:0 3px;font-weight:800;font-size:14px">نسخة Surge</a></div><p class="foot-small">اجتماع شباب في المسيح · كنيسة الشهداء بأسيوط</p>
-  </div>
-</footer>
-
-
-<div id="pwaTip" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;direction:rtl">
-  <div style="background:#fffdf4;border:3px solid #d4a017;border-radius:18px;max-width:420px;width:100%;padding:18px;color:#0b1f4d;font-size:16px;line-height:1.8;text-align:right">
-    <b style="font-size:18px">تثبيت البرنامج من المتصفح</b>
-    <div id="pwaTipBody" style="margin:10px 0 0"></div>
-    <button type="button" id="pwaTipX" style="display:block;width:100%;margin-top:14px;padding:12px;border-radius:14px;border:2px solid #d4a017;background:#0b1f4d;color:#ffe066;font:inherit;font-weight:900;cursor:pointer">تمام</button>
-  </div>
+  <div id="view"><div id="boot">بيحمّل…</div></div>
 </div>
 <script>
-(function(){
- var btn=document.getElementById('pwaIn'); if(!btn) return;
- var tip=document.getElementById('pwaTip'), body=document.getElementById('pwaTipBody');
- var deferred=null;
- function standalone(){
-  try{ if(window.matchMedia('(display-mode: standalone)').matches) return true; }catch(e){}
-  return (navigator.standalone===true);
- }
- function hideIfInstalled(){ if(standalone()){ btn.style.display='none'; } }
- hideIfInstalled();
- window.addEventListener('appinstalled',function(){ btn.style.display='none'; });
- window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; btn.style.display=''; });
- function ios(){ return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
- function showTip(){
-  var h='';
-  if(ios()){
-   h='<div>١. دوس على زرار <b>المشاركة</b> (المربع اللي فيه سهم لفوق) في سفاري.</div><div>٢. اختار <b>إضافة إلى الشاشة الرئيسية</b>.</div><div>٣. دوس <b>إضافة</b>.</div>';
-  }else{
-   h='<div>١. افتح البرنامج في <b>كروم</b> على الأندرويد.</div><div>٢. دوس على <b>التلات نقط</b> فوق على اليمين.</div><div>٣. اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</div><div>٤. دوس <b>تثبيت</b>.</div>';
-  }
-  body.innerHTML=h; tip.style.display='flex';
- }
- btn.addEventListener('click',function(){
-  if(deferred){ deferred.prompt(); deferred.userChoice&&deferred.userChoice.then(function(){deferred=null}); return; }
-  showTip();
- });
- document.getElementById('pwaTipX').addEventListener('click',function(){ tip.style.display='none'; });
- tip.addEventListener('click',function(e){ if(e.target===tip) tip.style.display='none'; });
-})();
-</script>
+"use strict";
+/* مسار رسم واحد: state → render(). مفيش سكربت تاني بيلمس الـDOM. */
+var DAYS = null, PRAY = null;
+var state = { tab: 'meal', day: 0 };
+var K_READ = 'v2.read', K_SCORE = 'v2.score', K_PC = 'v2.pc';
+var SEC_TITLES = {
+  m: 'صلاة مضافة من أحد شباب البرنامج',
+  ab: 'صلوات سهمية بالحروف الأبجدية',
+  sp: 'صلوات قصيرة',
+  cx: 'صلوات حسب مشاعرك واحتياجك',
+  a: 'صلوات سهمية مقتبسة من كتاب صلاة يسوع'
+};
 
-<footer id="creditFoot" style="direction:rtl;text-align:center;padding:22px 16px 30px;background:#0b1f4d;color:#fff;border-top:3px solid #f2c94c;font-family:inherit">
-  <div style="max-width:560px;margin:0 auto">
-    <div style="font-size:17px;font-weight:900;color:#ffe066;margin:0 0 14px">تطوير تادرس بهجت</div>
-    <div style="display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:nowrap">
-      <a href="https://www.facebook.com/tadrousbahgat" target="_blank" rel="noopener" style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid #f2c94c;background:#1877f2;color:#fff;font:inherit;font-weight:900;font-size:15px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true" style="flex:0 0 auto"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5V14h2.78v8h3.22z"/></svg>فيس بوك</a>
-      <a href="https://wa.me/201201293933" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب" style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:14px;border:2px solid #f2c94c;background:#25d366;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#06331a" aria-hidden="true" style="flex:0 0 auto"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 004.69 1.2c5.43 0 9.84-4.4 9.84-9.84C21.88 6.4 17.47 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.15-.2-1.17-1.56-1.17-2.97 0-1.4.73-2.1 1-2.39.26-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41z"/></svg></a>
-    </div>
-    <div style="margin:14px 0 0;font-size:15px;font-weight:800;color:#cfe0ff">صلوا من أجل الخدمة ومن أجلي</div>
-  </div>
-</footer>
+function $(id){ return document.getElementById(id); }
+function ar(x){ return String(x).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function store(k, v){
+  try{ if(v === undefined) return JSON.parse(localStorage.getItem(k) || '{}') || {};
+       localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return {}; }
+}
+function dayOfYear(d){ return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+function getJSON(path){
+  return fetch(path, {cache:'force-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+
+/* ---------- وجبة النهارده ---------- */
+function viewMeal(){
+  var d = DAYS[state.day];
+  if(!d) return '<div class="cd">مفيش داتا لليوم ده.</div>';
+  var read = store(K_READ), score = store(K_SCORE);
+  var isRead = !!read[d.n];
+  var h = '';
+  h += '<div class="cd"><span class="tag">📅 ' + esc(d.coptic) + '</span><h2>' + esc(d.title) + '</h2><p>' + esc(d.prayer) + '</p></div>';
+  h += '<div class="cd"><span class="tag">📖 آية النهارده</span><p>' + esc(d.verseText) + '</p><p class="ref">' + esc(d.verseRef) + '</p></div>';
+  h += '<div class="cd"><span class="tag">🕊️ قول النهارده</span><span class="tag">' + esc(d.father) + '</span><p>' + esc(d.saying) + '</p>'
+     + (d.orig ? '<button type="button" id="btnOrig">' + (d.origKind === 'original' ? '📜 النص الأصلي' : '🗣 بالعامية') + '</button><div id="orig" class="hide"></div>' : '')
+     + '</div>';
+  h += '<div class="cd"><span class="tag">📜 السنكسار</span><p>' + esc(d.synax) + '</p></div>';
+  h += '<div class="cd"><span class="tag">❓ سؤال النهارده</span><p class="q">' + esc(d.question) + '</p>'
+     + '<button type="button" id="btnAns">شوف الرد</button><div id="ans" class="hide"></div></div>';
+  h += '<div class="cd"><button type="button" id="btnRead" class="' + (isRead ? 'done' : 'pri') + '">'
+     + (isRead ? '✓ قرأتها النهارده' : '✓ قرأتها') + '</button>'
+     + '<div class="score"><div><b>' + ar(score.points || 0) + '</b><small>نقطة النهارده</small></div>'
+     + '<div><b>' + ar(score.days || 0) + '</b><small>أيام متتابعة</small></div></div></div>';
+  return h;
+}
+
+function wireMeal(){
+  var d = DAYS[state.day];
+  if(!d) return;
+  var b1 = $('btnOrig');
+  if(b1){
+    var lbl = (d.origKind === 'original' ? '📜 النص الأصلي' : '🗣 بالعامية');
+    b1.onclick = function(){
+      var box = $('orig');
+      box.innerHTML = '<p>' + esc(d.orig) + '</p>';
+      box.classList.toggle('hide');
+      b1.textContent = box.classList.contains('hide') ? lbl : 'إخفاء';
+    };
+  }
+  $('btnAns').onclick = function(){
+    var box = $('ans');
+    box.innerHTML = '<p>' + esc(d.answer) + '</p>' + (d.reflect ? '<p class="ref">' + esc(d.reflect) + '</p>' : '');
+    box.classList.toggle('hide');
+    this.textContent = box.classList.contains('hide') ? 'شوف الرد' : 'إخفاء';
+  };
+  $('btnRead').onclick = function(){
+    var read = store(K_READ), score = store(K_SCORE);
+    read[d.n] = 1; store(K_READ, read);
+    if(!score[d.n]){ score[d.n] = 1; score.points = (score.points || 0) + 10; }
+    store(K_SCORE, score);
+    render();
+  };
+}
+
+/* ---------- صلوات سهمية ---------- */
+function viewPray(){
+  var pc = store(K_PC);
+  var h = '', lastSec = '';
+  for(var i = 0; i < PRAY.length; i++){
+    var p = PRAY[i];
+    if(p.sec !== lastSec){ lastSec = p.sec; h += '<div class="sec">' + esc(SEC_TITLES[p.sec] || '') + '</div>'; }
+    var left = (pc[p.id] === undefined) ? Math.max(1, p.target || 2) : pc[p.id];
+    var done = left <= 0;
+    h += '<div class="pc' + (done ? ' done' : '') + '" data-p="' + esc(p.id) + '">'
+       + '<div class="tx">' + esc(p.text) + '</div>'
+       + (p.src ? '<div class="ref">' + esc(p.src) + '</div>' : '')
+       + '<div class="ct"><button type="button" data-add="' + esc(p.id) + '">+</button>'
+       + '<b>' + (done ? 'خلصت' : ar(left)) + '</b>'
+       + '<button type="button" data-dec="' + esc(p.id) + '">−</button></div></div>';
+  }
+  return h;
+}
+
+function wirePray(){
+  var view = $('view');
+  view.onclick = function(ev){
+    var t = ev.target;
+    if(!t || t.tagName !== 'BUTTON') return;
+    var add = t.getAttribute('data-add'), dec = t.getAttribute('data-dec');
+    var id = add || dec;
+    if(!id) return;
+    var pc = store(K_PC);
+    var cur = pc[id] == null ? Math.max(1, byId(id).target || 2) : pc[id];
+    cur = add ? (cur + 1) : (cur - 1);
+    if(cur < 0) cur = 0;
+    pc[id] = cur;
+    store(K_PC, pc);
+    render();
+  };
+}
+
+function byId(id){
+  for(var i = 0; i < PRAY.length; i++) if(PRAY[i].id === id) return PRAY[i];
+  return {target:2};
+}
+
+/* ---------- مسار الرسم ---------- */
+function render(){
+  var view = $('view');
+  view.onclick = null;
+  if(state.tab === 'meal'){
+    view.innerHTML = viewMeal();
+    wireMeal();
+    $('hdsub').textContent = 'وجبة النهارده';
+  }else{
+    view.innerHTML = viewPray();
+    wirePray();
+    $('hdsub').textContent = 'صلوات سهمية';
+  }
+  var tb = document.querySelectorAll('#tabs button');
+  for(var i = 0; i < tb.length; i++) tb[i].classList.toggle('on', tb[i].getAttribute('data-t') === state.tab);
+}
+
+function setTab(t){
+  if(state.tab === t) return;
+  state.tab = t;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function boot(){
+  var now = new Date();
+  var n = dayOfYear(now);
+  state.day = (n >= 1 && n <= 366 ? n : 1) - 1;
+  var tb = document.querySelectorAll('#tabs button');
+  for(var i = 0; i < tb.length; i++) tb[i].onclick = function(){ setTab(this.getAttribute('data-t')); };
+
+  getJSON('data/day.json').then(function(rows){
+    DAYS = rows;
+    return getJSON('data/prayers.json');
+  }).then(function(p){
+    PRAY = p;
+    render();
+  }).catch(function(err){
+    $('view').innerHTML = '<div class="cd">مش قادر أحمّل الداتا (' + esc(err.message) + '). جرّب تفتح البرنامج تاني.</div>';
+  });
+}
+
+boot();
+</script>
 </body>
 </html>

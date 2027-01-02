@@ -1,0 +1,192 @@
+/* verse-share.css — وحدة «شارك آية كصورة» لبرنامج شباب المسيح
+   كل المقاسات محجوزة مسبقاً: مفيش أي تغيير في الارتفاع بعد الرسم (zero layout shift) */
+
+.vs-root{
+  --vs-header:64px;
+  --vs-row:56px;
+  --vs-status:24px;
+  --vs-gap:14px;
+  --vs-radius:18px;
+  --vs-bg:#f4f6f8;
+  --vs-panel:#ffffff;
+  --vs-ink:#101a24;
+  --vs-ink-soft:#5b6b7a;
+  --vs-line:#e2e7ec;
+  --vs-accent:#0f6b57;
+  --vs-accent-ink:#ffffff;
+  direction:rtl;
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--vs-bg);
+  color:var(--vs-ink);
+  width:100%;
+  max-width:560px;
+  margin:0 auto;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-text-size-adjust:100%;
+  text-align:right;
+}
+.vs-root *,.vs-root *::before,.vs-root *::after{box-sizing:border-box}
+
+/* الوضع الليلي: نفس المقاسات بالظبط، ألوان بس */
+.vs-root[data-vs-theme="night"]{
+  --vs-bg:#0e1116;
+  --vs-panel:#161c24;
+  --vs-ink:#e9eef4;
+  --vs-ink-soft:#9aa8b6;
+  --vs-line:#26303a;
+  --vs-accent:#2f9e83;
+  --vs-accent-ink:#04201a;
+}
+
+/* الهيدر */
+.vs-head{
+  height:var(--vs-header);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 4px;
+  border-bottom:1px solid var(--vs-line);
+  margin-bottom:var(--vs-gap);
+}
+.vs-title{
+  font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  font-size:19px;
+  font-weight:700;
+  line-height:var(--vs-header);
+  margin:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.vs-theme-btn{
+  flex:0 0 auto;
+  height:36px;
+  min-width:36px;
+  padding:0 12px;
+  border:1px solid var(--vs-line);
+  border-radius:999px;
+  background:var(--vs-panel);
+  color:var(--vs-ink);
+  font:inherit;
+  font-size:13px;
+  line-height:34px;
+  cursor:pointer;
+}
+.vs-theme-btn:active{transform:none}
+
+/* اختيار الآية */
+.vs-field{display:block;margin-bottom:var(--vs-gap)}
+.vs-label{
+  display:block;
+  height:22px;
+  line-height:22px;
+  font-size:13px;
+  color:var(--vs-ink-soft);
+  margin-bottom:6px;
+}
+.vs-select{
+  display:block;
+  width:100%;
+  height:var(--vs-row);
+  padding:0 12px;
+  border:1px solid var(--vs-line);
+  border-radius:var(--vs-radius);
+  background:var(--vs-panel);
+  color:var(--vs-ink);
+  font:inherit;
+  font-size:15px;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+/* القوالب */
+.vs-templates{
+  height:var(--vs-row);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:var(--vs-gap);
+}
+.vs-swatch{
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:50%;
+  border:2px solid var(--vs-line);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.vs-swatch[aria-pressed="true"]{border-color:var(--vs-accent);box-shadow:0 0 0 3px rgba(47,158,131,.18)}
+.vs-swatch-name{
+  flex:1 1 auto;
+  height:44px;
+  line-height:44px;
+  font-size:13px;
+  color:var(--vs-ink-soft);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* المعاينة: مربع محجوز، مفيش أي تحرك */
+.vs-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1 / 1;
+  border-radius:var(--vs-radius);
+  overflow:hidden;
+  background:var(--vs-panel);
+  border:1px solid var(--vs-line);
+  margin-bottom:var(--vs-gap);
+}
+.vs-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* الأزرار */
+.vs-actions{height:var(--vs-row);display:flex;gap:10px;margin-bottom:6px}
+.vs-btn{
+  flex:1 1 0;
+  height:var(--vs-row);
+  border:0;
+  border-radius:var(--vs-radius);
+  background:var(--vs-accent);
+  color:var(--vs-accent-ink);
+  font:inherit;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.vs-btn[data-vs-variant="ghost"]{
+  background:var(--vs-panel);
+  color:var(--vs-ink);
+  border:1px solid var(--vs-line);
+}
+.vs-btn[disabled]{opacity:.45;cursor:default}
+
+/* سطر الحالة: ارتفاعه ثابت دايماً */
+.vs-status{
+  height:var(--vs-status);
+  line-height:var(--vs-status);
+  font-size:12.5px;
+  color:var(--vs-ink-soft);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin:0;
+}
+
+@media (max-width:380px){
+  .vs-root{--vs-header:56px;--vs-row:50px;--vs-gap:12px}
+  .vs-title{font-size:17px}
+  .vs-swatch{flex-basis:38px;width:38px;height:38px}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sfn-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>المفضلة والمفكرة</title>
+  <link rel="stylesheet" href="favorites-notebook.css">
+</head>
+<body class="sfn-standalone">
+  <main class="sfn-module" aria-label="المفضلة والمفكرة">
+    <header class="sfn-header">
+      <div class="sfn-heading">
+        <p class="sfn-kicker">كل اللي حفظته في مكان واحد</p>
+        <h1>المفضلة والمفكرة</h1>
+      </div>
+      <button class="sfn-theme-button" type="button" data-sfn-action="theme" aria-label="غيّر شكل الشاشة بين النهار والليل">☼ <span>نهار</span></button>
+    </header>
+
+    <nav class="sfn-tabs" aria-label="اختار صفحة">
+      <button class="sfn-tab is-active" type="button" data-sfn-tab="favorites" aria-selected="true">المفضلة</button>
+      <button class="sfn-tab" type="button" data-sfn-tab="notes" aria-selected="false">المفكرة</button>
+    </nav>
+
+    <section class="sfn-panel" data-sfn-panel="favorites" aria-label="المفضلة">
+      <form class="sfn-add-form" data-sfn-form="favorite">
+        <label class="sfn-field sfn-type-field">
+          <span>النوع</span>
+          <select name="type" required>
+            <option value="verse">آية</option>
+            <option value="prayer">صلاة</option>
+            <option value="hymn">ترنيمة</option>
+            <option value="story">قصة</option>
+            <option value="reflection">تأمل</option>
+          </select>
+        </label>
+        <label class="sfn-field sfn-content-field">
+          <span>اكتب أو الصق المحتوى</span>
+          <input name="title" type="text" maxlength="100" placeholder="اسم أو عنوان اختياري" aria-label="اسم أو عنوان اختياري">
+          <textarea name="text" maxlength="1500" placeholder="المحتوى اللي عايز تحفظه" required aria-label="المحتوى اللي عايز تحفظه"></textarea>
+        </label>
+        <button class="sfn-primary sfn-fav-submit" type="submit">أضف للمفضلة</button>
+      </form>
+      <div class="sfn-status" data-sfn-status="favorites" role="status" aria-live="polite"></div>
+      <div class="sfn-list sfn-favorites-list" data-sfn-list="favorites" aria-label="العناصر المحفوظة"></div>
+    </section>
+
+    <section class="sfn-panel" data-sfn-panel="notes" aria-label="المفكرة" hidden>
+      <form class="sfn-note-form" data-sfn-form="note">
+        <label class="sfn-field">
+          <span>عنوان الملاحظة (اختياري)</span>
+          <input name="title" type="text" maxlength="100" placeholder="اكتب عنوان صغير">
+        </label>
+        <label class="sfn-field">
+          <span>ملاحظتك</span>
+          <textarea name="text" maxlength="4000" placeholder="اكتب اللي في بالك" required></textarea>
+        </label>
+        <div class="sfn-note-actions">
+          <button class="sfn-primary" type="submit" data-sfn-submit-note>احفظ الملاحظة</button>
+          <button class="sfn-secondary" type="button" data-sfn-cancel-edit hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+      <div class="sfn-search-row">
+        <label for="sfn-note-search">دوّر في ملاحظاتك</label>
+        <input id="sfn-note-search" type="search" data-sfn-search placeholder="اكتب كلمة من الملاحظة">
+      </div>
+      <div class="sfn-status" data-sfn-status="notes" role="status" aria-live="polite"></div>
+      <div class="sfn-list sfn-notes-list" data-sfn-list="notes" aria-label="ملاحظاتك"></div>
+    </section>
+
+    <footer class="sfn-footer">الحفظ على الجهاز ده بس، ومش محتاج إنترنت.</footer>
+  </main>
+  <script src="favorites-notebook.js"></script>
+</body>
+</html>

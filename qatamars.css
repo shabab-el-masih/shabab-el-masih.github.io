@@ -1,0 +1,261 @@
+/* ===== القطمارس — qatamars.css =====
+   كل الأبعاد محجوزة مسبقاً: الهيدر ١٠٤px، شريط التنقّل ٥٦px، الكارت ١٠٤px.
+   مفيش أي حركة أو تحريك تلقائي. الليلي: كلاس .night على <html> */
+
+.qm{
+  --qm-bg:#f4f6fb;
+  --qm-card:#ffffff;
+  --qm-ink:#12203a;
+  --qm-sub:#5b6a85;
+  --qm-line:#dfe5f0;
+  --qm-head:#0f2f5b;
+  --qm-head2:#123c73;
+  --qm-gold:#c9a227;
+  --qm-chip:#e8eef9;
+  --qm-shadow:0 1px 0 rgba(15,47,91,.06), 0 2px 8px rgba(15,47,91,.06);
+  --qm-hd:104px;
+  --qm-nav:56px;
+  --qm-card-h:96px;
+  background:var(--qm-bg);
+  color:var(--qm-ink);
+  font-family:"Segoe UI",Tahoma,Arial,"Noto Naskh Arabic",sans-serif;
+  direction:rtl;
+  min-height:100%;
+  -webkit-text-size-adjust:100%;
+}
+html.night .qm{
+  --qm-bg:#0b1220;
+  --qm-card:#141d2f;
+  --qm-ink:#eef3fb;
+  --qm-sub:#9fb0cc;
+  --qm-line:#24314b;
+  --qm-head:#0a1a30;
+  --qm-head2:#0e2b4d;
+  --qm-chip:#1b2740;
+  --qm-shadow:0 1px 0 rgba(0,0,0,.4);
+}
+
+/* ---------- الهيدر ---------- */
+.qm-hd{
+  height:var(--qm-hd);
+  box-sizing:border-box;
+  background:linear-gradient(180deg,var(--qm-head2),var(--qm-head));
+  color:#fff;
+  padding:14px 16px 12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:2px solid var(--qm-gold);
+}
+.qm-hd h1{
+  margin:0;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.2;
+}
+.qm-hd .qm-sub{
+  font-size:13px;
+  color:#d7e3f7;
+  line-height:1.3;
+  height:17px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.qm-hd .qm-tag{
+  font-size:11px;
+  color:var(--qm-gold);
+  height:14px;
+  line-height:14px;
+  overflow:hidden;
+}
+
+/* ---------- شريط التنقّل ---------- */
+.qm-nav{
+  height:var(--qm-nav);
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 12px;
+  background:var(--qm-card);
+  border-bottom:1px solid var(--qm-line);
+  position:sticky;
+  top:var(--qm-hd);
+  z-index:19;
+}
+.qm-btn{
+  flex:1 1 0;
+  height:38px;
+  box-sizing:border-box;
+  border:1px solid var(--qm-line);
+  background:var(--qm-chip);
+  color:var(--qm-ink);
+  border-radius:10px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  padding:0 4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.qm-btn:active{transform:none;background:var(--qm-line)}
+.qm-btn.today{background:var(--qm-head2);color:#fff;border-color:var(--qm-head2)}
+html.night .qm-btn.today{background:var(--qm-head2);color:#fff}
+
+/* ---------- قائمة القراءات ---------- */
+.qm-list{
+  padding:10px 12px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.qm-card{
+  height:var(--qm-card-h);
+  box-sizing:border-box;
+  background:var(--qm-card);
+  border:1px solid var(--qm-line);
+  border-radius:14px;
+  box-shadow:var(--qm-shadow);
+  padding:10px 12px;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.qm-card>*{flex:0 0 auto}
+.qm-card.open{height:auto;min-height:var(--qm-card-h)}
+.qm-row1{
+  height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  overflow:hidden;
+}
+.qm-lbl{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--qm-head2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:44%;
+}
+html.night .qm-lbl{color:#8fc0ff}
+.qm-ref{
+  font-size:13px;
+  font-weight:700;
+  color:var(--qm-sub);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex:1 1 auto;
+  min-width:0;
+  text-align:left;
+}
+.qm-prev{
+  height:44px;
+  font-size:14px;
+  line-height:22px;
+  color:var(--qm-ink);
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  word-break:break-word;
+}
+.qm-chev{
+  font-size:15px;
+  color:var(--qm-gold);
+  font-weight:800;
+  line-height:1;
+  transition:none;
+}
+.qm-card.open .qm-chev{transform:rotate(180deg)}
+.qm-card.open .qm-prev{display:none}
+.qm-body{display:none}
+.qm-card.open .qm-body{display:block}
+.qm-v{
+  font-size:16px;
+  line-height:1.85;
+  margin:0 0 8px;
+  color:var(--qm-ink);
+}
+.qm-v b{
+  color:var(--qm-gold);
+  font-size:12px;
+  font-weight:800;
+  margin-inline-end:6px;
+  vertical-align:2px;
+}
+.qm-note{
+  background:var(--qm-card);
+  border:1px dashed var(--qm-line);
+  border-radius:14px;
+  padding:14px;
+  font-size:14px;
+  line-height:1.8;
+  color:var(--qm-sub);
+}
+.qm-note b{color:var(--qm-ink)}
+.qm-note a{color:var(--qm-head2);text-decoration:none;border-bottom:1px solid var(--qm-gold)}
+html.night .qm-note a{color:#8fc0ff}
+.qm-src{
+  padding:0 14px 22px;
+  overflow-wrap:anywhere;
+  font-size:11px;
+  color:var(--qm-sub);
+  line-height:1.9;
+  text-align:right;
+}
+.qm-src a{color:var(--qm-sub);text-decoration:none;border-bottom:1px solid var(--qm-line)}
+
+/* ---------- مواسم القطمارس: البصخة · الصوم الكبير · الخماسين ---------- */
+.ks{padding:10px 12px 90px;box-sizing:border-box;max-width:760px;margin:0 auto}
+.ks-bar{display:flex;gap:8px;margin:2px 0 10px}
+.ks-b{flex:1 1 0;min-height:56px;border:1px solid var(--qm-line);background:var(--qm-card);color:var(--qm-ink);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;box-shadow:var(--qm-shadow);cursor:pointer}
+.ks-b b{font-size:13px;font-weight:800;line-height:1.2}
+.ks-b span{font-size:10px;color:var(--qm-sub)}
+.ks-b.on{background:linear-gradient(180deg,var(--qm-head2),var(--qm-head));border-color:var(--qm-gold)}
+.ks-b.on b{color:#fff}
+.ks-b.on span{color:#d7e3f7}
+.ks-load{padding:14px;text-align:center;color:var(--qm-sub);font-size:13px}
+.ks-hd{margin:4px 0 10px}
+.ks-hd h3{margin:8px 0 4px;font-size:16px;line-height:1.35;color:var(--qm-ink)}
+.ks-range{font-size:12px;color:var(--qm-sub)}
+.ks-back{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--qm-line);background:var(--qm-card);color:var(--qm-ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ks-day{background:var(--qm-card);border:1px solid var(--qm-line);border-radius:12px;box-shadow:var(--qm-shadow);margin-bottom:10px;overflow:hidden}
+.ks-day.now{border-color:var(--qm-gold)}
+.ks-dh{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:56px;cursor:pointer}
+.ks-dl{display:flex;flex-direction:column;gap:2px;flex:0 0 auto;min-width:88px}
+.ks-dl b{font-size:12.5px;line-height:1.3}
+.ks-dl span{font-size:10.5px;color:var(--qm-sub)}
+.ks-dt{flex:1 1 auto;font-size:13px;line-height:1.35;color:var(--qm-ink)}
+.ks-dt em{display:block;font-style:normal;font-size:10.5px;color:var(--qm-sub);margin-top:2px}
+.ks-ch{font-style:normal;color:var(--qm-sub);font-size:14px;flex:0 0 auto}
+.ks-day.open>.ks-dh .ks-ch,.ks-rd.open .ks-ch{transform:rotate(180deg)}
+.ks-db{display:none;border-top:1px solid var(--qm-line);padding:6px 10px 10px}
+.ks-day.open>.ks-db{display:block}
+.ks-svc{margin:8px 0}
+.ks-svn{font-size:12px;font-weight:800;color:var(--qm-head);background:var(--qm-chip);border-radius:8px;padding:5px 9px;margin-bottom:6px;display:inline-block}
+html.night .ks-svn{color:var(--qm-ink)}
+.ks-rd{border:1px solid var(--qm-line);border-radius:10px;margin:6px 0;background:var(--qm-card)}
+.ks-rh{display:flex;align-items:center;gap:8px;padding:9px 10px;min-height:44px;cursor:pointer}
+.ks-ty{font-size:12px;font-weight:700;flex:0 0 auto;color:var(--qm-ink)}
+.ks-rf{flex:1 1 auto;font-size:11.5px;color:var(--qm-sub);text-align:left}
+.ks-rb{display:none;border-top:1px solid var(--qm-line);padding:8px 10px}
+.ks-rd.open .ks-rb{display:block}
+.ks-rb p{margin:0;font-size:13.5px;line-height:1.9;white-space:pre-line;color:var(--qm-ink)}
+.ks-notext .ks-rh{cursor:default}
+.ks-open .qm-nav,.ks-open #qm-list,.ks-open #qm-src,.ks-open #qm-sub{display:none}
+.ks-date{unicode-bidi:isolate;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+.ks-num{unicode-bidi:isolate;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}

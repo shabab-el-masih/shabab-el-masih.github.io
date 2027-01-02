@@ -1,0 +1,345 @@
+/*! sm-search.css — موديول البحث الشامل · v1.0.0
+ *  كل الأبعاد محجوزة: الشريط ٥٦ · سطر العدّاد ٢٦ · قائمة النتائج ٤٢٠
+ *  الارتفاع الكلي ثابت ٥٠٤px (مع الإطار) — مفيش أي layout shift.
+ *  النهاري افتراضي، والليلي مع html.night أو html.dark أو data-sm-theme="night".
+ */
+
+.sm-search {
+  --sm-bg: #f6f2ea;
+  --sm-card: #ffffff;
+  --sm-line: #e2dac9;
+  --sm-text: #152036;
+  --sm-mut: #5b667a;
+  --sm-acc: #805d07;
+  --sm-acc-soft: #f6e8c2;
+  --sm-mark: rgba(212, 168, 42, .38);
+  --sm-chip-bg: #fdecc8;
+  --sm-chip-tx: #7a5b00;
+  --sm-row-h: 76px;
+  --sm-list-h: 460px;
+
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--sm-line);
+  border-radius: 18px;
+  background: var(--sm-bg);
+  color: var(--sm-text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: right;
+  contain: layout style;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ------------------------------ شريط البحث ------------------------------ */
+.sm-search .sm-bar {
+  position: relative;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--sm-line);
+}
+.sm-search .sm-bar__ico {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  color: var(--sm-mut);
+  pointer-events: none;
+}
+/* عدسة مرسومة بالـCSS — مش معتمدة على خط إيموجي */
+.sm-search .sm-mag {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.sm-search .sm-mag::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: 0 0;
+}
+.sm-search .sm-mag--big { width: 20px; height: 20px; border-width: 3px; opacity: .5; }
+.sm-search .sm-mag--big::after { left: 17px; top: 17px; width: 3px; height: 11px; }
+.sm-search .sm-inp {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 40px;
+  border: 1px solid var(--sm-line);
+  border-radius: 12px;
+  background: var(--sm-card);
+  color: var(--sm-text);
+  -webkit-text-fill-color: var(--sm-text); /* بيمنع أي لون غامق افتراضي من المتصفح */
+  caret-color: var(--sm-text);
+  background-color: var(--sm-card);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 38px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sm-search .sm-inp::placeholder {
+  color: var(--sm-mut);
+  -webkit-text-fill-color: var(--sm-mut);
+  opacity: 1;
+}
+.sm-search .sm-inp::-webkit-search-cancel-button,
+.sm-search .sm-inp::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.sm-search .sm-inp:focus-visible { border-color: var(--sm-acc); box-shadow: 0 0 0 2px var(--sm-acc-soft); }
+
+.sm-search .sm-clr {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sm-acc-soft);
+  color: var(--sm-acc);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+  visibility: hidden;
+}
+.sm-search .sm-clr.is-on { visibility: visible; }
+
+/* ------------------------------ سطر العدّاد ------------------------------ */
+.sm-search .sm-meta {
+  box-sizing: border-box;
+  height: 26px;
+  padding: 0 14px;
+  color: var(--sm-mut);
+  font-size: 11.5px;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------ قائمة النتائج ------------------------------ */
+.sm-search .sm-list {
+  box-sizing: border-box;
+  height: var(--sm-list-h);
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.sm-search .sm-g {
+  margin: 0 0 10px;
+  border: 1px solid var(--sm-line);
+  border-radius: 14px;
+  background: var(--sm-card);
+  overflow: hidden;
+}
+.sm-search .sm-g__h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--sm-acc-soft);
+  color: var(--sm-acc);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.sm-search .sm-g__ico { flex: none; font-size: 13px; line-height: 1; }
+.sm-search .sm-g__t { flex: 1 1 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sm-search .sm-g__c {
+  flex: none;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--sm-card);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ------------------------------ صف النتيجة ------------------------------ */
+.sm-search .sm-r {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sm-row-h);
+  margin: 0;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sm-text);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+.sm-search .sm-r + .sm-r { border-top: 1px solid var(--sm-line); }
+.sm-search .sm-r:focus-visible { border-top-color: transparent; }
+.sm-search .sm-r:focus-visible { outline: 2px solid var(--sm-acc); outline-offset: -2px; }
+.sm-search .sm-r__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  overflow: hidden;
+}
+.sm-search .sm-r__t {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sm-search .sm-r__n {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--sm-chip-bg);
+  color: var(--sm-chip-tx);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.sm-search .sm-r__x {
+  display: -webkit-box;
+  box-sizing: border-box;
+  height: 34px;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--sm-mut);
+  font-size: 12.5px;
+  line-height: 17px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.sm-search .sm-r mark {
+  background: var(--sm-mark);
+  color: var(--sm-text);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* ------------------------------ شوف الكل ------------------------------ */
+.sm-search .sm-more {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--sm-line);
+  background: transparent;
+  color: var(--sm-acc);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 36px;
+  text-align: center;
+  cursor: pointer;
+}
+.sm-search .sm-more.is-open { color: var(--sm-mut); }
+
+/* ------------------------------ حالات فاضية ------------------------------ */
+.sm-search .sm-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 24px 26px;
+  text-align: center;
+}
+.sm-search .sm-idle__ico { display: block; font-size: 26px; line-height: 1; opacity: .55; }
+.sm-search .sm-idle__ico--q { color: var(--sm-mut); font-weight: 700; }
+.sm-search .sm-idle__t {
+  margin: 10px 0 0;
+  color: var(--sm-mut);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ------------------------------ ليلي ------------------------------ */
+.sm-search[data-sm-theme="night"],
+html.night .sm-search,
+html.dark .sm-search {
+  --sm-bg: #0d1424;
+  --sm-card: #16203a;
+  --sm-line: #26324f;
+  --sm-text: #e9eefb;
+  --sm-mut: #a7b2c9;
+  --sm-acc: #f0c75e;
+  --sm-acc-soft: #1d2942;
+  --sm-mark: rgba(240, 199, 94, .30);
+  --sm-chip-bg: #2a3552;
+  --sm-chip-tx: #f5d98a;
+  color-scheme: dark;
+}
+.sm-search[data-sm-theme="day"] { /* صريح: يمنع الليلي حتى لو النظام ليلي */ }
+
+@media (prefers-color-scheme: dark) {
+  html:not(.day):not(.light) .sm-search:not([data-sm-theme="day"]) {
+    --sm-bg: #0d1424;
+    --sm-card: #16203a;
+    --sm-line: #26324f;
+    --sm-text: #e9eefb;
+    --sm-mut: #a7b2c9;
+    --sm-acc: #f0c75e;
+    --sm-acc-soft: #1d2942;
+    --sm-mark: rgba(240, 199, 94, .30);
+    --sm-chip-bg: #2a3552;
+    --sm-chip-tx: #f5d98a;
+    color-scheme: dark;
+  }
+}
+
+/* ------------------------------ موبايل ------------------------------ */
+@media (max-width: 380px) {
+  .sm-search { font-size: 14px; }
+  .sm-search .sm-inp { font-size: 14px; }
+  .sm-search .sm-r__t { font-size: 13.5px; }
+  .sm-search .sm-r__x { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-search * { transition: none !important; animation: none !important; }
+}
