@@ -29,11 +29,26 @@ a.btn{display:inline-block;margin-top:8px;background:#0b1f4d;color:#ffe9a8;text-
   <div class="note">البصمة (md5) بتتقاس على الملف اللي نزّلته. لو بصمة نسختك مختلفة عن أي صف هنا، يبقى نسختك مش من النسخ دي.</div>
 
   <div class="row">
-    <b>النسخة الحالية — q20</b>
-    <div class="m">0b0b5e15a35dde4f21f0a23305d062ca · 12,630,643 بايت</div>
-    <div class="d">إصلاح الكروت (مقاسين) · الثيم ٤ حالات · الشريط السفلي ثابت · زرار الرجوع شغال · «علاماتي» شغال · فهرس الحروف في الليلي</div>
+    <b>النسخة الحالية — <span id="cvName">—</span></b>
+    <div class="m" id="cvMeta">بيتحمّل…</div>
+    <div class="d" id="cvNote"></div>
     <a class="btn" href="./app.html">افتح النسخة الحالية</a>
   </div>
+  <script>
+  /* v1103: الرقم والحجم والبصمة من info.json — مش مكتوبين بالحرف هنا */
+  (function(){try{
+    function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+    function fmt(b){return ar(String(b).replace(/\B(?=(\d{3})+(?!\d))/g,','))}
+    fetch('info.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.version)return;
+      var n=document.getElementById('cvName'); if(n)n.textContent=ar(String(j.version));
+      var m=document.getElementById('cvMeta');
+      if(m)m.textContent=(j.apkMd5||'—')+' · '+fmt(j.apkBytes||0)+' بايت';
+      var t=document.getElementById('cvNote');
+      if(t)t.textContent='ملف التطبيق (APK) اللي بيترفع على صفحة التحميل';
+    }).catch(function(){});
+  }catch(e){}})();
+  </script>
 
   <div class="row">
     <b>q19</b>
