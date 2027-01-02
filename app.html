@@ -83,7 +83,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1110';try{document.documentElement.setAttribute('data-appv','1109')}catch(e){};</script>
+<script>window.APPV='1110';try{document.documentElement.setAttribute('data-appv','1110')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -2405,6 +2405,8 @@ function qToGame(x){
   var sr=(x.refDetail||x.ref||x.src||''); if(/^https?:/i.test(String(sr)))sr='';
   return {q:x.q,options:x.opts,a:(typeof x.ans==='number'?x.ans:0),src:sr};
 }
+var GAMES_MAX = 25;
+var ORDER_IDS = ['lv-e','lv-m','lv-h','f-fill','f-tf','f-mcq','f-who','f-whoami','f-order','x-book','x-saint','x-hymn','x-words','g-bookfirst','g-psalm','g-wrongword','g-numbers','g-speaker','g-synmonth','g-wordcount','g-scramble','g-match','g-memory','g-speed','mix-all'];
 function gamesBank(){
   var old=window.__QBX624DATA||[];
   var d=old;
@@ -2442,16 +2444,10 @@ function gamesBank(){
     if(seen[id])return; seen[id]=1;
     out.push({id:id,name:name,desc:desc+' · '+ar(qs.length)+' سؤال',emoji:emoji,players:1,questions:qs});
   }
-  /* لعبة لكل موضوع × مستوى */
-  var SHORT={'كتابي':'الكتاب','طقسي':'الطقسي','سير':'السير','تاريخ':'التاريخ'};
-  TAG.forEach(function(t){
-    var nm=SHORT[t[0]]||t[2];
-    ['e','m','h'].forEach(function(k){
-      var arr=d.filter(function(x){return x.tag===t[0]&&x.lv===k});
-      if(arr.length>=8)add('t-'+t[0]+'-'+k,nm+' — '+LV[k][0],LV[k][0],t[1],arr);
-    });
-    var all=d.filter(function(x){return x.tag===t[0]});
-    add('t-'+t[0],nm+' — الكل','كل المستويات',t[1],all);
+  /* ٣ مستويات بس على كل المواضيع (قرار عماد) */
+  ['e','m','h'].forEach(function(k){
+    var arr=d.filter(function(x){return x.lv===k});
+    if(arr.length>=8)add('lv-'+k,'مستوى '+LV[k][0],'كل المواضيع · '+LV[k][0],LV[k][1],arr);
   });
   /* أنواع الأسئلة */
   add('f-fill','كمّل الآية ✍️','اختار الناقص','✍️',d.filter(function(x){return x.fmt==='fill'}));
@@ -2542,7 +2538,22 @@ function gamesBank(){
     for(var m2=mq.length-1;m2>0;m2--){var k2=Math.floor(Math.random()*(m2+1)),u2=mq[m2];mq[m2]=mq[k2];mq[k2]=u2}
     if(mq.length>=20)out.push({id:'mix-all',name:'تحدي الخلط 🎲',desc:'كل الأنواع مع بعض · '+ar(mq.length)+' سؤال',emoji:'🎲',players:1,questions:mq});
   }catch(e){}
-  return out.slice(0,26);
+  /* الألعاب الجديدة (١١ لعبة × ٣ مستويات) — من data/games-v2-all.json */
+  try{
+    var GV=(D.gv2||[]);
+    for(var vi=0;vi<GV.length;vi++){
+      var vg=GV[vi];
+      if(!vg||!vg.id||seen[vg.id])continue;
+      seen[vg.id]=1;
+      out.push(vg);
+    }
+  }catch(e){}
+  var byId={};
+  out.forEach(function(g){ if(!byId[g.id])byId[g.id]=g });
+  var fin=[];
+  ORDER_IDS.forEach(function(id){ if(byId[id])fin.push(byId[id]) });
+  out.forEach(function(g){ if(fin.length<GAMES_MAX && fin.indexOf(g)<0)fin.push(g) });
+  return fin.slice(0, GAMES_MAX);
 }
 var GTABS=[
  ['gm','🎮','ألعاب','العب كمّل الآية ومين القائل واكسب نقط'],
@@ -2577,6 +2588,7 @@ function goGamesPlay(){
     Promise.all([
       load('ql','data/d_ql.json').catch(function(){return null}),
       load('gx','data/games-extra.json').catch(function(){return null}),
+      load('gv2','data/games-v2-all.json').catch(function(){return null}),
       (window.SM_PAST&&window.SM_KIDS)?Promise.resolve():loadScript('data/games2.js').catch(function(){return null})
     ]).then(function(){
       try{GAMEMT=window.SMGames.mount(host,{title:'ألعاب'});window.SMGames.setBank(gamesBank());try{window.__afterBank&&window.__afterBank()}catch(e){}}
@@ -7138,7 +7150,29 @@ html.night .rdqbtn{background:#12203f!important;color:#FFE9A8!important}
 })();
 </script>
 
-<style>html.night .cn,body.night .cn{color:#d9b45a!important}</style>
+<style>html.night .cn,body.night .cn{color:#d9b45a!important}
+.smg-order{display:flex;flex-direction:column;gap:6px}
+.smg-step,.smg-pair{height:auto!important;min-height:44px;font-size:13.5px;line-height:1.4;text-align:right;padding:8px 10px}
+.smg-step.is-picked,.smg-pair.is-picked{outline:2px solid #f2c94c;background:#fff8dc}
+.smg-step:disabled,.smg-pair:disabled{opacity:.85}
+.smg-match{display:flex;gap:8px;align-items:flex-start}
+.smg-col{flex:1 1 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.smg-pair.is-right{background:#e8f7ec!important;border-color:#8fd0a2!important;color:#14532d!important}
+.smg-pair.is-wrong{background:#fdeaea!important;border-color:#e0a0a0!important}
+.smg-open{display:flex;flex-direction:column;gap:8px}
+.smg-model{background:#f3f7ff;border:2px dashed #9db7e8;border-radius:12px;padding:10px;font-weight:800;font-size:14px;line-height:1.8;color:#0b1f4d}
+.smg-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.smg-memcard{min-height:64px;font-size:11.5px;line-height:1.35;padding:4px;border-radius:10px;background:#0b1f4d;color:#ffe9a8;border:2px solid #d4a017;font-weight:700;word-break:break-word}
+.smg-memcard.is-open{background:#fff;color:#0b1f4d}
+.smg-memcard.is-right{background:#e8f7ec;color:#14532d;border-color:#8fd0a2}
+.smg-timer{font-weight:900;font-size:18px;text-align:center;color:#0b1f4d}
+.smg-speedq{display:flex;flex-direction:column;gap:6px}
+.smg-speedq .smg-opt{height:auto!important;min-height:46px;font-size:15px;font-weight:800}
+.smg-level{height:auto!important;min-height:52px;font-size:15px;font-weight:800}
+html.night .smg-model{background:#132347;color:#ffe9a8;border-color:#3b5aa0}
+html.night .smg-memcard.is-open{background:#1a2a52;color:#ffe9a8}
+html.night .smg-timer{color:#ffe9a8}
+html.night .smg-step.is-picked,html.night .smg-pair.is-picked{background:#243a6b;color:#ffe9a8}</style>
 <script id="confMerge">
 (function(){
  var done=false, cur='';
