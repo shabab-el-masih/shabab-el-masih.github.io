@@ -68,7 +68,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1108';try{document.documentElement.setAttribute('data-appv','1108')}catch(e){};</script>
+<script>window.APPV='1109';try{document.documentElement.setAttribute('data-appv','1109')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -948,6 +948,8 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
     if(!online()){ window.addEventListener('online',function(){ started=false; run(); },{once:true}); return; }
     if(saveData())return;
     try{ if(typeof window._askData==='function') window._askData(); }catch(e){}
+    /* v1109: تسخين بيانات الترانيم في الخلفية — التابة تفتح فورًا */
+    try{ if(!window.__HYALL && typeof loadScript==='function'){ loadScript('data/hy-all.js').then(function(){ try{ buildHyAll(); }catch(e){} }).catch(function(){}); } }catch(e){}
     try{ if(!window.KATAMEROS_AR && typeof _inj==='function') _inj('data/KATAMEROS_AR.js').catch(function(){}); }catch(e){}
   }
   function start(){
@@ -1922,8 +1924,16 @@ document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('[data-hyback]')){HYOPEN=-1;renderHy();return}
 });
 
+var __pAdv=0;
 document.addEventListener('click',function(e){
   var q=function(a){return e.target.closest?e.target.closest('['+a+']'):null};
+  if(q('data-ptap')&&PR366){
+    var Lt=prList(),xt=PR366[Lt[PRIDX%Lt.length]],kt='#r'+xt.id;
+    PRKN[kt]=(PRKN[kt]||0)+1;prSave();
+    var pvEl=document.querySelector('.prow .pv');
+    if(pvEl)pvEl.textContent=ar(PRKN[kt])+'/'+ar(prTarget(xt.id));else renderSalah();
+    return;
+  }
   var b=q('data-pbuck');
   if(b&&CORE){PBUCK=b.getAttribute('data-pbuck');CURFEEL='';PSTEP='f';prSave();renderSalah();SCR.scrollTop=0;return}
   if(q('data-pall')){CURFEEL='all';PBUCK='';PSTEP='p';PRIDX=0;prSave();renderSalah();SCR.scrollTop=0;return}
@@ -1949,12 +1959,14 @@ document.addEventListener('click',function(e){
   }
   var pn=q('data-pnav');
   if(pn&&PR366){
+    var _t1=Date.now(); if(_t1-__pAdv<350)return; __pAdv=_t1;
     var L2=prList(),d=+pn.getAttribute('data-pnav'),n=L2.length;
     PRIDX=(PRIDX+d+n)%n;prSave();renderSalah();return;
   }
   if(q('data-pdone')&&PR366){
+    var _t2=Date.now(); if(_t2-__pAdv<350)return; __pAdv=_t2;
     var L3=prList(),x2=PR366[L3[PRIDX%L3.length]];
-    PRDONE[x2.id]=1;PRIDX=(PRIDX+1)%L3.length;prSave();renderSalah();return;
+    PRDONE[x2.id]=1;meDutyAdd(x2.id);PRIDX=(PRIDX+1)%L3.length;prSave();renderSalah();return;
   }
   var rp=q('data-prpt');
   if(rp&&PR366){
@@ -2034,6 +2046,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('[data-go]'):null;
   if(!t)return;
   var k=t.getAttribute('data-go');
+  var ft=t.getAttribute('data-favtab'); if(ft)window.__FAVTAB=ft;
   if(k!=='night')CUR=k;
   go(k);
 });
@@ -2846,6 +2859,10 @@ var DEV_NAME='تادرس بهجت', DEV_PHONE='01201293933',
     DEV_FB='https://www.facebook.com/tadrousbahgat',
     DEV_SARAHA='https://sarhne.sarahah.pro/shbab1almaseh';
 function meUser(){try{var o=JSON.parse(localStorage.getItem('shabab_user')||'null');return (o&&typeof o==='object')?o:null}catch(e){return null}}
+/* v1109: «اللي خلصته» = عدد الصلوات اللي اتقالت النهارده — بيتصفّر مع يوم جديد */
+function meDayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function meDuty(){var u=meUser()||{};u.duties=u.duties||{done:[],todo:[],today:[]};if(u.duties.day!==meDayKey()){u.duties.done=[];u.duties.day=meDayKey()}return u}
+function meDutyAdd(id){try{var u=meDuty();if(!u.duties.done)u.duties.done=[];if(id&&u.duties.done.indexOf(id)<0)u.duties.done.push(id);localStorage.setItem('shabab_user',JSON.stringify(u))}catch(e){}}
 function meLevel(t){var cur=LV[0],nx=null;
   for(var i=0;i<LV.length;i++)if(t>=LV[i][2])cur=LV[i];
   for(var j=0;j<LV.length;j++)if(LV[j][2]>t){nx=LV[j];break}
@@ -2856,7 +2873,7 @@ function meHTML(){
   var need=L.next?Math.max(0,L.next[2]-pts):0;
   var pct=L.next?Math.min(100,Math.round(pts*100/L.next[2])):100;
   var nm=(o.name||'').trim()||'سجّل اسمك';
-  var d=o.duties||{},st=o.streak||{};
+  var d=(meDuty().duties)||{},st=o.streak||{};
   var h='<div class="cd"><h3>👤 '+esc(nm)+'</h3>';
   h+='<div class="mep">'+ar(pts)+'</div>';
   h+='<div class="sm">نقطة · المستوى '+ar(L.cur[0])+' «'+esc(L.cur[1])+'»</div>';
@@ -2864,7 +2881,7 @@ function meHTML(){
   h+='<div class="sm">'+(L.next?('باقي '+ar(need)+' نقطة للمستوى '+ar(L.next[0])+' «'+esc(L.next[1])+'»'):'وصلت أعلى مستوى')+'</div>';
   h+='<div class="merow">'+
      '<div>المطلوب النهارده<b>'+ar((d.today||[]).length)+'</b></div>'+
-     '<div>اللي خلصته<b>'+ar((d.done||[]).length)+'</b></div>'+
+     '<div>اللي خلصته<b>'+ar((d.done||[]).length)+'/'+ar((window.PR366&&PR366.length)||366)+'</b></div>'+
      '<div>اللي لسه باقي<b>'+ar((d.todo||[]).length)+'</b></div>'+
      '<div>أيام متتالية<b>'+ar(st.days||0)+'</b></div></div>';
   h+='</div>';
@@ -4677,6 +4694,41 @@ function goAbana(){
   setScreen('<div class="cd"><div class="tag">🙏 أبانا</div><div class="v" style="margin-top:10px">'+esc(ABANA_TXT)+'</div>'+
     '<div class="sm" style="margin-top:10px">من الأجبية — صلاة باكر</div></div>','<b>🙏</b> أبانا');
   mark();
+  abanaAudioCheck();
+}
+/* v1109: زرار الصوت بيظهر لوحده أول ما التسجيل الحقيقي يوصل — من غير بناء جديد */
+function abanaAddBtn(src){
+  try{
+    var host=document.querySelector('#scr .cd');
+    if(!host||document.querySelector('[data-abana-snd]'))return;
+    var b=document.createElement('button');
+    b.className='bt pri'; b.type='button'; b.setAttribute('data-abana-snd','1');
+    b.textContent='🔊 اسمع أبانا';
+    b.style.cssText='width:100%;margin-top:10px';
+    b.onclick=function(){
+      try{
+        if(window.__abanaA){ try{window.__abanaA.pause();window.__abanaA.currentTime=0}catch(e){} }
+        var a=new Audio(src); window.__abanaA=a;
+        b.textContent='⏸ وقف';
+        a.onended=function(){ b.textContent='🔊 اسمع أبانا'; window.__abanaA=null };
+        a.onerror=function(){ b.textContent='🔊 اسمع أبانا'; window.__abanaA=null };
+        var pr=a.play();
+        if(pr&&pr.catch)pr.catch(function(){ b.textContent='🔊 اسمع أبانا'; window.__abanaA=null });
+      }catch(e){}
+    };
+    host.appendChild(b);
+  }catch(e){}
+}
+function abanaAudioCheck(){
+  var cands=['a/audio/abana.mp3','a/audio/abana.m4a'];
+  (function tryNext(i){
+    if(i>=cands.length)return;
+    try{
+      fetch(cands[i],{method:'HEAD'}).then(function(r){
+        if(r&&r.ok)abanaAddBtn(cands[i]); else tryNext(i+1);
+      }).catch(function(){ tryNext(i+1) });
+    }catch(e){ tryNext(i+1) }
+  })(0);
 }
 
 var VSTPL=[
@@ -4894,7 +4946,7 @@ function pPrayHTML(){
   var h='<div class="pscr">';
   h+='<div class="phead"><button class="bt sm2" data-pback="1">◂ رجوع</button><span class="ph">'+((CURFEEL&&CURFEEL!=='all')?esc(prFeelLabel(CURFEEL)):'كل الصلوات')+' · '+ar((PRIDX%L.length)+1)+'/'+ar(L.length)+'</span></div>';
   h+='<div class="pcard">';
-  h+='<div class="pmain"><span class="pre">'+esc(pre)+'</span>'+esc(rest)+'</div>';
+  h+='<div class="pmain" data-ptap="1"><span class="pre">'+esc(pre)+'</span>'+esc(rest)+'</div>';
   h+='<div class="pverse"><div class="tag">آية الصلاة</div><div class="v">'+esc(x.vt||'')+'</div>'+
      (x.ref?'<div class="sm">'+esc(x.ref)+'</div>':'<div class="sm">الآية مش مربوطة بالصلاة دي</div>')+'</div>';
   h+='</div>';

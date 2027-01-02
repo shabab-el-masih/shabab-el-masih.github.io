@@ -359,7 +359,8 @@
     var best = Math.max.apply(null, sc);
     var prev = progress[g.id];
     var bestBefore = prev ? prev.best : 0;
-    progress[g.id] = { best: Math.max(bestBefore, best), total: cur.total }; saveProgress();
+    var rec = { best: Math.max(bestBefore, best), total: cur.total };
+    progress[g.id] = rec; saveProgress();
     var multi = sc.length > 1;
     var bodyH = parseFloat(refs.panel.style.getPropertyValue('--smg-body-h')) || 316;
     var listH = multi ? (sc.length * 24 + (sc.length - 1) * 4) : 0;
@@ -367,16 +368,14 @@
     var ring = Math.max(64, Math.min(multi ? 110 : 176, bodyH - fixedH - 8));
     refs.res.style.setProperty('--smg-ring', ring + 'px');
     refs.resList.style.flexBasis = listH + 'px';
-    refs.res.style.setProperty('--smg-pct', String(Math.round((best / cur.total) * 100)));
-    refs.resScore.textContent = n(best) + '/' + n(cur.total);
+    refs.res.style.setProperty('--smg-pct', String(Math.round((rec.best / rec.total) * 100)));
+    refs.resScore.textContent = n(rec.best) + '/' + n(rec.total);
     refs.resOf.textContent = multi ? 'أعلى' : 'صح';
-    refs.resLabel.textContent = multi ? ('أعلى نتيجة من ' + n(cur.total)) : ('إجابات صح من ' + n(cur.total));
+    refs.resLabel.textContent = multi ? ('أعلى نتيجة من ' + n(rec.total)) : ('إجابات صح من ' + n(rec.total));
     refs.dots.textContent = '';
-    var shown = Math.min(cur.marks.length, 14);
-    for (var k = 0; k < shown; k++) {
+    for (var k = 0; k < rec.total; k++) {
       refs.dots.appendChild(el('span', 'smg-dot' + (cur.marks[k] ? '' : ' no')));
     }
-    if (cur.marks.length > shown) refs.dots.appendChild(el('span', 'smg-dot-more', '+' + n(cur.marks.length - shown)));
     refs.resList.textContent = '';
     if (multi) {
       sc.forEach(function (s, i) {
@@ -386,9 +385,8 @@
         refs.resList.appendChild(row);
       });
     }
-    var after = progress[g.id].best;
     refs.resBest.textContent = (bestBefore > 0)
-      ? ('أحسن نتيجة لحد دلوقتي ' + n(after) + '/' + n(cur.total))
+      ? ('أحسن نتيجة لحد دلوقتي ' + n(rec.best) + '/' + n(rec.total))
       : '';
     refs.fb.className = 'smg-fb';
     refs.fb.textContent = '';
