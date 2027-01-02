@@ -133,8 +133,49 @@
     render();
   }
 
+  /* لو ملف صوت/فيديو فشل والجهاز أوفلاين: نقولها صريح بدل الفشل الصامت */
+  var toastEl = null, toastTimer = null;
+  function needsNet() {
+    try { if (navigator.onLine === false) return true; } catch (e) { }
+    return false;
+  }
+  function toast(msg) {
+    try {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.id = 'smoa-toast';
+        toastEl.setAttribute('dir', 'rtl');
+        toastEl.style.cssText = 'position:fixed;left:10px;right:10px;bottom:92px;z-index:99950;' +
+          'background:#0b1f4d;color:#ffe9a8;font:600 13px/1.6 system-ui,sans-serif;padding:11px 14px;' +
+          'border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;display:none';
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.style.display = '';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.style.display = 'none'; }, 6000);
+    } catch (e) { }
+  }
+
+  function watchMedia() {
+    document.addEventListener('error', function (e) {
+      try {
+        var t = e.target;
+        if (!t || !t.tagName) return;
+        var tag = String(t.tagName).toLowerCase();
+        if (tag !== 'audio' && tag !== 'video' && tag !== 'source') return;
+        if (!needsNet()) return;
+        toast('الصوت ده محتاج نت — نزّله مرة واحدة من الإعدادات ← «نزّل الصوت مرة واحدة»');
+      } catch (x) { }
+    }, true);
+    window.addEventListener('offline', function () {
+      toast('النت اتقطع — الصوت اللي مش متحمّل مش هيشتغل');
+    });
+  }
+
   function boot() {
     injectCss();
+    watchMedia();
     document.addEventListener('click', function (e) {
       var t = e.target;
       while (t && t !== document) {
