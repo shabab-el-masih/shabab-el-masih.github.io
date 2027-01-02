@@ -1,0 +1,153 @@
+/* sm-offline-audio.js — تنزيل صوت البرنامج مرة واحدة (نسخة الأندرويد بس)
+   بيظهر بس لو التطبيق وفّر AndroidTTS.dlStart، يعني جوه الـAPK مش على الموقع.
+   الملفات بتتنزّل على تخزين التطبيق، والسيرفر الداخلي بيقدّمها بعد كده بدل النت. */
+(function () {
+  'use strict';
+  var B = window.AndroidTTS;
+  if (!B || typeof B.dlStart !== 'function') return;
+  if (window.__smOfflineAudio) return;
+  window.__smOfflineAudio = 1;
+
+  var HIDE_KEY = 'sm_offline_hidden';
+  var groups = {
+    prayers: { label: 'الـ366 صلاة', paths: null },
+    meal: { label: 'وجبة النهاردة', paths: null }
+  };
+
+  function pad3(n) { return ('00' + n).slice(-3); }
+
+  function prayerPaths() {
+    if (groups.prayers.paths) return groups.prayers.paths;
+    var out = [];
+    for (var i = 1; i <= 366; i++) out.push('a/audio/S' + pad3(i) + '.mp3');
+    groups.prayers.paths = out;
+    return out;
+  }
+
+  function mealPaths() {
+    if (groups.meal.paths) return Promise.resolve(groups.meal.paths);
+    return fetch('data/d_meal366.json').then(function (r) { return r.json(); }).then(function (list) {
+      var seen = {}, out = [];
+      (list || []).forEach(function (x) {
+        var p = x && x.au;
+        if (p && !seen[p]) { seen[p] = 1; out.push(p); }
+      });
+      groups.meal.paths = out;
+      return out;
+    });
+  }
+
+  var css = '' +
+    '.smoa-panel{background:var(--card,#fffdf6);color:var(--ink,#0b1f4d);' +
+    'border:2px solid #f2c94c;border-radius:16px;padding:14px;margin:14px 0;font:14px/1.6 system-ui,sans-serif}' +
+    '.smoa-panel h3{margin:0 0 4px;font-size:15px}' +
+    '.smoa-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;' +
+    'border-top:1px solid #efe6c8}' +
+    '.smoa-row:first-of-type{border-top:0}' +
+    '.smoa-row button{border:0;border-radius:10px;padding:8px 12px;background:#0b1f4d;color:#fff;' +
+    'font:600 13px/1 system-ui,sans-serif;cursor:pointer}' +
+    '.smoa-row button[disabled]{opacity:.45}' +
+    '.smoa-note{font-size:12px;color:#5b6b86;margin-top:6px}' +
+    '.smoa-x{position:absolute;top:6px;left:8px;border:0;background:transparent;font-size:18px;' +
+    'color:#5b6b86;cursor:pointer}';
+
+  function injectCss() {
+    if (document.getElementById('smoa-css')) return;
+    var st = document.createElement('style');
+    st.id = 'smoa-css';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var fab, panel, note, timer = null;
+
+  function status() {
+    try { return JSON.parse(B.dlStatus() || '{}'); } catch (e) { return {}; }
+  }
+
+  function render() {
+    var s = status();
+    if (!note) return;
+    var saved = s.saved || 0;
+    if (s.running) {
+      note.textContent = 'بننزّل ' + s.done + ' من ' + s.total + ' — سيب البرنامج مفتوح شوية';
+    } else if (s.total && s.done >= s.total) {
+      note.textContent = 'خلص التنزيل ✔ متاح أوفلاين: ' + saved + ' ملف';
+    } else if (s.failed) {
+      note.textContent = 'نزّل ' + s.done + ' من ' + s.total + ' — فشل ' + s.failed + ' (جرّب تاني والنت شغال)';
+    } else {
+      note.textContent = 'متاح أوفلاين دلوقتي: ' + saved + ' ملف';
+    }
+    var btns = panel.querySelectorAll('button[data-g]');
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = !!s.running;
+  }
+
+  function poll() {
+    if (timer) return;
+    timer = setInterval(function () {
+      render();
+      var s = status();
+      if (!s.running) { clearInterval(timer); timer = null; }
+    }, 1500);
+  }
+
+  function start(group) {
+    var go = group === 'meal' ? mealPaths() : Promise.resolve(prayerPaths());
+    go.then(function (paths) {
+      if (!paths || !paths.length) { note.textContent = 'مش لاقي قائمة الملفات'; return; }
+      B.dlStart(JSON.stringify(paths), groups[group].label);
+      note.textContent = 'بدأنا ننزّل ' + groups[group].label + ' (' + paths.length + ' ملف)…';
+      poll();
+    }).catch(function () { note.textContent = 'مش قادر أقرأ قائمة الملفات'; });
+  }
+
+  function buildPanel() {
+    panel = document.createElement('div');
+    panel.className = 'smoa-panel';
+    panel.setAttribute('dir', 'rtl');
+    panel.innerHTML =
+      '<h3>نزّل الصوت مرة واحدة</h3>' +
+      '<div class="smoa-note" style="margin:0 0 6px">يتنزّل على الموبايل ويفضل شغّال من غير نت.</div>' +
+      '<div class="smoa-row"><span>الـ366 صلاة</span><button type="button" data-g="prayers">نزّل</button></div>' +
+      '<div class="smoa-row"><span>وجبة النهاردة</span><button type="button" data-g="meal">نزّل</button></div>' +
+      '<div class="smoa-note" id="smoa-note">…</div>';
+    note = panel.querySelector('#smoa-note');
+    var btns = panel.querySelectorAll('button[data-g]');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.onclick = function () { start(b.getAttribute('data-g')); };
+      })(btns[i]);
+    }
+    render();
+    var s = status();
+    if (s.running) poll();
+  }
+
+  /* الشاشة بتتبني من جديد كل مرة، فبنحط الكارت بعد ما شاشة الإعدادات تفتح */
+  function mountInto() {
+    var scr = document.getElementById('scr');
+    if (!scr) return;
+    if (scr.querySelector('.smoa-panel')) { render(); return; }
+    if (!panel) buildPanel();
+    scr.appendChild(panel);
+    render();
+  }
+
+  function boot() {
+    injectCss();
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== document) {
+        if (t.getAttribute && t.getAttribute('data-go') === 'set') {
+          setTimeout(mountInto, 350);
+          setTimeout(mountInto, 900);
+          return;
+        }
+        t = t.parentNode;
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
