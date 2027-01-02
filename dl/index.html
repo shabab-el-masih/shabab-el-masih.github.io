@@ -67,16 +67,14 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
     if(!d||isNaN(d.getTime())) return;
     document.getElementById('dldate').textContent=ar(d.getDate())+' '+MON[d.getMonth()]+' '+ar(d.getFullYear());
   }
-  // 1) version number from version.json
-  fetch('../version.json?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){return r.json()})
-    .then(function(j){ setv(j&&(j.v||j.appv)); })
-    .catch(function(){});
+  // 1) version/date/size all come from the pinned release, so the number on the page
+  // always matches the APK the button downloads
   // 2) size + release date from the live release
   fetch('https://api.github.com/repos/'+REPO+'/releases/tags/v1015',{cache:'no-store'})
     .then(function(r){return r.json()})
     .then(function(j){
       if(!j) return;
+      setv(String(j.tag_name||'').replace(/^v/,''));
       setdate(j.published_at);
       var a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)});
       var pick=a.filter(function(x){return x.name==='shabab-latest.apk'})[0]||a[0];
