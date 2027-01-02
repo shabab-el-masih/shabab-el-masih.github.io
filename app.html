@@ -65,9 +65,10 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 </style>
 <script id="noTTSshim">(function(){try{var s=window.speechSynthesis;if(s){['speak','cancel','pause','resume'].forEach(function(k){try{s[k]=function(){}}catch(e){}})}window.__noTTS=1;}catch(e){}})();</script>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1102';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
+<script>window.APPV='1103';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -923,11 +924,11 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
   <button data-go="me"><i>👤</i><span>ملفي</span></button>
 </nav>
 
+<script src="alarms-bridge.js"></script>
 <script src="bible-feature.js"></script>
 <script src="prod4-quiz-player.js"></script>
 <script src="stories-data.js"></script>
 <script src="stories.js"></script>
-<script src="synaxarium.js"></script>
 <script src="ask-ai-module.js"></script>
 <script src="ask-engine.js"></script>
 <script src="ask-index.data.js"></script>
@@ -2882,17 +2883,15 @@ function goSx(){
   setScreen(sx366HTML(),'<b>☦️</b> السنكسار'); sx366Wire(); mark();
 }
 function goSxLegacy(){
-  if(!window.SMX_DATA){
-    setScreen('<div class="cd"><div class="sm">بيفتح السنكسار…</div></div>','السنكسار');mark();
-    loadSxData().then(function(){try{goSx()}catch(e){}}).catch(function(){});
-    return;
-  }
-  setScreen('<div id="synaxHost"></div>','السنكسار');mark();
-  try{
-    if(window.SMX){window.SMX.mount(document.getElementById('synaxHost'),{hideHeader:true});
-      if(window.SMX.setTheme)window.SMX.setTheme(document.documentElement.classList.contains('night')?'night':'day');}
-    else document.getElementById('synaxHost').innerHTML='<div class="cd"><div class="sm">مش قادر أفتح الشاشة دلوقتي — جرّب تاني بعد شوية.</div></div>';
-  }catch(e){}
+  /* v1103: مفيش رجوع للموديول القديم — حالة تحميل + إعادة محاولة للشاشة الجديدة */
+  setScreen('<div class="cd"><div class="sm">بيتحمّل…</div>'+
+    '<button class="bt pri" type="button" id="sxRetry" style="width:100%;margin-top:8px">حاول تاني</button></div>','السنكسار');mark();
+  var b=document.getElementById('sxRetry');
+  if(b)b.onclick=function(){
+    try{SX366=null;window.__SXLOAD=null}catch(e){}
+    this.disabled=true; this.textContent='بيحاول…';
+    goSx();
+  };
 }
 
 /* ===== الترانيم ===== */
@@ -4364,7 +4363,22 @@ function almRem(){
       '<button type="button" class="bt" id="almRemSh" style="margin-top:8px;width:100%;font-size:14px">\ud83d\udce4 شير</button>'+
       '<div class="sm" style="margin-top:6px">التذكير بيتنوّع كل يوم: آية، وقول أب، وجملة.</div>';
     var b=document.getElementById('almRemSh');
-    if(b)b.onclick=function(){b.disabled=true;window.SMMealCards.share(ALMREM_KIND[k],rec).then(function(){b.disabled=false})};
+    if(b)b.onclick=function(){
+      var self=this; self.disabled=true; var done=function(){self.disabled=false};
+      function fb(){
+        var t=String(txt||'').trim();
+        try{ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t); }catch(e){}
+        var note=document.getElementById('almRemShNote');
+        if(!note){ note=document.createElement('div'); note.id='almRemShNote'; note.className='sm';
+          note.style.marginTop='6px'; if(self.parentNode)self.parentNode.insertBefore(note,self.nextSibling); }
+        note.innerHTML='اتنسخ النص ✅ — <a href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:0 8px">ابعته على واتساب</a>';
+        done();
+      }
+      if(navigator.share){
+        try{ window.SMMealCards.share(ALMREM_KIND[k],rec).then(done).catch(fb); return; }catch(e){}
+      }
+      fb();
+    };
   }).catch(function(){box.style.display='none'});
 }
 
@@ -4486,6 +4500,12 @@ function goAlm(){
   setScreen('<div class="cd" id="almRem" style="display:none"></div><div id="alarms-tab"></div>','المنبهات');mark();
   try{
     ALM=window.SMAlarms.mount('#alarms-tab',{night:document.documentElement.classList.contains('night')});
+    /* v1103: ربط المنبهات بالطبقة الأندرويدية */
+    try{
+      _inj('data/almpl.js').catch(function(){}).then(function(){
+        try{ if(window.AlarmBridge&&window.SMAlarms.setBridge) window.SMAlarms.setBridge(window.AlarmBridge); }catch(e){}
+      });
+    }catch(e){}
   }catch(e){
     var el=document.getElementById('alarms-tab');
     if(el)el.innerHTML='<div class="cd"><div class="sm">المنبهات مش شغالة دلوقتي — جرّب تفتحها تاني.</div></div>';
@@ -4795,7 +4815,7 @@ try{document.getElementById('h2vnum').textContent=ar(String(window.APPV||'1102')
     if(id==='rdm')fzSet(fzGet()-0.05);
     else if(id==='rdp')fzSet(fzGet()+0.05);
     else if(id==='rdn'){try{go('night')}catch(x){}}
-    else if(id==='rdf'){document.documentElement.classList.toggle('focusmode');}
+    else if(id==='rdf'){var __fo=document.documentElement.classList.toggle('focusmode');try{localStorage.setItem('rn.focus',__fo?'1':'0')}catch(x){}}
     else if(id==='attb'){
       var nm=null; if(window.__askText){ window.__askText('اكتب اسمك','',function(v){ if(v&&v.trim()){var o={};try{o=JSON.parse(localStorage.getItem('shabab_user')||'{}')||{}}catch(e){}o.name=v.trim();try{localStorage.setItem('shabab_user',JSON.stringify(o))}catch(e){}try{mark()}catch(e){}try{go('me')}catch(e){}} }); return; }
       if(nm&&nm.trim()){var o={};try{o=JSON.parse(localStorage.getItem('shabab_user')||'{}')||{}}catch(x){}
@@ -5026,6 +5046,12 @@ setTimeout(function(){
     var __on=h.classList.contains('night');
     ['v7n','rdn795','night626','easy1005'].forEach(function(c){document.body.classList.toggle(c,__on);h.classList.toggle(c,__on)});
     document.body.setAttribute('data-night',__on?'1':'0');
+    /* v1103: وضع التركيز محفوظ زي الليلي */
+    try{ if(localStorage.getItem('rn.focus')==='1')h.classList.add('focusmode'); }catch(e){}
+  }catch(e){}
+  /* v1103: إعادة جدولة المنبهات على النظام بعد أي فتحة */
+  setTimeout(function(){ try{ if(window.AlarmBridge&&window.AlarmBridge.resync)window.AlarmBridge.resync(); }catch(e){} },2500);
+  try{
   }catch(e){}
 })();
 
@@ -5623,7 +5649,14 @@ html.night .origTog.on,body.v7n .origTog.on{background:linear-gradient(#f2c94c,#
   var host=document.getElementById('synaxHost'); if(!host)return;
   var cards=host.querySelectorAll('.smx-card');
   for(var i=0;i<cards.length;i++){
-   var c=cards[i]; if(c.getAttribute('data-ot'))continue; c.setAttribute('data-ot','1');
+   var c=cards[i];
+   var nx=c.nextElementSibling;
+   var hasBtn=nx&&nx.classList&&nx.classList.contains('origTog');
+   var clip=false;
+   try{ var bd=c.querySelector('.smx-card-body'); if(bd&&bd.scrollHeight-bd.clientHeight>12)clip=true;
+        var fd=c.querySelector('.smx-card-fade'); if(fd&&getComputedStyle(fd).display!=='none')clip=true; }catch(e){}
+   if(!clip){ if(hasBtn&&nx.parentNode)nx.parentNode.removeChild(nx); c.removeAttribute('data-ot'); continue; }
+   if(c.getAttribute('data-ot'))continue; c.setAttribute('data-ot','1');
    var b=mk();
    b.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
      var card=this.previousElementSibling;
@@ -6659,7 +6692,7 @@ html.night .skel-t,html.night .skel-r{background:linear-gradient(90deg,#16233d 2
 </style>
 <script id="cardPrefetch">
 (function(){try{
- var LIST=['card_pry','card_agz','card_khz','card_day','card_ql','card_sq','card_mbsum','card_alhan'];
+ var LIST=['card_pry','agz','khz','day','ql','sq','mbsum','alhan'];
  function run(){
    LIST.forEach(function(k){
      if(document.querySelector('link[data-pf="'+k+'"]'))return;
@@ -7035,6 +7068,12 @@ window.__askText=function(title,def,cb){
 #scr .bt.sm2{min-height:40px}
 #scr .bt.pri{min-height:40px}
 #scr .sm a[target="_blank"]{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
+</style>
+<style id="v1103tap">/* v1103: كل زرار وفلتر ولينك خارجي ≥ ٤٠px */
+#scr button,#scr select,#scr a[target="_blank"],#mxr button,#alarms-tab button,#alarms-tab select,#synaxHost button,#synaxHost select,#sub button{min-height:40px}
+.mc-sh-x{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+#navBack{min-height:40px}
+#scr a[href^="http"]{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
 </style>
 </body>
 </html>

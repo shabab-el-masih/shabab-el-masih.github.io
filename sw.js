@@ -1,5 +1,5 @@
 /* شباب المسيح — أوفلاين */
-var V='v1-w98' ;
+var V='v1-w100' ;
 var CORE='sm-core-'+V, AUD='sm-audio-'+V;
 var CORE_LIST=['/data/bibz.js','/synaxarium-data.js','/data/hy-patch.json','/data/wk.json','/data/meal-final.json','/data/day.json','/data/offline-manifest.json','/data/w/agz.js','/data/w/alhan.js','/data/w/bbmap.js','/data/w/card_a4bet.js','/data/w/card_a4hbt.js','/data/w/card_a4smk.js','/data/w/card_a4soc.js','/data/w/card_ar.js','/data/w/card_bkp.js','/data/w/conf.js','/data/w/tafindex.js','/data/w/card_bst.js','/data/w/card_cf.js','/data/w/card_ch.js','/data/w/card_enc.js','/data/w/card_exp.js','/data/w/card_fe.js','/data/w/card_hero906.js','/data/w/card_jr0.js','/data/w/card_jr1.js','/data/w/card_kd.js','/data/w/card_kids.js','/data/w/card_lb.js','/data/w/card_mbd.js','/data/w/card_mda.js','/data/w/card_meet.js','/data/w/card_mf.js','/data/w/card_past.js','/data/w/card_pry.js','/data/w/card_q3.js','/data/w/card_r263k1.js','/data/w/card_sc.js','/data/w/card_set.js','/data/w/card_swm.js','/data/w/card_tjsad.js','/data/w/card_tlb.js','/data/w/day.js','/data/w/feel.js','/data/w/feelcore.js','/data/w/gx.js','/data/w/khz.js','/data/w/mbsum.js','/data/w/meal.js','/data/w/pray.js','/data/w/ql.js','/data/w/sq.js','/data/w/tafidx.js'];
 
