@@ -23,7 +23,8 @@ public final class TestServer {
             java.nio.file.Path ip = java.nio.file.Paths.get(args[2]);
             inject = new String(java.nio.file.Files.readAllBytes(ip), "UTF-8");
         }
-        AssetServer s = new AssetServer(src, base, new AssetServer.Logger() {
+        java.io.File local = args.length > 3 ? new java.io.File(args[3]) : null;
+        AssetServer s = new AssetServer(src, local, base, new AssetServer.Logger() {
             public void warn(String m) { System.out.println("SRV " + m); }
         }, "app.html", inject);
         Thread t = new Thread(s, "srv");
