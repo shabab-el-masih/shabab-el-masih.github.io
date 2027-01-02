@@ -5,13 +5,26 @@
   'use strict';
   var B = window.AndroidTTS;
   if (!B || typeof B.dlStart !== 'function') return;
+
+  /* النداء التلقائي بتاع الترانيم (warm-audio) بيتقفل جوه الـAPK:
+     مش هنستهلك 55 ميجا من نت المستخدم من غير علمه. التنزيل بقى بدوسة منه. */
+  try {
+    if (window.ServiceWorker && ServiceWorker.prototype && ServiceWorker.prototype.postMessage) {
+      var __pm = ServiceWorker.prototype.postMessage;
+      ServiceWorker.prototype.postMessage = function (msg) {
+        try { if (msg && msg.type === 'warm-audio') return; } catch (e) { }
+        return __pm.apply(this, arguments);
+      };
+    }
+  } catch (e) { }
   if (window.__smOfflineAudio) return;
   window.__smOfflineAudio = 1;
 
   var HIDE_KEY = 'sm_offline_hidden';
   var groups = {
-    prayers: { label: 'الـ366 صلاة', paths: null },
-    meal: { label: 'وجبة النهاردة', paths: null }
+    prayers: { label: 'الـ366 صلاة', size: '15.4 ميجا', big: false, paths: null },
+    meal: { label: 'وجبة النهاردة', size: '4.6 ميجا', big: false, paths: null },
+    all: { label: 'كل الأصوات (1177 ملف)', size: '55.4 ميجا', big: true, paths: null }
   };
 
   function pad3(n) { return ('00' + n).slice(-3); }
@@ -22,6 +35,16 @@
     for (var i = 1; i <= 366; i++) out.push('a/audio/S' + pad3(i) + '.mp3');
     groups.prayers.paths = out;
     return out;
+  }
+
+  function allPaths() {
+    if (groups.all.paths) return Promise.resolve(groups.all.paths);
+    return fetch('data/offline-manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+      var out = [];
+      (m && m.audio ? m.audio : []).forEach(function (u) { if (u) out.push(String(u).replace(/^\//, '')); });
+      groups.all.paths = out;
+      return out;
+    });
   }
 
   function mealPaths() {
@@ -48,6 +71,7 @@
     'font:600 13px/1 system-ui,sans-serif;cursor:pointer}' +
     '.smoa-row button[disabled]{opacity:.45}' +
     '.smoa-note{font-size:12px;color:#5b6b86;margin-top:6px}' +
+    '.smoa-sz{color:#8a6d00;font-weight:800;font-size:12px}' +
     '.smoa-x{position:absolute;top:6px;left:8px;border:0;background:transparent;font-size:18px;' +
     'color:#5b6b86;cursor:pointer}';
 
@@ -70,7 +94,10 @@
     if (!note) return;
     var saved = s.saved || 0;
     if (s.running) {
-      note.textContent = 'بننزّل ' + s.done + ' من ' + s.total + ' — سيب البرنامج مفتوح شوية';
+      note.innerHTML = 'بننزّل ' + s.done + ' من ' + s.total +
+        ' — <button type="button" id="smoa-stop" style="border:0;background:#8a2b2b;color:#fff;border-radius:8px;padding:4px 10px;font:600 12px system-ui">وقف</button>';
+      var st = panel.querySelector('#smoa-stop');
+      if (st) st.onclick = function () { try { B.dlStop(); } catch (e) { } };
     } else if (s.total && s.done >= s.total) {
       note.textContent = 'خلص التنزيل ✔ متاح أوفلاين: ' + saved + ' ملف';
     } else if (s.failed) {
@@ -92,7 +119,7 @@
   }
 
   function start(group) {
-    var go = group === 'meal' ? mealPaths() : Promise.resolve(prayerPaths());
+    var go = group === 'meal' ? mealPaths() : (group === 'all' ? allPaths() : Promise.resolve(prayerPaths()));
     go.then(function (paths) {
       if (!paths || !paths.length) { note.textContent = 'مش لاقي قائمة الملفات'; return; }
       B.dlStart(JSON.stringify(paths), groups[group].label);
@@ -108,14 +135,30 @@
     panel.innerHTML =
       '<h3>نزّل الصوت مرة واحدة</h3>' +
       '<div class="smoa-note" style="margin:0 0 6px">يتنزّل على الموبايل ويفضل شغّال من غير نت.</div>' +
-      '<div class="smoa-row"><span>الـ366 صلاة</span><button type="button" data-g="prayers">نزّل</button></div>' +
-      '<div class="smoa-row"><span>وجبة النهاردة</span><button type="button" data-g="meal">نزّل</button></div>' +
+      '<div class="smoa-row"><span>الـ366 صلاة <b class="smoa-sz">15.4 ميجا</b></span><button type="button" data-g="prayers">نزّل</button></div>' +
+      '<div class="smoa-row"><span>وجبة النهاردة <b class="smoa-sz">4.6 ميجا</b></span><button type="button" data-g="meal">نزّل</button></div>' +
+      '<div class="smoa-row"><span>كل الأصوات (1177 ملف) <b class="smoa-sz">55.4 ميجا</b></span><button type="button" data-g="all">نزّل</button></div>' +
       '<div class="smoa-note" id="smoa-note">…</div>';
     note = panel.querySelector('#smoa-note');
     var btns = panel.querySelectorAll('button[data-g]');
     for (var i = 0; i < btns.length; i++) {
       (function (b) {
-        b.onclick = function () { start(b.getAttribute('data-g')); };
+        var armed = 0;
+        b.onclick = function () {
+          var g = b.getAttribute('data-g');
+          var cfg = groups[g];
+          if (cfg && cfg.big && !armed) {
+            armed = 1;
+            b.textContent = 'متأكد؟ ' + cfg.size;
+            b.style.background = '#8a2b2b';
+            setTimeout(function () { armed = 0; b.textContent = 'نزّل'; b.style.background = ''; }, 6000);
+            return;
+          }
+          b.textContent = 'نزّل';
+          b.style.background = '';
+          armed = 0;
+          start(g);
+        };
       })(btns[i]);
     }
     render();

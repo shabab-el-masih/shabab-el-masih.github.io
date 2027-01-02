@@ -119,13 +119,16 @@ final class AudioDownloader {
             c.setConnectTimeout(20000);
             c.setReadTimeout(60000);
             c.setInstanceFollowRedirects(true);
+            long have = tmp.isFile() ? tmp.length() : 0;
+            if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
             int code = c.getResponseCode();
-            if (code != 200) {
+            if (code == 200 && have > 0) have = 0;          /* server ignored the range */
+            if (code != 200 && code != 206) {
                 Log.w(TAG, "download " + code + " " + path);
                 return false;
             }
             in = c.getInputStream();
-            fos = new FileOutputStream(tmp);
+            fos = new FileOutputStream(tmp, have > 0);
             byte[] buf = new byte[32768];
             int n;
             while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
