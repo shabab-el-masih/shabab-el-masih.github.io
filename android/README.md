@@ -52,6 +52,17 @@ java -cp /tmp/jvm TestServer /path/to/gh-pages https://shabab-el-masih.github.io
   `filesDir/offline/a/audio/…`؛ بعد كده `AssetServer` بيقدّم الملف من التخزين بدل الـ302.
   `dlStatus()` بيرجّع `{running,done,total,failed,saved}`.
 
+## التنزيل والاسترجاع (نسخة احتياطية)
+
+- الـshim بيغلّف `HTMLAnchorElement.click`، فأي تحميل `blob:`/`data:` بيتحوّل base64 ويروح
+  `AndroidTTS.saveFile(name, mime, b64)` بدل ما الـWebView يضيّعه.
+- `saveFile` بيكتب الملف في `filesDir/outbox/`، وعلى أندرويد ١٠+ بينسخه كمان في
+  `Downloads` عن طريق MediaStore (عشان منتقي الملفات يشوفه)، وبعدين بيفتح share sheet.
+- المشاركة بقت بـ`content://` عن طريق `FileProviderLite` (provider صغير جوّه التطبيق) —
+  أندرويد بيرفض `file://` من API 24.
+- الاسترجاع: `onShowFileChooser` بيفتح منتقي ملفات أندرويد ويرجّع الملف للـ`<input type=file>`.
+- أي تحميل http(s) عادي بيروح `DownloadManager` بتاع النظام.
+
 ## الطبقة الأصلية (native) والـJS
 
 الويب بينده على `window.AndroidTTS` وده اللي التطبيق بيوفّره:
