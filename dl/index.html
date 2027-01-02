@@ -42,11 +42,12 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
     <div class="ver" id="dlver">شباب المسيح</div>
     <div class="date" id="dldate">بيتحمّل…</div>
     <div style="background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;line-height:1.9;text-align:center;margin:0 0 10px">⚠️ لو عندك نسخة قديمة اوي ومش بتتثبت فوقها، امسحها الأول وبعدين ثبّت النسخة دي.</div>
-    <a class="btn apk" id="dlapk" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-latest.apk">نزّل البرنامج<span class="sz" id="dlapksz">كل حاجة جواه، شغال من غير نت</span></a>
+    <a class="btn apk" id="dlapk" href="https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-latest.apk">نزّل البرنامج<span class="sz" id="dlapksz">البرنامج شغال من غير نت. الصوت بينزّل مرة واحدة من جوه البرنامج</span></a>
     <a class="btn web" id="dlweb" href="https://shabab-masih-app.pages.dev/app">افتح النسخة أونلاين<span class="sz" id="dlwebsz">من غير تحميل — محتاج نت</span></a>
   </div>
   <button type="button" onclick="pwaGo()" style="display:block;width:100%;margin:10px 0 0;padding:14px 18px;border-radius:14px;border:2px solid #d4a017;background:#0b1f4d;color:#ffe066;font:inherit;font-weight:900;font-size:16px;cursor:pointer">📲 ثبّت البرنامج من المتصفح (من غير APK)</button>
   <div class="note" style="margin-top:10px;font-size:12.5px">لو الأول مش فاتح، جرّب الاحتياطي: <a href="https://shabab-el-masih.github.io/app.html" style="color:#14327a;font-weight:800">shabab-el-masih.github.io/app.html</a></div>
+  <div class="note" style="background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#0b1f4d">البرنامج نفسه (الصفحات والبيانات والخطوط والصور) شغال من غير نت. الصوت — الترانيم والصلوات — مش جواه: بينزّل مرة واحدة من جوه البرنامج، من الإعدادات، وبعد كده بيشتغل من غير نت.</div>
   <div class="note">الصفحة دي بتعرض النسخة الحالية بس. مفيش نسخ قديمة هنا، ولو محتاج نسخة قديمة كلّم مسؤول البرنامج.</div>
 </main>
 <footer>شباب المسيح — كنيسة الشهداء بأسيوط</footer>
@@ -60,7 +61,7 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
   function setsz(bytes){
     if(!bytes||!isFinite(bytes)) return;
     var mb=Math.round(bytes/1e6*10)/10;
-    document.getElementById('dlapksz').textContent=ar(mb.toFixed(1))+' ميجا — كل حاجة جواه، شغال من غير نت';
+    document.getElementById('dlapksz').textContent=ar(mb.toFixed(1))+' ميجا — البرنامج شغال من غير نت. الصوت بينزّل مرة واحدة من جوه البرنامج';
   }
   function setdate(iso){
     var d=iso?new Date(iso):null;

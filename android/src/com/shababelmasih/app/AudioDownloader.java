@@ -97,13 +97,17 @@ final class AudioDownloader {
                     }
                     if (fetch(path, out)) done.incrementAndGet();
                     else failed.incrementAndGet();
+                    if (done.get() % 10 == 0) AudioDownloadService.progress(context, done.get(), total.get());
                 }
                 running.set(false);
+                AudioDownloadService.progress(context, done.get(), total.get());
+                AudioDownloadService.stop(context);
                 Log.i(TAG, "DOWNLOAD_DONE " + done.get() + "/" + total.get() + " failed=" + failed.get());
             }
         }, "audio-download");
         worker.setPriority(Thread.MIN_PRIORITY);
         worker.start();
+        AudioDownloadService.start(context);
     }
 
     private static boolean fetch(String path, File out) {
