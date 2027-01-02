@@ -625,145 +625,10 @@
   };
 
   Engine.prototype.sensitiveIntent = function (q) {
-    /* v1104n: المطابقة على حدود الكلمة — «الشفاعة» مش «شفا» و«ماتش» مش «مات» */
-    var n = ' ' + norm(q).replace(/\s+/g, ' ') + ' ';
-    /* v1104p: سؤال عقيدي مش سؤال شخصي — «ليه المسيح مات» مش حزن شخصي */
-    var doctrinal = /(المسيح|مسيح|يسوع|الرب|ربنا|الله|الاله|الابن|الروح القدس)/.test(n) &&
-                    /(مات|ماتت|صلب|صلبوه|الموت|القيمه|القيامه)/.test(n) &&
-                    /(ليه|لماذا|هل|ازاي|ايه|معني|يعني)/.test(n);
-    if (doctrinal) return null;
-    /* ولو السؤال فيه إشارة شخصية صريحة، الحزن بيفضل حزن */
-    var personal = /(انا|اني|بحس|حاسس|حاسه|عندي|عندى|فقدت|ابويا|ابوي|ابي|امي|امى|اخويا|اختي|صاحبي|صحبي|جدي|جدتي|ابني|بنتي|مراتي|جوزي)/.test(n);
-    if (!personal && /(مات|ماتت|توفى|توفيت|فقيد|جنازه|جنازة)/.test(n) && /(ليه|لماذا|هل)/.test(n)) return null;
-    for (var i = 0; i < SENSITIVE.length; i++) {
-      var it = SENSITIVE[i];
-      if (!it._bnd) { try { it._bnd = new RegExp('(?:^| )(?:' + it.re.source + ')(?: |$)'); } catch (e) { it._bnd = it.re; } }
-      if (it._bnd.test(n)) return it;
-    }
+    var n = norm(q);
+    for (var i = 0; i < SENSITIVE.length; i++) if (SENSITIVE[i].re.test(n)) return SENSITIVE[i];
     return null;
   };
-
-  /* v1104n: قواعد موضوعية مباشرة — بتجاوب من نص الكتاب نفسه، مش بتخمين */
-  Engine.prototype.topicRule = function (nq) {
-    var self = this;
-    function block(code, ch, from, to) {
-      var vs = self.chapterVerses(code, ch), out = [];
-      for (var i = 0; i < vs.length; i++) if (vs[i].v >= from && vs[i].v <= to && vs[i].text) out.push(vs[i]);
-      return out;
-    }
-    function build(title, parts) {
-      var lines = [title], srcs = [], got = 0;
-      for (var i = 0; i < parts.length; i++) {
-        var code = parts[i][0], ch = parts[i][1], from = parts[i][2], to = parts[i][3];
-        var vs = block(code, ch, from, to);
-        if (!vs.length) continue;
-        got++;
-        var ref = (shortBook(code) || code) + ' ' + ar2(ch) + ': ' + ar2(from) + (to > from ? '-' + ar2(to) : '');
-        var txt = vs.map(function (x) { return x.text; }).join(' ');
-        lines.push('«' + clipText(txt, 420) + '» — ' + ref);
-        srcs.push({ title: 'الكتاب المقدس', ref: ref, text: txt });
-      }
-      if (!got) return null;
-      return { answer: lines.join('\n'), sources: srcs, confidence: 1, kind: 'rule' };
-    }
-    /* v1104o: قواعد موضوعية — كل واحدة بترجع آيات من نص الكتاب نفسه */
-    var RULES = [
-      { re: /(فقرا|فقراء|فقير|معوزين)/, need: /(تعب|بتتعب|بيتعبوا|ظلم|ليه)/, t: 'الفقر والتعب — من نص الكتاب:',
-        r: [['JAS', 2, 5, 6], ['MAT', 25, 40, 40], ['PSA', 73, 12, 14]] },
-      { re: /(الروح القدس)/, need: /(اله|إله|هل|معني|يعني|ايه)/, t: 'الروح القدس هو الله — من نص الكتاب:',
-        r: [['ACT', 5, 3, 4], ['1CO', 3, 16, 16], ['1CO', 6, 19, 19]] },
-      { re: /(ام الله|أم الله|والده الاله|والدة الإله)/, need: /(هل|ليه|ازاي|معني|يعني)/, t: 'أم الله — من نص الكتاب:',
-        r: [['LUK', 1, 43, 43], ['MAT', 1, 23, 23]] },
-      { re: /(اعترف|أعترف|اعتراف)/, need: /(خادم|اب|أب|ربنا|لربنا|لخادم)/, t: 'الاعتراف — من نص الكتاب:',
-        r: [['1JN', 1, 9, 9], ['JAS', 5, 16, 16]] },
-      { re: /(ابن الله|ابن الرب)/, need: /(يعني|هل|معني|ليه)/, t: 'ابن الله — من نص الكتاب:',
-        r: [['JHN', 3, 16, 16], ['HEB', 1, 2, 2], ['JHN', 1, 14, 14]] },
-      { re: /(كام يوم|كم يوم)/, need: /(خلق|الكون|الخليقه)/, t: 'أيام الخلق — من نص الكتاب:',
-        r: [['GEN', 1, 31, 31], ['GEN', 2, 2, 2], ['EXO', 20, 11, 11]] },
-      { re: /(الطوفان|طوفان)/, need: /(قصه|قصة|ايه|إيه|نوح)/, t: 'قصة الطوفان — من نص الكتاب:',
-        r: [['GEN', 6, 13, 14], ['GEN', 7, 17, 20], ['GEN', 9, 13, 15]] },
-      { re: /(جهنم|الجحيم|جحيم)/, need: /(معني|يعني|ايه|إيه|الكتاب)/, t: 'الجحيم — من نص الكتاب:',
-        r: [['MAT', 25, 41, 41], ['MAT', 25, 46, 46], ['MRK', 9, 43, 44]] },
-      { re: /(غضبي|الغضب|بعصب|عصبيه|اتعصب)/, need: /(ازاي|إزاي|اتحكم|اتخلص|اعمل)/, t: 'الغضب — من نص الكتاب:',
-        r: [['EPH', 4, 26, 27], ['JAS', 1, 19, 20]] },
-      { re: /(قلق|مقلق|خايف من المستقبل|المستقبل)/, need: /(ازاي|إزاي|ابطل|اتخلص)/, t: 'القلق — من نص الكتاب:',
-        r: [['MAT', 6, 25, 27], ['PHP', 4, 6, 7]] },
-      { re: /(ذنب|ذمب|بحس بالذنب)/, need: /(كل مره|كل مرة|اعمل|ازاي|إزاي|بعد ما)/, t: 'الذنب بعد الغلط — من نص الكتاب:',
-        r: [['1JN', 1, 9, 9], ['PSA', 103, 12, 12], ['ROM', 8, 1, 1]] },
-      { re: /(عاده وحشه|عاده|عادة)/, need: /(اتخلص|ابطل|ازاي|إزاي)/, t: 'التخلص من عادة — من نص الكتاب:',
-        r: [['1CO', 10, 13, 13], ['ROM', 12, 2, 2]] },
-      { re: /(بيسيبني|بيسيبتي|اتعب|بتعب)/, need: /(ليه|لماذا|ربنا)/, t: 'لماذا أتعب — من نص الكتاب:',
-        r: [['HEB', 12, 5, 7], ['JAS', 1, 2, 4]] },
-      { re: /(اخدم|خدمه|خدمة|مسؤوليه|مسؤولية)/, need: /(ازاي|إزاي|مش قد|اقدر)/, t: 'الخدمة — من نص الكتاب:',
-        r: [['1PE', 4, 10, 11], ['1CO', 12, 4, 7]] },
-      { re: /(وقتي|الوقت)/, need: /(ازاي|إزاي|استخدم|انظم)/, t: 'الوقت — من نص الكتاب:',
-        r: [['EPH', 5, 15, 16], ['PSA', 90, 12, 12]] },
-      { re: /(بيسمح بالشر|الشر|شرير)/, need: /(ليه|لماذا|ربنا|الصالح)/, t: 'الشر — من نص الكتاب:',
-        r: [['GEN', 50, 20, 20], ['ROM', 8, 28, 28]] },
-      { re: /(المسيح|يسوع)/, need: /(اله|إله|انسان|إنسان)/, t: 'المسيح إله وإنسان — من نص الكتاب:',
-        r: [['JHN', 1, 1, 1], ['JHN', 1, 14, 14], ['COL', 2, 9, 9]] },
-      { re: /(تلاته|ثلاثه|تلات|ثلاث)/, need: /(واحد|اقانيم|ازاي|إزاي|هل)/, t: 'واحد في ثلاثة — من نص الكتاب:',
-        r: [['MAT', 28, 19, 19], ['2CO', 13, 14, 14], ['JHN', 10, 30, 30]] },
-      { re: /(قام|القيامه|القيامة)/, need: /(تالت|ثالث|اليوم التالت|ليه)/, t: 'قيامة المسيح في اليوم الثالث — من نص الكتاب:',
-        r: [['1CO', 15, 3, 4], ['MAT', 28, 5, 6]] },
-      { re: /(فداء|الفداء|فدانا|افتدانا)/, need: /(معني|يعني|ايه|إيه|هل|ليه)/, t: 'الفداء — من نص الكتاب:',
-        r: [['ROM', 3, 24, 25], ['1PE', 1, 18, 19], ['EPH', 1, 7, 7]] },
-      { re: /(ثالوث|ثلاثه اقانيم|اقانيم)/, need: /(ايه|معني|يعني|هل|ليه|ازاي)/, t: 'الثالوث — من نص الكتاب:',
-        r: [['MAT', 28, 19, 19], ['2CO', 13, 14, 14], ['JHN', 10, 30, 30]] },
-      { re: /(القيامه|قيامه|القيمه)/, need: /(عامه|معني|ايه|هل|الاموات)/, t: 'القيامة — من نص الكتاب:',
-        r: [['1CO', 15, 20, 22], ['JHN', 5, 28, 29]] },
-      { re: /(الخطيه الاصليه|خطيه اصليه|خطية ادم)/, need: /(ايه|معني|يعني|هل)/, t: 'الخطية الأصلية — من نص الكتاب:',
-        r: [['ROM', 5, 12, 19]] },
-      { re: /(اول واحد اتخلق|اول انسان|ادم)/, need: /(مين|اول|خلق)/, t: 'أول إنسان — من نص الكتاب:',
-        r: [['GEN', 1, 26, 27], ['GEN', 2, 7, 7]] },
-      { re: /(ليي|ليئ|لياه|ليا)/, need: /(مين|هي|قصه|قصة)/, t: 'ليئة — من نص الكتاب:',
-        r: [['GEN', 29, 16, 17], ['GEN', 29, 31, 32]] },
-      { re: /(اتجسد|التجسد|تجسد)/, need: /(ليه|لماذا|اسباب|سبب|اصلا|معني|يعني|ايه)/, t: 'سبب التجسد — من نص الكتاب:',
-        r: [['PHP', 2, 5, 8], ['JHN', 1, 14, 14], ['HEB', 2, 14, 15]] },
-      { re: /(سر التناول|التناول|خبز|خمر)/, need: /(ايه|معني|يعني|هل|جسد|دم|بيتحول|يتحول)/, t: 'سر التناول — من نص الكتاب:',
-        r: [['1CO', 11, 23, 29], ['MAT', 26, 26, 28], ['JHN', 6, 53, 56]] },
-      { re: /(جليات)/, need: /(داوود|داود|قتل)/, t: 'داود وجليات — من نص الكتاب:',
-        r: [['1SA', 17, 45, 47], ['1SA', 17, 49, 50]] },
-      { re: /(يونان)/, need: /(حوت|قصه|قصة|ابتلع)/, t: 'يونان والحوت — من نص الكتاب:',
-        r: [['JON', 1, 15, 17], ['JON', 2, 1, 10]] },
-      { re: /(اهل|اسره|اسرة|عيله)/, need: /(مش بيحبوا|الكنيسه|الكنيسة|ضد)/, t: 'أهل مش بيحبوا الكنيسة — من نص الكتاب:',
-        r: [['MAT', 10, 34, 37], ['MAT', 10, 21, 22]] },
-      { re: /(اطفال|طفال)/, need: /(بتموت|بيموتوا|ليه)/, t: 'أطفال بتموت — من نص الكتاب:',
-        r: [['MAT', 2, 16, 18], ['JER', 31, 15, 17]] },
-      { re: /(حروب|حرب)/, need: /(ليه|لماذا|ربنا|لو)/, t: 'الحروب — من نص الكتاب:',
-        r: [['JAS', 4, 1, 2], ['MAT', 24, 6, 7]] },
-      { re: /(اسامح|سامح|مسامحه|مسامحة|غفر|اغفر)/, need: /(ظلم|جرح|حد|ناس|ليه|ازاي)/, t: 'المسامحة — من نص الكتاب:',
-        r: [['MAT', 18, 21, 22], ['EPH', 4, 31, 32], ['COL', 3, 13, 13]] },
-      { re: /(ابرياء|بريء|برئ)/, need: /(تعب|بيتعبوا|ليه|ظلم)/, t: 'الأبرياء والتعب — من نص الكتاب:',
-        r: [['PSA', 73, 12, 14], ['PSA', 34, 19, 19], ['JOB', 19, 25, 27]] },
-      { re: /(عادل|عدل)/, need: /(ناس|مش سامعين|مش عارفين|ليه)/, t: 'عدل الله — من نص الكتاب:',
-        r: [['ROM', 1, 18, 20], ['ROM', 2, 11, 11]] },
-      { re: /(ادم)/, need: /(ليه|خلق|غلط|عصى)/, t: 'آدم وحرية الإرادة — من نص الكتاب:',
-        r: [['GEN', 2, 16, 17], ['ROM', 5, 12, 12]] }
-    ];
-    for (var ri = 0; ri < RULES.length; ri++) {
-      var R = RULES[ri];
-      if (!R.re.test(nq)) continue;
-      if (R.need && !R.need.test(nq)) continue;
-      var got0 = build(R.t, R.r);
-      if (got0) return got0;
-    }
-    /* الصوم الكبير — النص من مصدره: آيات + شرح الأنبا تكلا الحرفي */
-    if (/(صوم|نصوم|الصوم)/.test(nq) && /(٥٥|55|خمسه وخمسين|خمسة وخمسين|الكبير)/.test(nq)) {
-      var b1 = build('الصوم الكبير — من نص الكتاب:', [['MAT', 6, 16, 18]]);
-      if (b1) {
-        b1.answer += '\n' + '«الصوم الكبير ٥٥ يوم، وموعده بيتغير حسب عيد القيامة.» — موقع الأنبا تكلا: أصوام الدرجة الأولى والثانية';
-        b1.sources.push({ title: 'موقع الأنبا تكلا', ref: 'أصوام الدرجة الأولى والثانية', text: 'الصوم الكبير ٥٥ يوم، وموعده بيتغير حسب عيد القيامة.' });
-        return b1;
-      }
-    }
-    /* الميلاد من عذراء */
-    if (/(عذر|بتول)/.test(nq) && /(اتولد|مولد|الميلاد|تجسد|مسيح|يسوع|رب)/.test(nq)) {
-      return build('الميلاد من عذراء — من نص الكتاب:', [['MAT', 1, 18, 23], ['LUK', 1, 26, 35], ['ISA', 7, 14]]);
-    }
-    return null;
-  };
-  function ar2(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
 
   Engine.prototype.ask = function (question) {
     question = String(question || '');
@@ -789,10 +654,6 @@
       };
     }
 
-    /* v1104n: قاعدة موضوعية مباشرة قبل أي مطابقة ضعيفة */
-    var _rule = this.topicRule(norm(question));
-    if (_rule) return _rule;
-
     /* موضوع حساس: سطر واحد + آيات، وبعدين ما نروحش لأي حاجة تانية */
     var Sens = this.sensitiveIntent(question);
     if (Sens && !/(فين مكتوب|ايه الايه|اية عن|ايه عن|ايه معني|معنى|يعني ايه)/.test(norm(question))) return this.sensitiveAnswer(Sens);
@@ -807,37 +668,13 @@
 
     /* ٣) بحث في كل المصادر */
     var hits = this.search(question, 8);
-
-    /* v1104q: أسئلة عقيدية/كتابية/روحية — المصادر السردية (وجبة · سنكسار · مديح · خولاجي · أجبية · حكايات · قطمارس)
-       مايصحّش تبقى إجابة عليها. */
-    var nq2 = norm(question);
-    var doctrinalQ = /(المسيح|مسيح|يسوع|الرب|ربنا|الله|الاله|الثالوث|التجسد|الفداء|القيامه|القيامة|الخطيه|الخطية|الايمان|الإيمان|الكتاب|الانجيل|الإنجيل|شفاعه|شفاعة|معموديه|معمودية|تناول|قديسين)/.test(nq2)
-      || /(ليه|لماذا|هل|ايه معني|إيه معنى|يعني ايه|ازاي|إزاي)/.test(nq2);
-    var spiritualQ = /(بحس|حاسس|حاسه|عندي|مش قادر|قلق|خوف|خايف|غضب|عصبيه|ذنب|ذمب|وحده|وحيد|تعب|زهق|خدمه|خدمة|وقتي|مستقبل)/.test(nq2) && !doctrinalQ;
-    if (doctrinalQ) {
-      var NARR = { meal: 1, sx: 1, alh: 1, kh: 1, pray: 1, ag: 1, story: 1, kat: 1 };
-      /* سؤال تفسيري (ليه/لماذا/إزاي) مايتجاوبش بسؤال مسابقة ولا بملخص كتاب */
-      if (/(ليه|لماذا|ازاي|إزاي|كيف)/.test(nq2)) { NARR.qbx = 1; NARR.mb = 1; }
-      /* سؤال مسابقة مش إجابة على سؤال عقيدي — في كل الحالات */
-      NARR.qbx = 1;
-      var _s2 = this;
-      hits = hits.filter(function (h) { try { return !NARR[h.src]; } catch (e) { return true; } });
-    }
-    /* v1104o: قايمة حظر — صفحات جدل طائفي مايصحّش تبقى إجابة على سؤال رعوي */
-    var BANSRC = /(طوائف|منشقه|منشقة|منشقين|استقطاب)/;
-    var _self = this;
-    hits = hits.filter(function (h) {
-      try { return !BANSRC.test((h.ref || '') + ' ' + (h.src || '')); } catch (e) { return true; }
-    });
     if (!hits.length) return { answer: MSG_NOTFOUND, sources: [], confidence: 0, kind: 'none' };
     /* سؤال فيه كلمة مالهاش أي وجود في المصادر => منجاوبش بالتخمين */
     if (this._strange) return { answer: MSG_NOTFOUND, sources: [], confidence: 0.1, kind: 'none' };
     var A = this.analyze(question);
     var best = hits[0];
     var conf = Math.min(1, best.cov * 0.75 + Math.min(1, best.score / 14) * 0.25);
-    /* v1104n: حد أدنى أعلى للصلة — الفشل الصامت أهون من جواب مالوش علاقة */
-    var _minCov = spiritualQ ? 0.50 : 0.62, _minConf = spiritualQ ? 0.34 : 0.42;
-    if (best.cov < _minCov || conf < _minConf) return { answer: MSG_NOTFOUND, sources: [], confidence: Math.round(conf * 100) / 100, kind: 'none' };
+    if (best.cov < 0.5 || conf < 0.3) return { answer: MSG_NOTFOUND, sources: [], confidence: Math.round(conf * 100) / 100, kind: 'none' };
 
     var top = hits.filter(function (h) { return h.score >= best.score * 0.5; }).slice(0, 5);
     var comp = this.compose(question, top);
@@ -877,7 +714,6 @@
       var payload = typeof json === 'string' ? JSON.parse(json) : json;
       _engine = new Engine(payload, faq, bible);
       _engine.buildMs = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0;
-      selfBible();
       return _engine;
     });
     return _initPromise;
@@ -890,37 +726,11 @@
     return null;
   }
 
-  var _pendingBible = null;
   function attachBible(BIBX) {
-    if (BIBX) _pendingBible = BIBX;
     BIBX = toBibX(BIBX);
     if (_engine) { _engine.bible = BIBX; _engine.bookNames = {}; for (var b = 0; b < BIBX.length; b++) _engine.bookNames[BIBX[b][0]] = shortBook(BIBX[b][0], BIBX[b][1]); }
     else if (_initPromise) _initPromise.then(function (e) { attachBible(BIBX); });
     return _engine;
-  }
-
-  /* v1104p: المحرك بيحمّل الكتاب بنفسه — عشان يشتغل من غير أي تعديل في app.html */
-  var _bibTried = false;
-  function selfBible() {
-    if (_bibTried) return;
-    _bibTried = true;
-    function parse() {
-      try {
-        Promise.resolve(inflateB64(window.__D_bibz)).then(function (txt) {
-          if (_engine && _engine.bible) return;
-          var B = typeof txt === 'string' ? JSON.parse(txt) : txt;
-          if (B && B.length) attachBible(B);
-        })['catch'](function () {});
-      } catch (e) {}
-    }
-    if (typeof window !== 'undefined' && window.__D_bibz) return parse();
-    try {
-      var sc = document.createElement('script');
-      sc.src = 'data/bibz.js';
-      sc.onload = parse;
-      sc.onerror = function () {};
-      (document.head || document.documentElement).appendChild(sc);
-    } catch (e) {}
   }
 
   function engine() { return _engine; }
