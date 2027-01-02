@@ -332,7 +332,7 @@
     refs.next.disabled = true; refs.next.textContent = 'التالي';
     setMode('question');
     g0.levels.forEach(function (sub) {
-      var b = el('button', 'smg-opt smg-level', (sub.levelName || sub.name) + ' — ' + n(sub.questions ? sub.questions.length : (sub.sets ? sub.sets.length : (sub.pairs ? sub.pairs.length : 0))));
+      var b = el('button', 'smg-opt smg-level', (sub.levelName || sub.name) + ' — ' + n((sub.questions && sub.questions.length) ? sub.questions.length : ((sub.sets && sub.sets.length) ? sub.sets.length : ((sub.pairs && sub.pairs.length) ? sub.pairs.length : 0))));
       b.type = 'button';
       b.onclick = function () { startGameObj(sub, i); };
       refs.opts.appendChild(b);
