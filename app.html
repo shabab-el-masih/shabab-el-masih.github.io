@@ -649,7 +649,7 @@ html body.v7n #mrdcard i{color:#a9b4cc}
 
 /* mbd809css */
 
-#mbdv{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#f7f3e8;color:#0b1f4d;font-family:inherit}
+#mbdv{position:fixed;top:var(--hdr);left:0;right:0;bottom:0;z-index:2147483000;display:none;flex-direction:column;background:#f7f3e8;color:#0b1f4d;font-family:inherit}
 #mbdv.on{display:flex}
 #mbdv .mh809{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#0b1f4d;color:#fff}
 #mbdv .mh809 b{flex:1;font-size:14px;font-weight:900;text-align:center}
@@ -1151,7 +1151,7 @@ function setScreen(html,title){
   try{if(CUR==='cf'&&window.__cfPaint)window.__cfPaint()}catch(e){}
   try{if(CUR==='meal')faOrigWire()}catch(e){}
   try{if(CUR==='meal'){auWire();setTimeout(auWire,400);setTimeout(auWire,1200);setTimeout(auWire,2500)}}catch(e){}
-  try{if(CUR==='mbd')setTimeout(mbdMind,80)}catch(e){}
+  try{if(CUR==='mbd')mbdMind()}catch(e){}   /* v1106: فورًا مع الرسم — مش بعد ٨٠ مللي (كان بيزحزح القايمة ١٤٢px) */
   try{if(CUR==='alm')almRem()}catch(e){}
   try{if(CUR==='exp'){expAcc();setTimeout(expAcc,300)}}catch(e){}
   try{tsMaybe()}catch(e){}
@@ -4586,7 +4586,7 @@ function auWire(){
 /* ===== «افهم دماغك» جوه «مبادئ مبسطة في الحياة الروحية» ===== */
 function mbdMind(){
   try{
-    var box=SCR; if(!box||!window.SMMealCards)return;
+    var box=SCR; if(!box)return;   /* v1106: الكارت مش محتاج موديول الجمل — بيتحمّل وقت الضغط */
     if(box.querySelector('#mbdMind'))return;
     var bkp=box.querySelector('.bkp'); if(!bkp)return;
     var wrap=document.createElement('div');
@@ -4602,7 +4602,8 @@ function mbdMind(){
       var on=L.style.display!=='none';
       if(on){L.style.display='none';b.textContent='افتح الـ٣٦٦ جملة';return}
       if(!L.getAttribute('data-done')){
-        window.SMMealCards.load().then(function(){
+        var P=(window.SMMealCards?Promise.resolve():loadScript('sm-mealcards.js'));
+        P.then(function(){ return window.SMMealCards.load(); }).then(function(){
           var arr=window.SMMealCards.allMind()||[];
           L.innerHTML=arr.map(function(it){
             return '<div style="padding:7px 0;border-bottom:1px solid rgba(201,166,72,.35);font-size:14.5px;line-height:1.9">'+
