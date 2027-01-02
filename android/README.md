@@ -26,7 +26,7 @@
 ```bash
 WEB_ROOT=/path/to/gh-pages-checkout \
 ANDROID_HOME=/path/to/sdk KEYSTORE=/path/to/shabab.jks KS_PASS=... KS_ALIAS=shabab \
-VERSION_CODE=1110 VERSION_NAME=1110 \
+VERSION_CODE=1111 VERSION_NAME=1111 \
 bash android/build.sh
 # الناتج: android/build/out/shabab-<version>.apk
 ```
