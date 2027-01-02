@@ -1,5 +1,5 @@
 {
- "version": 1100,
+ "version": 1101,
  "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1015/shabab-latest.apk",
  "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1015/shabab.apk",
  "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1015/shabab-1015-2026-12-30.apk",
@@ -9,5 +9,5 @@
  "htmlBytes": 12526009,
  "htmlMd5": "4df463e957211252d00b59d73374a447",
  "web": "https://shabab-el-masih.github.io/app",
- "name": "شباب المسيح 1100"
+ "name": "شباب المسيح 1101"
 }

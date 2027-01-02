@@ -67,7 +67,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1100';</script>
+<script>window.APPV='1101';</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -872,6 +872,22 @@ body.ftrhide #smDock{bottom:10px}
 #qcard782 .mqb2 #mqPrev,#qcard782 .mqb2 #q782nx{order:0!important;width:100%!important;margin:0!important;background:#FFFDF6!important;color:#0B1F4D!important;border:2px solid #C9A648!important;border-radius:12px!important;padding:12px 6px!important;font-size:15px!important;font-weight:900!important}
 #qcard782 .mqb2 #mqCopy,#qcard782 .mqb2 #mqF1,#qcard782 .mqb2 #mqF2,#qcard782 .mqb2 [data-mq="5"]{grid-column:auto!important;font-size:12px!important;padding:6px 4px!important;opacity:.75!important}
 #qcard782 #snd220q{font-size:13px!important;opacity:.8!important;margin:0 0 6px!important}
+</style>
+<style id="v1017night">
+html.night #scr .cdchev{color:#FFE9A8!important}
+html.night #scr .v7c{color:#F3F0E4}
+html.night #scr .v7c .tt{color:#FFE9A8!important}
+html.night #scr .v7c .ds{color:#C9D2E6!important}
+html.night #scr .v7c .ic{color:#FFE9A8}
+#scr .v7c .tt{font-size:16px}
+html.night #scr #askGo{background:#f2c94c!important;color:#0b1f4d!important;border-color:#d4a017!important}
+html.night #scr #mcFabBtn{background:#f2c94c!important;color:#0b1f4d!important;border-color:#d4a017!important}
+html.night #askGo{background:#f2c94c!important;color:#0b1f4d!important;border-color:#d4a017!important}
+html.night #mcFabBtn{background:#f2c94c!important;color:#0b1f4d!important;border-color:#d4a017!important}
+html.night #scr .mqopen,html.night #scr .mbshare,html.night #scr .mqcard .bt{color:#EAF0FB!important}
+html.night #scr .tj-pts li{color:#EAF0FB!important}
+html.night #scr .tj-sec li{color:#EAF0FB!important}
+html.night #scr .smx-chip{color:#EAF0FB!important;background:#12203f!important;border-color:#C9A648!important}
 </style>
 </head>
 <body>
@@ -2600,7 +2616,7 @@ function setHTML(){
   h+='<button class="bt setb'+(easy==='1'?' on':'')+'" data-set="easy">'+(easy==='1'?'شغّال':'مقفول')+'</button></div>';
 
   /* ٩ فحص الإصدار */
-  h+='<div class="cd"><h3>🔎 فحص الإصدار</h3><div class="sm">نسختك: '+ar(String(window.APPV||'1100'))+' — يقارنها بأحدث نسخة على الموقع</div>';
+  h+='<div class="cd"><h3>🔎 فحص الإصدار</h3><div class="sm">نسختك: '+ar(String(window.APPV||'1101'))+' — يقارنها بأحدث نسخة على الموقع</div>';
   h+='<button class="bt setb" data-set="chk">اتأكد</button><div class="sm" id="setMsg2" style="margin-top:6px"></div></div>';
 
   /* ١٠ تثبيت */
@@ -2637,7 +2653,7 @@ function setHTML(){
   h+='<button class="bt setb" data-set="sc">أضف اختصار</button></div>';
 
   /* ١٤ عن البرنامج */
-  h+='<div class="cd"><h3>ℹ️ عن البرنامج</h3><div class="sm"><b>برنامج شباب المسيح</b> · كنيسة الشهداء بأسيوط · نسخة '+ar(String(window.APPV||'1100'))+'<br>آيات الألعاب: نص الآية من الكتاب المقدس في التطبيق نفسه.<br>صلوات ومحتوى من كتب القمص تادرس يعقوب ملطي والقمص بيشوي كامل<br>وحبيبنا الشماس المتنيح د/ ميخائيل نشأت زقلمة — أمين خدمة اجتماع شباب في المسيح · عمرنا ما نقدر ننساه · كتاب «كاهن بلا كهنوت».</div></div>';
+  h+='<div class="cd"><h3>ℹ️ عن البرنامج</h3><div class="sm"><b>برنامج شباب المسيح</b> · كنيسة الشهداء بأسيوط · نسخة '+ar(String(window.APPV||'1101'))+'<br>آيات الألعاب: نص الآية من الكتاب المقدس في التطبيق نفسه.<br>صلوات ومحتوى من كتب القمص تادرس يعقوب ملطي والقمص بيشوي كامل<br>وحبيبنا الشماس المتنيح د/ ميخائيل نشأت زقلمة — أمين خدمة اجتماع شباب في المسيح · عمرنا ما نقدر ننساه · كتاب «كاهن بلا كهنوت».</div></div>';
 
   /* ١٥ منبه تلقائي */
   h+='<div class="cd"><h3>⏰ منبه تلقائي ١٢ م → ٨ م</h3><div class="sm">كل ساعة في النافذة دي · التنبيه اليومي منفصل</div>';
@@ -2717,7 +2733,7 @@ function setUpd(){
   setMsg('setMsg1','بيدوّر على أحدث نسخة…');
   fetch('https://shabab-el-masih.surge.sh/app.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/APPV\s*=\s*['"]?(\d{3,5})/); var rv=m?m[1]:'';
-    var cv=String(window.APPV||'1100');
+    var cv=String(window.APPV||'1101');
     if(rv&&parseInt(rv,10)>parseInt(cv,10)) setMsg('setMsg1','فيه نسخة أحدث: '+ar(rv)+' — نزّلها من «تثبيت البرنامج» أو من صفحة الإصدارات.');
     else setMsg('setMsg1','نسختك هي الأحدث ('+ar(cv)+').');
   }).catch(function(){setMsg('setMsg1','محتاج نت عشان يفحص — جرّب تاني وانت متصل.')});
@@ -2726,7 +2742,7 @@ function setChk(){
   setMsg('setMsg2','بيفحص…');
   fetch('https://shabab-el-masih.surge.sh/app.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/APPV\s*=\s*['"]?(\d{3,5})/); var rv=m?m[1]:'';
-    var cv=String(window.APPV||'1100');
+    var cv=String(window.APPV||'1101');
     setMsg('setMsg2','نسختك: '+ar(cv)+' · أحدث نسخة على الموقع: '+ar(rv||cv));
   }).catch(function(){setMsg('setMsg2','محتاج نت عشان يفحص.')});
 }
@@ -4664,7 +4680,7 @@ SCR.addEventListener('scroll',function(){
 var CUR='home';
 try{fontApply(fontCur())}catch(e){}
 window.go=go;
-try{document.getElementById('h2vnum').textContent=ar(String(window.APPV||'1100'))}catch(e){}
+try{document.getElementById('h2vnum').textContent=ar(String(window.APPV||'1101'))}catch(e){}
 /* ===== شريط المرجع: خط / ليلي / بحث / الاسم ===== */
 (function(){
   function fzGet(){try{var v=parseFloat(localStorage.getItem('rn.fz')||'1');return (v>=0.85&&v<=1.4)?v:1}catch(e){return 1}}
