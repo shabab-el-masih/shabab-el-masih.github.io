@@ -7426,5 +7426,42 @@ window.__askText=function(title,def,cb){
 })();</script>
 
 
+<script id="netGuard">(function(){
+  if(window.__NETG)return; window.__NETG=1;
+  var t0=0, lastK=null, shown=0;
+  function card(){
+    return '<div class="cd" style="text-align:center;border-color:#d4a017">'+
+      '<h3>محتاج نت</h3>'+
+      '<div class="sm">الصفحة دي محتاجة تحميل حاجة من النت ومعرفناش نوصلها.</div>'+
+      '<button class="bt pri" type="button" id="netRetry" style="width:100%;margin-top:8px">جرّب تاني</button></div>';
+  }
+  function paint(){
+    var scr=document.getElementById('scr'); if(!scr)return;
+    if(document.getElementById('netRetry'))return;
+    var k=window.CUR||'home';
+    scr.innerHTML=card();
+    var b=document.getElementById('netRetry');
+    if(b) b.onclick=function(){
+      try{ delete window.__J['cf'] }catch(e){}
+      try{ window.__NETG_RETRY=1 }catch(e){}
+      shown=0; t0=0;
+      try{ go(k) }catch(e){}
+    };
+  }
+  setInterval(function(){
+    try{
+      var scr=document.getElementById('scr'); if(!scr)return;
+      var k=window.CUR||'home';
+      if(k!==lastK){ lastK=k; t0=Date.now(); shown=0; return; }
+      var skel=scr.querySelectorAll('.skel').length;
+      var txt=(scr.innerText||'').trim();
+      var blank=(txt.length<3);
+      var stuck=(skel>0||blank);
+      if(!stuck){ t0=0; return; }
+      if(!t0){ t0=Date.now(); return; }
+      if(Date.now()-t0>7000 && !shown){ shown=1; paint(); }
+    }catch(e){}
+  },700);
+})();</script>
 </body>
 </html>
