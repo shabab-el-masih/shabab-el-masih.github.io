@@ -40,6 +40,18 @@ javac -d /tmp/jvm android/src/com/shababelmasih/app/AssetServer.java \
 java -cp /tmp/jvm TestServer /path/to/gh-pages https://shabab-el-masih.github.io/
 ```
 
+
+## الصوت
+
+- **في الخلفية:** لما أي `<audio>`/`<video>` يشتغل، الـshim بينده `AndroidTTS.audioPlaying(true)`
+  و`PlaybackService` بيمسك foreground service (إشعار فيه زر إيقاف) عشان الصوت ما يقفش
+  لما الموبايل يدخل جيب. أول ما يتوقف الصوت، الخدمة بتقف.
+- **تنزيل مرة واحدة:** `assets/sm-offline-audio.js` (ملف خاص بالـAPK، مش على الموقع) بيحط
+  كارت «نزّل الصوت مرة واحدة» جوه شاشة الإعدادات، فيه مجموعتين: الـ366 صلاة ووجبة النهاردة.
+  الضغط بينده `AndroidTTS.dlStart(list, label)` و`AudioDownloader` بينزّل الملفات على
+  `filesDir/offline/a/audio/…`؛ بعد كده `AssetServer` بيقدّم الملف من التخزين بدل الـ302.
+  `dlStatus()` بيرجّع `{running,done,total,failed,saved}`.
+
 ## الطبقة الأصلية (native) والـJS
 
 الويب بينده على `window.AndroidTTS` وده اللي التطبيق بيوفّره:
@@ -49,6 +61,9 @@ java -cp /tmp/jvm TestServer /path/to/gh-pages https://shabab-el-masih.github.io
 
 المنبهات بتتسجّل في SharedPreferences وبتترجع تتظبط بعد إعادة التشغيل (`BootReceiver`).
 
-**مش موجود في النسخة دي** (كانت في v1109 القديم): ودجات الشاشة الرئيسية، خدمة تشغيل
-الصوت في الخلفية (foreground service)، تحميل الملفات/الصور على التخزين، ونافذة الـoverlay.
-الويب بيتعامل مع غيابها بمسارات بديلة.
+**موجود:** الصوت في الخلفية (foreground service) · تنزيل الصوت مرة واحدة (الـ366 صلاة ووجبة
+النهاردة) · منبهات AlarmManager + إشعارات + إعادة جدولة بعد الريبوت · TTS · إذن المايك ·
+مشاركة نص · فتح الروابط الخارجية في المتصفح.
+
+**لسه مش موجود** (كان في v1109 القديم): ودجات الشاشة الرئيسية · نافذة الـoverlay ·
+provider الصور · تحميل الصور/الملفات من صفحات الويب على التخزين.
