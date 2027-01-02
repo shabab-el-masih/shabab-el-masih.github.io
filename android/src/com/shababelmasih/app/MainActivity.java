@@ -49,7 +49,16 @@ public class MainActivity extends Activity {
         + "return Promise.resolve();"
         + "}catch(e){return Promise.reject(e);}};"
         + "}"
-        + "}catch(e){}})();</script>";
+        + "}catch(e){}})();"
+        + "try{"
+        + "var __ap=HTMLMediaElement.prototype.play,__apa=HTMLMediaElement.prototype.pause;"
+        + "HTMLMediaElement.prototype.play=function(){try{AndroidTTS.audioPlaying(true)}catch(e){}return __ap.apply(this,arguments)};"
+        + "HTMLMediaElement.prototype.pause=function(){var r=__apa.apply(this,arguments);try{"
+        + "var any=false,m=document.querySelectorAll('audio,video');"
+        + "for(var i=0;i<m.length;i++){if(!m[i].paused&&!m[i].ended)any=true;}"
+        + "if(!any)AndroidTTS.audioPlaying(false);}catch(e){}return r};"
+        + "}catch(e){}"
+        + "</script><script src=\"sm-offline-audio.js\"></script>";
 
     private WebView web;
     private FrameLayout root;
@@ -173,7 +182,7 @@ public class MainActivity extends Activity {
                         return null;
                     }
                 }
-            }, FALLBACK_BASE, new AssetServer.Logger() {
+            }, AudioDownloader.root(this), FALLBACK_BASE, new AssetServer.Logger() {
                 public void warn(String message) { Log.w(TAG, message); }
             }, "app.html", SHIM);
             Thread t = new Thread(server, "asset-server");
