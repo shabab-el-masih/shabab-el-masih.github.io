@@ -68,7 +68,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1107';try{document.documentElement.setAttribute('data-appv','1107')}catch(e){};</script>
+<script>window.APPV='1108';try{document.documentElement.setAttribute('data-appv','1108')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -937,6 +937,28 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
 <script>(function(){function w(){if(!window.AskOffline)return;var orig=window.AskEngine&&window.AskEngine.create;window.AskEngine={create:function(d){var base=null;try{base=orig?orig(d):null}catch(e){}return{ask:function(q){return (async function(){try{if(AskOffline.init)await AskOffline.init();var r=await AskOffline.ask(q);if(r&&r.answer)return{answer:r.answer,sources:(r.sources||[]),kind:r.kind};}catch(e){}if(base&&base.ask)return base.ask(q);return{answer:"",sources:[]};})()}}}};}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",w);else w();})();</script></script>
 <script src="ask-online.js"></script>
 <script src="sm-search.js"></script>
+<script id="idleprefetch1108">
+(function(){
+  /* v1108: تحميل بيانات «اسأل» في الخلفية بعد أول رسم — عبر _askData نفسها (مش نسخة تانية) */
+  var started=false;
+  function online(){ try{ return navigator.onLine!==false }catch(e){ return true } }
+  function saveData(){ try{ var c=navigator.connection||navigator.mozConnection||{}; return !!c.saveData }catch(e){ return false } }
+  function run(){
+    if(started)return; started=true;
+    if(!online()){ window.addEventListener('online',function(){ started=false; run(); },{once:true}); return; }
+    if(saveData())return;
+    try{ if(typeof window._askData==='function') window._askData(); }catch(e){}
+    try{ if(!window.KATAMEROS_AR && typeof _inj==='function') _inj('data/KATAMEROS_AR.js').catch(function(){}); }catch(e){}
+  }
+  function start(){
+    try{ if(document.visibilityState==='hidden'){ document.addEventListener('visibilitychange',function h(){ if(document.visibilityState!=='hidden'){ document.removeEventListener('visibilitychange',h); start(); } }); return; } }catch(e){}
+    if(window.requestIdleCallback) requestIdleCallback(run,{timeout:4000}); else setTimeout(run,1500);
+  }
+  if(document.readyState==='complete') setTimeout(start,800);
+  else window.addEventListener('load',function(){ setTimeout(start,800); });
+})();
+</script>
+
 <script src="sm-qr.js"></script>
 <script src="sm-mealcard.js"></script>
 <script src="sm-mealcards.js"></script>
@@ -6376,7 +6398,7 @@ html body #scr .a20cd .a20row .d{opacity:.6!important}
 })();
 </script>
 <style id="lateCss">
-html body #scr .s8play,html body #scr .s8stop{display:none!important}
+html body #scr .s8stop{display:none!important}   /* v1108: أزرار الحلقات بقت ظاهرة — .s8play اتشال من الإخفاء */
 /* شريط الإصدار: ثابت مش متحرك، وظاهر في كل الشاشات */
 #h2strip{display:flex!important}
 #h2stripin{animation:none!important;transform:none!important;gap:0!important;justify-content:center!important;width:100%!important;white-space:normal!important}
