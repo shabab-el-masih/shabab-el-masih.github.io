@@ -81,6 +81,13 @@ footer{max-width:520px;margin:0 auto;padding:0 12px 26px;font-size:12px;color:#5
       if(pick){setsz(pick.size);try{document.getElementById('dlapk').href=pick.browser_download_url}catch(e){}}
     })
     .catch(function(){});
+  // v1103: info.json هو المصدر الرسمي — الرقم والحجم واللينك مش مكتوبين بالحرف هنا
+  fetch('info.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.version)return;
+    setv(String(j.version));
+    if(j.apkBytes)setsz(j.apkBytes);
+    if(j.apk)try{document.getElementById('dlapk').href=j.apk}catch(e){}
+  }).catch(function(){});
 })();
 </script>
 
