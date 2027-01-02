@@ -149,7 +149,7 @@
           var cfg = groups[g];
           if (cfg && cfg.big && !armed) {
             armed = 1;
-            b.textContent = 'متأكد؟ ' + cfg.size;
+            b.textContent = 'متأكد؟';
             b.style.background = '#8a2b2b';
             setTimeout(function () { armed = 0; b.textContent = 'نزّل'; b.style.background = ''; }, 6000);
             return;
