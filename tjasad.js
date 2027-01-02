@@ -35,7 +35,7 @@
     });
     (s.quotes_no_ref || []).forEach(function (q) {
       h += '<div class="tj-q"><span class="tj-qt">' + esc(q.text || '') + '</span>' +
-        '<span class="tj-ql">اقتباس بدون مرجع' + (q.where_in_book ? ' · ' + esc(q.where_in_book) : '') + '</span></div>';
+        '<span class="tj-ql">اقتباس' + (q.where_in_book ? ' · ' + esc(q.where_in_book) : '') + '</span></div>';
     });
     h += '</div>';
     return h;
