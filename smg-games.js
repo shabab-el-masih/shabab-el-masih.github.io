@@ -346,10 +346,13 @@
       sets: g0.sets || null, pairs: g0.pairs || null, timer: g0.timer || 0,
       questions: (g0.questions || []).map(shuffleQ).slice(0, 10)
     };
+    var _total = (g.kind === 'match') ? ((g.sets || []).length || 1)
+               : (g.kind === 'memory') ? ((g.pairs || []).length || 1)
+               : g.questions.length;
     var slots = applySlots(g);
     cur = {
       game: g, gi: i, qi: 0, chosen: -1, answered: false, slots: slots,
-      total: g.questions.length, scores: [], marks: []
+      total: _total, scores: [], marks: []
     };
     for (var k = 0; k < g.players; k++) cur.scores.push(0);
     view('play');
@@ -724,6 +727,10 @@
     if (!cur || !cur.answered) return;
     if (cur.qi + 1 >= cur.total) { showResult(); return; }
     cur.qi++;
+    cur.answered = false;
+    if (cur.game && cur.game.kind === 'match') { renderMatchSet(cur.game); return; }
+    if (cur.game && cur.game.kind === 'memory') { renderMemory(cur.game); return; }
+    if (cur.game && cur.game.timer) { renderSpeed(cur.game); return; }
     renderQuestion();
   }
 
