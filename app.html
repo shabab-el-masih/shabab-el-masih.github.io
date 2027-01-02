@@ -68,7 +68,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1104';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
+<script>window.APPV='1105';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -2035,8 +2035,17 @@ function loadSxData(){
   return __SXLOAD;
 }
 function loadBible(){
-  if(BIB)return Promise.resolve(BIB);
-  return (window.__D_bibz?Promise.resolve():_inj('data/bibz.js')).then(function(){return gz(window.__D_bibz)}).then(function(txt){BIB=JSON.parse(txt);return BIB});
+  if(BIB){
+    /* v1104o: لو الكتاب متحمّل قبل ما المحرك يتعمل، لازم يتوصل بيه برضه */
+    try{ if(window.AskOffline&&AskOffline.attachBible) AskOffline.attachBible(BIB); }catch(e){}
+    return Promise.resolve(BIB);
+  }
+  return (window.__D_bibz?Promise.resolve():_inj('data/bibz.js')).then(function(){return gz(window.__D_bibz)}).then(function(txt){
+    BIB=JSON.parse(txt);
+    /* v1104n: محرك الأسئلة كان بيشتغل من غير الكتاب المقدس خالص — فمكانش يقدر يجيب آية */
+    try{ if(window.AskOffline&&AskOffline.attachBible) AskOffline.attachBible(BIB); }catch(e){}
+    return BIB;
+  });
 }
 /* التفسير: بيتحط هنا لما النص المعتمد يوصل — مفيش نص مخترع */
 window.__TAFSIR = window.__TAFSIR || {};
@@ -3969,7 +3978,8 @@ function askInit(){
   if(ASKREADY)return ASKREADY;
   ASKREADY=Promise.all([load('sq','data/d_sq.json'),load('ql','data/d_ql.json'),loadMeal(),loadSum(),
       loadAg().catch(function(){}), loadKh().catch(function(){}), bibLoad().catch(function(){}), loadSxData().catch(function(){})])
-    .then(function(){
+    .then(async function(){
+      try{ await ((window.AskOffline&&window.AskOffline.init)?window.AskOffline.init():null); }catch(eInit){}
       try{ if(!ASKENG){ var _sm=null;
         try{ if(window.AskSmart && window.AskOffline && typeof window.AskOffline.engine==='function'){
           try{ if(typeof window.AskOffline.init==='function'){ window.AskOffline.init(); } }catch(ei){}
@@ -4346,7 +4356,8 @@ function askInit(){
   if(ASKREADY)return ASKREADY;
   ASKREADY=Promise.all([load('sq','data/d_sq.json'),load('ql','data/d_ql.json'),loadMeal(),loadSum(),
       loadAg().catch(function(){}), loadKh().catch(function(){}), bibLoad().catch(function(){})])
-    .then(function(){
+    .then(async function(){
+      try{ await ((window.AskOffline&&window.AskOffline.init)?window.AskOffline.init():null); }catch(eInit){}
       try{ if(!ASKENG){ var _sm=null;
         try{ if(window.AskSmart && window.AskOffline && typeof window.AskOffline.engine==='function'){
           try{ if(typeof window.AskOffline.init==='function'){ window.AskOffline.init(); } }catch(ei){}
@@ -4402,6 +4413,8 @@ window.__askPreStart=function(){
     /* v1104g: السنكسار من نفس ملف CORE_LIST (متخزّن أوفلاين) — يسخن قبل ما البحث يتفتح */
     try{ if(!window.SMX_DATA) _inj('synaxarium-data.js').catch(function(){}); }catch(e){}
     try{ if(!window.KATAMEROS_AR) _inj('data/KATAMEROS_AR.js').catch(function(){}); }catch(e){}
+    /* v1104o: الكتاب المقدس لمحرك الأسئلة — عشان يقدر يجيب آية من نصها */
+    try{ if(!window.BIB) loadBible().catch(function(){}); }catch(e){}
   },2000);
 };
 
@@ -6724,7 +6737,10 @@ setInterval(function(){bind();mealDedup();nightFix();sndLabels()},1000);
 }catch(e){}})();
 </script>
 <script id="swReg">
-(function(){try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){}); } }catch(e){}})();
+(function(){try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});
+  /* v1105: تبديل الـSW من غير تدخّل — reload مرة واحدة بس (بحاجز) */
+  try{ if(!sessionStorage.getItem('swReload')){ navigator.serviceWorker.addEventListener('controllerchange',function(){ try{sessionStorage.setItem('swReload','1')}catch(e){}; location.reload(); }); } }catch(e){}
+} }catch(e){}})();
 </script>
 <script id="dockAutoHide">
 (function(){try{

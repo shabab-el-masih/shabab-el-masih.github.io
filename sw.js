@@ -1,5 +1,5 @@
 /* شباب المسيح — أوفلاين */
-var V='v1-w105' ;
+var V='v1-w106' ;
 var CORE='sm-core-'+V, AUD='sm-audio-'+V;
 var CORE_LIST=['/data/KATAMEROS_AR.js','/data/bibz.js','/synaxarium-data.js','/data/hy-patch.json','/data/wk.json','/data/offline-manifest.json','/data/w/agz.js','/data/w/alhan.js','/data/w/bbmap.js','/data/w/card_a4bet.js','/data/w/card_a4hbt.js','/data/w/card_a4smk.js','/data/w/card_a4soc.js','/data/w/card_ar.js','/data/w/card_bkp.js','/data/w/conf.js','/data/w/tafindex.js','/data/w/card_bst.js','/data/w/card_cf.js','/data/w/card_ch.js','/data/w/card_enc.js','/data/w/card_exp.js','/data/w/card_fe.js','/data/w/card_hero906.js','/data/w/card_jr0.js','/data/w/card_jr1.js','/data/w/card_kd.js','/data/w/card_kids.js','/data/w/card_lb.js','/data/w/card_mbd.js','/data/w/card_mda.js','/data/w/card_meet.js','/data/w/card_mf.js','/data/w/card_past.js','/data/w/card_pry.js','/data/w/card_q3.js','/data/w/card_r263k1.js','/data/w/card_sc.js','/data/w/card_set.js','/data/w/card_swm.js','/data/w/card_tjsad.js','/data/w/card_tlb.js','/data/w/day.js','/data/w/feel.js','/data/w/feelcore.js','/data/w/gx.js','/data/w/khz.js','/data/w/mbsum.js','/data/w/meal.js','/data/w/pray.js','/data/w/ql.js','/data/w/sq.js','/data/w/tafidx.js'];
 
@@ -37,7 +37,7 @@ self.addEventListener('message',function(e){ try{ if(e.data&&e.data.type==='warm
 
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k.indexOf('sm-')===0 && k!==CORE && k!==AUD}).map(function(k){return caches.delete(k)}));
+    return Promise.all(ks.filter(function(k){return k!==CORE && k!==AUD}).map(function(k){return caches.delete(k)}));
   }).then(function(){return self.clients.claim()}));
 });
 
@@ -53,6 +53,17 @@ self.addEventListener('fetch',function(e){
         if(r&&r.ok){ var cp=r.clone(); caches.open(CORE).then(function(c){c.put('/app',cp)}).catch(function(){}); }
         return r;
       }).catch(function(){ return caches.match('/app'); })
+    );
+    return;
+  }
+  /* v1105: ملفات الكود اللي بتتغيّر مع كل نشر — network-first، مش cache-first */
+  var VOLATILE=/(ask-smart|ask-offline|ask-index\.data|ask-extra\.data)\.js$/;
+  if(VOLATILE.test(url.pathname)||url.pathname==='/sw.js'){
+    e.respondWith(
+      fetch(req,{cache:'no-store'}).then(function(r){
+        if(r&&r.ok){ var cp=r.clone(); caches.open(CORE).then(function(c){c.put(req,cp)}).catch(function(){}); }
+        return r;
+      }).catch(function(){ return caches.match(req,{ignoreSearch:true}); })
     );
     return;
   }
