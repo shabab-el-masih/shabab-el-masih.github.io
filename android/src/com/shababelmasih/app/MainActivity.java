@@ -13,13 +13,18 @@ import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
+import android.os.Environment;
 import android.webkit.ConsoleMessage;
+import android.webkit.DownloadListener;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.URLUtil;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
@@ -38,6 +43,8 @@ public class MainActivity extends Activity {
 
     private static final String TAG = "SMAPP";
     private static final int REQ_AUDIO = 5101;
+    private static final int REQ_FILE = 5102;
+    private ValueCallback<Uri[]> fileCallback;
     private static final String FALLBACK_BASE = "https://shabab-el-masih.github.io/";
 
     private static final String SHIM =
@@ -99,6 +106,30 @@ public class MainActivity extends Activity {
         tts = new TtsBridge(this, web);
         web.addJavascriptInterface(tts, "AndroidTTS");
 
+        web.setDownloadListener(new DownloadListener() {
+            public void onDownloadStart(String url, String userAgent, String contentDisposition,
+                                        String mimetype, long contentLength) {
+                try {
+                    if (url.startsWith("blob:") || url.startsWith("data:")) {
+                        // the page hands these to AndroidTTS.saveFile itself (see the shim)
+                        Log.i(TAG, "DOWNLOAD(js) " + (url.length() > 40 ? url.substring(0, 40) : url));
+                        return;
+                    }
+                    String name = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                    DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+                    req.setMimeType(mimetype);
+                    req.setTitle(name);
+                    req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name);
+                    DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                    if (dm != null) dm.enqueue(req);
+                    Log.i(TAG, "DOWNLOAD " + name);
+                } catch (Throwable t) {
+                    Log.w(TAG, "download failed", t);
+                }
+            }
+        });
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
@@ -150,6 +181,21 @@ public class MainActivity extends Activity {
                         request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                     }
                 });
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                fileCallback = callback;
+                try {
+                    Intent i = params.createIntent();
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    startActivityForResult(i, REQ_FILE);
+                    return true;
+                } catch (Throwable t) {
+                    Log.w(TAG, "file chooser failed", t);
+                    fileCallback = null;
+                    return false;
+                }
             }
 
             @Override
@@ -273,6 +319,28 @@ public class MainActivity extends Activity {
             else pendingAudio.deny();
         } catch (Throwable ignored) { }
         pendingAudio = null;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_FILE) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getData() != null) {
+                    result = new Uri[]{data.getData()};
+                } else if (data.getClipData() != null) {
+                    int n = data.getClipData().getItemCount();
+                    result = new Uri[n];
+                    for (int i = 0; i < n; i++) result[i] = data.getClipData().getItemAt(i).getUri();
+                }
+            }
+            if (fileCallback != null) {
+                fileCallback.onReceiveValue(result);
+                fileCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override
