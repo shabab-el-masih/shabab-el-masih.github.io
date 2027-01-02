@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -30,15 +31,30 @@ public final class AssetServer implements Runnable {
     private final AssetSource source;
     private final java.io.File localRoot;
     private final ServerSocket socket;
-    private final String fallbackBase;
+    private final String[] fallbackBases;
+    private volatile int hostIdx = 0;
+    private volatile long lastProbe = 0L;
     private final Logger log;
     private final byte[] index;
     private volatile boolean running = true;
 
     public AssetServer(AssetSource source, java.io.File localRoot, String fallbackBase, Logger log, String indexName, String inject) throws IOException {
+        this(source, localRoot, fallbackBase == null ? null : new String[]{fallbackBase}, log, indexName, inject);
+    }
+
+    public AssetServer(AssetSource source, java.io.File localRoot, String[] fallbackBases, Logger log, String indexName, String inject) throws IOException {
         this.source = source;
         this.localRoot = localRoot;
-        this.fallbackBase = fallbackBase == null ? null : (fallbackBase.endsWith("/") ? fallbackBase : fallbackBase + "/");
+        if (fallbackBases == null || fallbackBases.length == 0) {
+            this.fallbackBases = null;
+        } else {
+            String[] norm = new String[fallbackBases.length];
+            for (int i = 0; i < fallbackBases.length; i++) {
+                String b = fallbackBases[i];
+                norm[i] = b.endsWith("/") ? b : b + "/";
+            }
+            this.fallbackBases = norm;
+        }
         this.log = log;
         byte[] raw = read(source.open(indexName));
         this.index = (inject == null || raw == null) ? raw : inject(raw, inject);
@@ -50,6 +66,40 @@ public final class AssetServer implements Runnable {
     public void stop() {
         running = false;
         try { socket.close(); } catch (Throwable ignored) { }
+    }
+
+    /** بيختار أول هوست بيرد؛ الفحص مرة كل 5 دقايق ومحفوظ. */
+    private String liveBase() {
+        String[] bases = fallbackBases;
+        if (bases == null || bases.length == 0) return "";
+        if (bases.length == 1) return bases[0];
+        long now = System.currentTimeMillis();
+        if (now - lastProbe < 300000L) return bases[hostIdx];
+        int pick = -1;
+        for (int i = 0; i < bases.length; i++) {
+            if (probe(bases[i])) { pick = i; break; }
+        }
+        hostIdx = pick < 0 ? 0 : pick;
+        lastProbe = now;
+        if (log != null) log.warn("host " + bases[hostIdx]);
+        return bases[hostIdx];
+    }
+
+    private boolean probe(String base) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new java.net.URL(base + "app.html").openConnection();
+            c.setRequestMethod("HEAD");
+            c.setConnectTimeout(1200);
+            c.setReadTimeout(1200);
+            c.setInstanceFollowRedirects(true);
+            int code = c.getResponseCode();
+            return code == 200 || code == 206;
+        } catch (Throwable t) {
+            return false;
+        } finally {
+            if (c != null) c.disconnect();
+        }
     }
 
     public void run() {
@@ -125,8 +175,8 @@ public final class AssetServer implements Runnable {
             }
 
             if (data == null) {
-                if (fallbackBase != null && isMedia(path)) {
-                    String location = fallbackBase + path;
+                if (fallbackBases != null && isMedia(path)) {
+                    String location = liveBase() + path;
                     if (log != null) log.warn("302 " + path);
                     out.write(("HTTP/1.1 302 Found\r\nLocation: " + location
                             + "\r\nContent-Length: 0\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));

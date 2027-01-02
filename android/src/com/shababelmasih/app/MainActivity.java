@@ -45,7 +45,11 @@ public class MainActivity extends Activity {
     private static final int REQ_AUDIO = 5101;
     private static final int REQ_FILE = 5102;
     private ValueCallback<Uri[]> fileCallback;
-    private static final String FALLBACK_BASE = "https://shabab-el-masih.github.io/";
+    /** هوستات البديل للوسائط بالترتيب — AssetServer بيجرّبهم لو الأول وقع. */
+    private static final String[] FALLBACK_BASES = {
+        "https://shabab-el-masih.github.io/",
+        "https://shabab-masih-app.pages.dev/"
+    };
 
     private static final String SHIM =
         "<script>(function(){try{"
@@ -228,7 +232,7 @@ public class MainActivity extends Activity {
                         return null;
                     }
                 }
-            }, AudioDownloader.root(this), FALLBACK_BASE, new AssetServer.Logger() {
+            }, AudioDownloader.root(this), FALLBACK_BASES, new AssetServer.Logger() {
                 public void warn(String message) { Log.w(TAG, message); }
             }, "app.html", SHIM);
             Thread t = new Thread(server, "asset-server");

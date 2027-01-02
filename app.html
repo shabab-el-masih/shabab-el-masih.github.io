@@ -83,7 +83,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1111';try{document.documentElement.setAttribute('data-appv','1111')}catch(e){};</script>
+<script>window.APPV='1112';try{document.documentElement.setAttribute('data-appv','1112')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -958,21 +958,21 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
   <button data-go="me"><i>👤</i><span>ملفي</span></button>
 </nav>
 
-<script src="alarms-bridge.js"></script>
-<script src="bible-feature.js"></script>
-<script src="online-room.js"></script>
-<script src="online-room-ui.js"></script>
-<script src="prod4-quiz-player.js"></script>
-<script src="stories-data.js"></script>
-<script src="stories.js"></script>
-<script src="ask-ai-module.js"></script>
-<script src="ask-engine.js"></script>
-<script src="ask-faq.data.js"></script>
-<script src="ask-offline.js"></script>
-<script src="ask-smart.js"></script>
+<script defer src="alarms-bridge.js"></script>
+<script defer src="bible-feature.js"></script>
+<script defer src="online-room.js"></script>
+<script defer src="online-room-ui.js"></script>
+<script defer src="prod4-quiz-player.js"></script>
+<script defer src="stories-data.js"></script>
+<script defer src="stories.js"></script>
+<script defer src="ask-ai-module.js"></script>
+<script defer src="ask-engine.js"></script>
+<script defer src="ask-faq.data.js"></script>
+<script defer src="ask-offline.js"></script>
+<script defer src="ask-smart.js"></script>
 <script>(function(){function w(){if(!window.AskOffline)return;var orig=window.AskEngine&&window.AskEngine.create;window.AskEngine={create:function(d){var base=null;try{base=orig?orig(d):null}catch(e){}return{ask:function(q){return (async function(){try{if(AskOffline.init)await AskOffline.init();var r=await AskOffline.ask(q);if(r&&r.answer)return{answer:r.answer,sources:(r.sources||[]),kind:r.kind};}catch(e){}if(base&&base.ask)return base.ask(q);return{answer:"",sources:[]};})()}}}};}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",w);else w();})();</script></script>
-<script src="ask-online.js"></script>
-<script src="sm-search.js"></script>
+<script defer src="ask-online.js"></script>
+<script defer src="sm-search.js"></script>
 <script id="idleprefetch1108">
 (function(){
   /* v1108: تحميل بيانات «اسأل» في الخلفية بعد أول رسم — عبر _askData نفسها (مش نسخة تانية) */
@@ -998,24 +998,24 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
 })();
 </script>
 
-<script src="sm-qr.js"></script>
-<script src="sm-mealcard.js"></script>
-<script src="sm-mealcards.js"></script>
-<script src="sm-alarms.js"></script>
-<script src="hymns.js"></script>
+<script defer src="sm-qr.js"></script>
+<script defer src="sm-mealcard.js"></script>
+<script defer src="sm-mealcards.js"></script>
+<script defer src="sm-alarms.js"></script>
+<script defer src="hymns.js"></script>
 <script id="noMSshim">try{var _ms={metadata:null,setActionHandler:function(){},setPositionState:function(){},playbackState:"none"};Object.defineProperty(Navigator.prototype,"mediaSession",{get:function(){return _ms},configurable:true})}catch(e){}</script>
-<script src="sm-audio.js"></script>
-<script src="sm-recordings.js"></script>
-<script src="sm-recordings.data.js"></script>
-<script src="aqwal-data.js"></script>
-<script src="aqwal.js"></script>
-<script src="prayers-data.js"></script>
-<script src="smprayers.js"></script>
-<script src="qbank-v4.js"></script>
-<script src="smg-games.js"></script>
-<script src="verse-share.js"></script>
-<script src="quit-counter.js"></script>
-<script src="dalm-module.js"></script>
+<script defer src="sm-audio.js"></script>
+<script defer src="sm-recordings.js"></script>
+<script defer src="sm-recordings.data.js"></script>
+<script defer src="aqwal-data.js"></script>
+<script defer src="aqwal.js"></script>
+<script defer src="prayers-data.js"></script>
+<script defer src="smprayers.js"></script>
+<script defer src="qbank-v4.js"></script>
+<script defer src="smg-games.js"></script>
+<script defer src="verse-share.js"></script>
+<script defer src="quit-counter.js"></script>
+<script defer src="dalm-module.js"></script>
 <script>
 /* v2 shell — no MutationObserver, no setInterval, no runtime style patching.
    Every screen = one string, written once. Heights reserved by CSS. */
@@ -2907,10 +2907,12 @@ function setUpd(){
 }
 function setChk(){
   setMsg('setMsg2','بيفحص…');
-  fetch('https://shabab-el-masih.surge.sh/app.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-    var m=t.match(/APPV\s*=\s*['"]?(\d{3,5})/); var rv=m?m[1]:'';
-    var cv=String(window.APPV||'1102');
-    setMsg('setMsg2','نسختك: '+ar(cv)+' · أحدث نسخة على الموقع: '+ar(rv||cv));
+  var cv=String(window.APPV||'1102');
+  Promise.all(UPD_SRC.map(updFetchOne)).then(function(vals){
+    var got=vals.filter(function(v){return v&&v>0});
+    if(!got.length){ setMsg('setMsg2','محتاج نت عشان يفحص.'); return; }
+    var top=Math.max.apply(null,got);
+    setMsg('setMsg2','نسختك: '+ar(cv)+' · أحدث نسخة على الموقع: '+ar(String(top)));
   }).catch(function(){setMsg('setMsg2','محتاج نت عشان يفحص.')});
 }
 

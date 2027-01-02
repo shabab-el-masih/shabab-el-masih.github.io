@@ -22,7 +22,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 final class AudioDownloader {
 
     private static final String TAG = "SMAPP";
-    private static final String BASE = "https://shabab-el-masih.github.io/";
+    /** هوستات البديل بالترتيب: لو الأول وقع نجرّب اللي بعده. */
+    private static final String[] BASES = {
+        "https://shabab-el-masih.github.io/",
+        "https://shabab-masih-app.pages.dev/"
+    };
 
     static final AtomicBoolean running = new AtomicBoolean(false);
     static final AtomicInteger done = new AtomicInteger(0);
@@ -118,14 +122,31 @@ final class AudioDownloader {
         try {
             File parent = out.getParentFile();
             if (parent != null && !parent.exists()) parent.mkdirs();
-            URL url = new URL(BASE + path);
-            c = (HttpURLConnection) url.openConnection();
-            c.setConnectTimeout(20000);
-            c.setReadTimeout(60000);
-            c.setInstanceFollowRedirects(true);
-            long have = tmp.isFile() ? tmp.length() : 0;
-            if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
-            int code = c.getResponseCode();
+            long have0 = tmp.isFile() ? tmp.length() : 0;
+            HttpURLConnection conn = null;
+            int code = 0;
+            String usedBase = null;
+            for (String base : BASES) {
+                conn = null;
+                try {
+                    conn = (HttpURLConnection) new URL(base + path).openConnection();
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(60000);
+                    conn.setInstanceFollowRedirects(true);
+                    if (have0 > 0) conn.setRequestProperty("Range", "bytes=" + have0 + "-");
+                    code = conn.getResponseCode();
+                    if (code == 200 || code == 206) { usedBase = base; break; }
+                    Log.w(TAG, "download " + code + " " + base + path);
+                    conn.disconnect(); conn = null;
+                } catch (Throwable te) {
+                    Log.w(TAG, "host failed " + base + ": " + te);
+                    if (conn != null) conn.disconnect();
+                    conn = null;
+                }
+            }
+            if (usedBase == null) return false;
+            c = conn;
+            long have = have0;
             if (code == 200 && have > 0) have = 0;          /* server ignored the range */
             if (code != 200 && code != 206) {
                 Log.w(TAG, "download " + code + " " + path);
