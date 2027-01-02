@@ -28,14 +28,16 @@ public final class AssetServer implements Runnable {
     private static final String[] MEDIA_PREFIXES = {"a/", "au/", "audio/", "d/"};
 
     private final AssetSource source;
+    private final java.io.File localRoot;
     private final ServerSocket socket;
     private final String fallbackBase;
     private final Logger log;
     private final byte[] index;
     private volatile boolean running = true;
 
-    public AssetServer(AssetSource source, String fallbackBase, Logger log, String indexName, String inject) throws IOException {
+    public AssetServer(AssetSource source, java.io.File localRoot, String fallbackBase, Logger log, String indexName, String inject) throws IOException {
         this.source = source;
+        this.localRoot = localRoot;
         this.fallbackBase = fallbackBase == null ? null : (fallbackBase.endsWith("/") ? fallbackBase : fallbackBase + "/");
         this.log = log;
         byte[] raw = read(source.open(indexName));
@@ -114,6 +116,12 @@ public final class AssetServer implements Runnable {
                     asset = source.open(path);
                 } catch (Throwable ignored) { }
                 if (asset != null) data = read(asset);
+                if (data == null && localRoot != null) {
+                    java.io.File f = new java.io.File(localRoot, path);
+                    if (f.isFile() && f.length() > 0) {
+                        try { data = read(new java.io.FileInputStream(f)); } catch (Throwable ignored) { }
+                    }
+                }
             }
 
             if (data == null) {
