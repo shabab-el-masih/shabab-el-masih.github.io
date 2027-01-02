@@ -68,7 +68,7 @@ html.night #scr details.expd>summary{color:#FFE9A8}
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شباب المسيح</title>
-<script>window.APPV='1103';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
+<script>window.APPV='1104';try{document.documentElement.setAttribute('data-appv','1102')}catch(e){};</script>
 <style>
 @font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -931,9 +931,7 @@ html.night #scr details li,html.night #scr details p,html.night #scr details spa
 <script src="stories.js"></script>
 <script src="ask-ai-module.js"></script>
 <script src="ask-engine.js"></script>
-<script src="ask-index.data.js"></script>
 <script src="ask-faq.data.js"></script>
-<script src="ask-extra.data.js"></script>
 <script src="ask-offline.js"></script>
 <script src="ask-smart.js"></script>
 <script>(function(){function w(){if(!window.AskOffline)return;var orig=window.AskEngine&&window.AskEngine.create;window.AskEngine={create:function(d){var base=null;try{base=orig?orig(d):null}catch(e){}return{ask:function(q){return (async function(){try{if(AskOffline.init)await AskOffline.init();var r=await AskOffline.ask(q);if(r&&r.answer)return{answer:r.answer,sources:(r.sources||[]),kind:r.kind};}catch(e){}if(base&&base.ask)return base.ask(q);return{answer:"",sources:[]};})()}}}};}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",w);else w();})();</script></script>
@@ -980,7 +978,35 @@ function _inj(src){
   });
   return _INJ[src];
 }
-function LJ(k){return _inj('data/w/'+k+'.js').then(function(){var v=window.__J[k];if(v==null)throw new Error('مفيش حاجة هنا دلوقتي '+k);return v})}
+var _LJP={};
+function LJ(k){
+  /* v1104b: طلب واحد لكل مفتاح + ٣ محاولات بـbackoff — الرد الناقص بيتعاد، مش بيوقّع الشاشة */
+  if(_LJP[k])return _LJP[k];
+  var src='data/w/'+k+'.js', tries=0, waits=[300,900,2000];
+  /* v1104d: لو الملف اتحمّل بس __J لسه ما اتحطش، نستنى من غير ما نعمل طلب تاني.
+     الطلب التاني بيحصل بس لو التحميل نفسه فشل. */
+  function waitFor(n){
+    var v=window.__J[k];
+    if(v!=null)return Promise.resolve(v);
+    if(n>=4)return Promise.reject(new Error('empty '+k));
+    return new Promise(function(r){setTimeout(r,300)}).then(function(){return waitFor(n+1)});
+  }
+  function attempt(){
+    return _inj(src).then(function(){ return waitFor(0); }).catch(function(e){
+      if(String(e&&e.message||e).indexOf('empty ')!==0){
+        tries++;
+        try{ delete _INJ[src] }catch(x){}
+        if(tries>=3)throw e;
+        var w=waits[tries-1]||2000;
+        return new Promise(function(res){setTimeout(res,w)}).then(attempt);
+      }
+      throw e;
+    });
+  }
+  _LJP[k]=attempt();
+  _LJP[k].catch(function(){ try{ delete _LJP[k] }catch(x){} });
+  return _LJP[k];
+}
 var TAFIDX=null,TAFLOADED={};
 function loadTafIndex(){
   if(TAFIDX)return Promise.resolve(TAFIDX);
@@ -1171,8 +1197,20 @@ function topBarHTML(){
   h+='<div class="qwrap"><input id="v7q" type="search" enterkeyhint="search" placeholder="دور في صلاة أو آية أو قول أو ترنيمة" autocomplete="off"></div>';
   return h;
 }
+function mealToday(){
+  /* v1104m: الكارت بياخد نفس مصدر شاشة الوجبة (day.js) — كان بياخد من meal.js فبيختلف */
+  var m=mealCur()||{};
+  try{
+    if(DAYS){
+      var nw=new Date(), dkey=('0'+nw.getDate()).slice(-2)+'/'+('0'+(nw.getMonth()+1)).slice(-2);
+      var d0=null; DAYS.forEach(function(y){ if(!d0&&String(y.date||'')===dkey)d0=y; });
+      if(d0)return {topic:d0.title||m.topic||'', ref:d0.verseRef||m.ref||'', verseText:d0.verseText||m.verseText||''};
+    }
+  }catch(e){}
+  return {topic:m.topic||'', ref:m.ref||'', verseText:m.verseText||''};
+}
 function homeHTML(){
-  var m=mealCur();
+  var m=mealToday();
   var h=topBarHTML();
   h+='<div class="hrow">';
   h+='<div class="cd hmeal"><h3>\ud83c\udf05 وجبة النهارده</h3><div class="sm">'+(m?esc(m.topic||''):'بيتحمّل…')+'</div>';
@@ -1187,8 +1225,11 @@ h+=gridHTML(HUB.filter(function(c){return c[0]!=='meal'}));
 /* ===== الوجبة: داتا ٣٦٦ يوم + هوك SMMeal.setData ===== */
 var MDAY=0, MEALREADY=0;
 function mealNorm(x,i){
-  var topic=(x.topic||x.title||''), verseText=(x.verseText||x.vt||x.verse||''), prayer=(x.prayer||x.a||'');
-  return {day:(x.day||i+1), date:(x.date||''), topic:topic, ref:(x.ref||''),
+  /* v1104k: meal.js مفاتيحه عربية — لازم نقراها كمان، وإلا الكارت بيطلع فاضي */
+  var topic=(x.topic||x.title||x['عنوان اليوم']||''),
+      verseText=(x.verseText||x.vt||x.verse||x['أقرب آية']||''),
+      prayer=(x.prayer||x.a||x['الصلاة السهمية']||'');
+  return {day:(x.day||x['اليوم']||i+1), date:(x.date||x['التاريخ الميلادي']||''), topic:topic, ref:(x.ref||x['المرجع']||''),
           verseText:verseText, prayer:prayer,
           title:topic, q:(x.q||''), a:prayer, vt:verseText, verse:verseText,
           pid:(x.pid||''), au:(x.au||'')};
@@ -2852,7 +2893,7 @@ function sx366HTML(){
   h+='<div class="cd"><h3>☦️ السنكسار</h3><div class="sm">اختار الشهر واليوم — أو سيبها على النهارده</div>'+
      '<div style="display:flex;gap:8px;margin-top:8px"><select id="sxM" style="flex:1;padding:8px;border-radius:10px">'+opt+'</select>'+
      '<select id="sxD" style="flex:1;padding:8px;border-radius:10px">'+dayOpt+'</select></div>'+
-     '<button class="bt pri" id="sxGo" style="width:100%;margin-top:8px">اعرض</button></div>';
+     '</div>';
   if(sel){
     var day=SX366.filter(function(x){return x.month===sel.m && x.day===sel.d})[0];
     if(day){
@@ -2871,8 +2912,10 @@ function sx366HTML(){
   return h;
 }
 function sx366Wire(){
-  var m=document.getElementById('sxM'), d=document.getElementById('sxD'), b=document.getElementById('sxGo');
-  if(b) b.onclick=function(){ SX_SEL={m:parseInt(m.value,10),d:parseInt(d.value,10)}; setScreen(sx366HTML(),'<b>☦️</b> السنكسار'); sx366Wire(); mark(); };
+  var m=document.getElementById('sxM'), d=document.getElementById('sxD');
+  function sxApply(){ SX_SEL={m:parseInt(m.value,10),d:parseInt(d.value,10)}; setScreen(sx366HTML(),'<b>☦️</b> السنكسار'); sx366Wire(); mark(); }
+  if(m) m.onchange=sxApply;
+  if(d) d.onchange=sxApply;
 }
 function goSx(){
   if(!SX366){
@@ -3071,6 +3114,16 @@ function goHy(){
 /* ===== البحث الشامل: موديول sm-search (SM.Search) ===== */
 var SMSRC=null, SMIDX=null, SMSE=null;
 function smIt(id,title,text,meta,ns){return {id:id,title:title,text:text,meta:meta,needsSource:!!ns}}
+function smSourcesNote(slot){
+  /* v1104f: سطر صغير تحت خانة البحث يوضح إن البحث شامل */
+  try{
+    if(!slot||slot.querySelector('#smsrcnote'))return;
+    var d=document.createElement('div'); d.id='smsrcnote'; d.className='sm';
+    d.style.cssText='font-size:12px;opacity:.72;margin:6px 2px 0;line-height:1.5';
+    d.textContent='بندوّر في الكتاب المقدس والترانيم والتفسير والأقوال والصلوات والخولاجي والحكايات والسنكسار';
+    slot.insertBefore(d,slot.children[1]||null);
+  }catch(e){}
+}
 function buildSmSources(){
   if(SMSRC)return Promise.resolve(SMSRC);
   return Promise.all([
@@ -3079,20 +3132,33 @@ function buildSmSources(){
     loadHy().catch(function(){return null}),
     load('ql','data/d_ql.json').catch(function(){return null}),
     load('agz','data/agz.json').catch(function(){return null}),
-    loadKh().catch(function(){return null})
+    /* v1104h: القطمارس — بيتسخّن في الخلفية بعد أول رسم، وبنستناه هنا (مش سباق) */
+    (window.KATAMEROS_AR?Promise.resolve(window.KATAMEROS_AR)
+      :_inj('data/KATAMEROS_AR.js').then(function(){return window.KATAMEROS_AR})).catch(function(){return null}),
+    /* v1104f: السنكسار من synaxarium-data.js — نفس الملف اللي في CORE_LIST (متخزّن أوفلاين)،
+       يعني صفر تنزيل جديد. وبنستناه ٦٠٠ مللي بالكتير. */
+    (window.SMX_DATA?Promise.resolve(window.SMX_DATA)
+      :_inj('synaxarium-data.js').then(function(){return window.SMX_DATA})).catch(function(){return null})
   ]).then(function(r){
-    var bib=r[0], taf=r[1], hy=r[2], ql=r[3], agz=r[4], khz=r[5], srcs=[];
+    var bib=r[0], taf=r[1], hy=r[2], ql=r[3], agz=r[4], srcs=[];
+    /* v1104: الخولاجي مش على المسار الحرج — بيتحمّل في الخلفية ويدخل الفهرس لما يوصل */
+    /* v1104l: مانمسحش SMSRC — كان بيخلي المصادر تتبني من الأول كل فتحة بحث (تسريب ذاكرة) */
+    try{ loadKh().then(function(k){ if(k&&SMSRC&&!SMSRC.some(function(x){return x.type==='khoulagy'})){ SMSRC=null; } }).catch(function(){}) }catch(e){}
     if(bib&&bib.length){
       var it=[];
       bib.forEach(function(bk,bi){
         var nm=String(bk[1]||'');
+        /* v1104f: سفر المزامير عنوانه «مزمور» — عشان البحث عن «مزمور» يلقط المزامير كلها */
+        /* اسم السفر في الداتا مشكول («اَلْمَزَامِيرُ») — لازم نشيل التشكيل قبل المطابقة */
+        var nmC=nm.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+        var ps=/مزامير|مزمور/.test(nmC), lbl=ps?'مزمور':nm;
         (bk[2]||[]).forEach(function(ch,ci){
           (ch||[]).forEach(function(v,vi){
-            if(v)it.push(smIt('b|'+bi+'|'+ci+'|'+vi,nm+' '+ar(ci+1)+': '+ar(vi+1),v,'الكتاب المقدس',false));
+            if(v)it.push(smIt('b|'+bi+'|'+ci+'|'+vi,lbl+' '+ar(ci+1)+': '+ar(vi+1),v,'الكتاب المقدس',false));
           });
         });
       });
-      srcs.push({type:'bible',label:'الكتاب المقدس',icon:'✝',items:it});
+      srcs.push({type:'bible',label:'الكتاب المقدس',icon:'✝',items:it,scan:true});
     }
     if(taf&&taf.index){
       var ti=[];
@@ -3116,8 +3182,9 @@ function buildSmSources(){
       });
       srcs.push({type:'prayers',label:'الصلوات',icon:'🙏',
         items:pi.filter(function(o){return o.t.length}).map(function(o,i){
-          return smIt('p|'+i,o.h||o.nm,String(o.t.join(' ')).slice(0,900),o.nm||'الأجبية',false)})});
+          return smIt('p|'+i,o.h||o.nm,String(o.t.join(' ')).slice(0,1500),o.nm||'الأجبية',false)})});
     }
+    var khz=(typeof KH!=='undefined'?KH:null);
     if(khz&&khz.length){
       var ki=[];
       khz.forEach(function(sec,si){
@@ -3126,7 +3193,7 @@ function buildSmSources(){
           var tx=[]; (sub[2]||[]).forEach(function(x){ if(x&&typeof x[1]==='string')tx.push(x[1]) });
           var body=tx.join(' ');
           if(body.length<20)return;
-          ki.push(smIt('k|'+si+'|'+ui,((sec[0]||'الخولاجي')+' — '+(sub[0]||'')),body.slice(0,1600),(sec[0]||'الخولاجي'),false));
+          ki.push(smIt('k|'+si+'|'+ui,((sec[0]||'الخولاجي')+' — '+(sub[0]||'')),body.slice(0,1500),(sec[0]||'الخولاجي'),false));
         });
       });
       srcs.push({type:'khoulagy',label:'الخولاجي',icon:'📿',items:ki});
@@ -3134,19 +3201,45 @@ function buildSmSources(){
     if(hy&&hy.length){
       srcs.push({type:'hymns',label:'الترانيم',icon:'🎵',
         items:hy.map(function(x,i){
-          return smIt('h|'+i,x[0]||('ترنيمة '+ar(i+1)),String((x[2]||[]).join(' ')).slice(0,700),'الترانيم',false)})});
+          return smIt('h|'+i,x[0]||('ترنيمة '+ar(i+1)),String((x[2]||[]).join(' ')).slice(0,1200),'الترانيم',false)})});
     }
     if(window.SMStoryData&&window.SMStoryData.stories){
       var cats={};(window.SMStoryData.categories||[]).forEach(function(c){cats[c.id]=c.label});
       srcs.push({type:'stories',label:'الحكايات',icon:'📜',
         items:window.SMStoryData.stories.map(function(st,i){
           return smIt('s|'+i,st.name||('حكاية '+ar(i+1)),
-            ((st.line||'')+' '+(st.body||[]).join(' ')).slice(0,900),cats[st.cat]||'حكايات القديسين',false)})});
+            ((st.line||'')+' '+(st.body||[]).join(' ')).slice(0,1500),cats[st.cat]||'حكايات القديسين',false)})});
+    }
+    var ktd=r[5], sxd=r[6];
+    if(sxd&&sxd.days){
+      var CM=['توت','بابه','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+      var sxi=[];
+      Object.keys(sxd.days).forEach(function(k){
+        var dd=sxd.days[k], es=(dd&&dd.e)||[]; if(!es.length)return;
+        var mm=k.split('-'), mn=CM[(+mm[0]||1)-1]||'', dl=(+mm[1]||1)+' '+mn;
+        var names=es.map(function(x){return x.t||''}).join(' · ');
+        var body=es.map(function(x){return (x.t||'')+': '+((x.p||[]).join(' '))}).join(' ').slice(0,600);
+        /* كلمة «سنكسار» في النص عشان البحث عنها يلقط الأيام كلها (العنوان فيه «السنكسار» بالـ«ال») */
+        sxi.push(smIt('x|'+k,'السنكسار — '+dl,'سنكسار '+names+' '+body,mn||'السنكسار',false));
+      });
+      if(sxi.length)srcs.push({type:'synaxarium',label:'السنكسار',icon:'☦',items:sxi});
+    }
+    if(ktd&&ktd.byDate){
+      var KM=['توت','بابة','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+      var kti=[];
+      Object.keys(ktd.byDate).forEach(function(k){
+        var dd=ktd.byDate[k], mm=k.split('-'), dl=(+mm[1]||1)+' '+(KM[(+mm[0]||1)-1]||'');
+        var rs=dd.readings||[];
+        var body=rs.map(function(x){return (x.label||'')+' '+(x.text||'')}).join(' · ').slice(0,600);
+        if(!body)return;
+        kti.push(smIt('kt|'+k,'القطمارس — '+dl,'قطمارس '+body,(KM[(+mm[0]||1)-1]||'القطمارس'),false));
+      });
+      if(kti.length)srcs.push({type:'katameros',label:'القطمارس',icon:'📅',items:kti});
     }
     if(ql&&ql.length){
       srcs.push({type:'quotes',label:'الأقوال',icon:'🕊',
         items:ql.map(function(x,i){
-          return smIt('q|'+i,x[1]||('قول '+ar(i+1)),String(x[2]||'').slice(0,700),'أقوال الآباء',false)})});
+          return smIt('q|'+i,x[1]||('قول '+ar(i+1)),String(x[2]||'').slice(0,1500),'أقوال الآباء',false)})});
     }
     SMSRC=srcs;
     return srcs;
@@ -3203,6 +3296,7 @@ function goSearch(){
       if(!SMIDX)SMIDX=window.SM.Search.buildIndex(srcs);
       slot.innerHTML='';
       SMSE=window.SM.Search.mount(slot,{sources:srcs,index:SMIDX,onOpen:openSmItem});
+      smSourcesNote(slot);
     }catch(e){slot.innerHTML='<div class="cd"><div class="sm">تعذّر تشغيل البحث — جرّب تفتحه تاني</div></div>'}
     if(slot&&!slot.children.length){slot.innerHTML='<div class="cd"><div class="sm">البحث لسه بيجهز — جرّب تفتحه تاني</div></div>'}
   }).catch(function(){ __fail('تعذّر تشغيل البحث — جرّب تاني.') });
@@ -4287,10 +4381,34 @@ function askRun(){
     }).catch(function(){ if(__fin)return; __fin=true; clearTimeout(__tm); askShow(q,null) });
   }catch(e){}
 }
+function _askData(){
+  /* v1104b: فهرس «اسأل» (١.٩ ميجا) مش في البوت — بيتحمّل في الخلفية بعد أول رسم، أو فورًا لو المستخدم دخل «اسأل» */
+  if(window.__askDataP)return window.__askDataP;
+  var files=['ask-index.data.js','ask-extra.data.js'], waits=[300,900,2000];
+  function one(f,n){
+    try{ delete _INJ[f] }catch(x){}
+    return _inj(f).catch(function(e){
+      if(n>=waits.length)throw e;
+      return new Promise(function(r){setTimeout(r,waits[n])}).then(function(){return one(f,n+1)});
+    });
+  }
+  window.__askDataP=Promise.all(files.map(function(f){return one(f,0)}));
+  return window.__askDataP;
+}
+window.__askPreStart=function(){
+  /* v1104c: التحميل الخلفي بعد أول رسم + ٢ ثانية — بيتنادى بعد ما __ready يتحط */
+  setTimeout(function(){
+    try{ _askData(); }catch(e){}
+    /* v1104g: السنكسار من نفس ملف CORE_LIST (متخزّن أوفلاين) — يسخن قبل ما البحث يتفتح */
+    try{ if(!window.SMX_DATA) _inj('synaxarium-data.js').catch(function(){}); }catch(e){}
+    try{ if(!window.KATAMEROS_AR) _inj('data/KATAMEROS_AR.js').catch(function(){}); }catch(e){}
+  },2000);
+};
+
 function goAsk(){
   setScreen('<div id="askslot"></div>','اسأل');mark();
   try{ askShell(); }catch(e){}
-  askInit().then(function(on){
+  _askData().catch(function(){}).then(function(){return askInit()}).then(function(on){
     if(!on){var sl=document.getElementById('askslot');if(sl)sl.innerHTML='<div class="cd"><div class="sm">اسأل مش شغال دلوقتي — جرّب تاني بعد شوية.</div></div>'}
   });
 }
@@ -4885,19 +5003,33 @@ try{
  localStorage.setItem(sk,String((si+1)%SALAH.length));
 }catch(e){}
 loadTafIndex().catch(function(){});
-window.__ready=Promise.all([
-  loadMeal(),
-  load('sq','data/d_sq.json'),
-  load('ql','data/d_ql.json')
-]).then(function(){
-  var mt=''; try{mt=localStorage.getItem('rn.meet')||''}catch(e){}
-  if(!mt){ setScreen(welcomeHTML(),TITLES.home); try{SCR.style.display='flex';SCR.style.flexDirection='column';SCR.style.justifyContent='center'}catch(e){} mark(); return true; }
-  setScreen(homeHTML(),TITLES.home);mark();return true})
-.catch(function(e){
-  window.__BOOTERR=String((e&&e.message)||e);
-  try{setScreen('<div class="cd"><h3>مش قادر أجيب المحتوى دلوقتي</h3><div class="sm">'+esc(window.__BOOTERR)+'</div></div>',TITLES.home)}catch(_){}
-  return false;
-});
+/* v1104: الشاشة الأولى ترسم فورًا — الداتا الثقيلة تجي بعدين وتركّب مكانها */
+window.__ready=(function(){
+  var first=Promise.resolve(true);
+  try{
+    var mt=''; try{mt=localStorage.getItem('rn.meet')||''}catch(e){}
+    if(!mt){ setScreen(welcomeHTML(),TITLES.home); try{SCR.style.display='flex';SCR.style.flexDirection='column';SCR.style.justifyContent='center'}catch(e){} mark(); }
+    else { setScreen(homeHTML(),TITLES.home); mark(); }
+  }catch(e){ window.__BOOTERR=String((e&&e.message)||e); }
+  return first;
+})();
+try{ window.__askPreStart(); }catch(e){}
+/* الداتا الثقيلة: مش على المسار الحرج */
+(function(){
+  Promise.all([loadMeal().catch(function(){}), (typeof loadDays==='function'?loadDays().catch(function(){}):Promise.resolve())]).then(function(){
+    /* v1104j: نحدّث كارت الوجبة بس — مش بنعيد رسم الرئيسية كلها (كانت بترسم مرتين
+       وبتعيد طلب صور الهيدر) */
+    try{
+      if(window.CUR!=='home')return;
+      var card=document.querySelector('#scr .hmeal');
+      var tmp=document.createElement('div'); tmp.innerHTML=homeHTML();
+      var fresh=tmp.querySelector('.hmeal');
+      if(card&&fresh){ card.innerHTML=fresh.innerHTML; }
+      else if(!card){ setScreen(homeHTML(),TITLES.home); mark(); }
+    }catch(e){}
+  }).catch(function(){});
+  setTimeout(function(){ try{ load('sq','data/d_sq.json').catch(function(){}); load('ql','data/d_ql.json').catch(function(){}); }catch(e){} }, 1200);
+})();
 setTimeout(function(){
   try{ if(CUR==='home'&&!SCR.innerHTML.trim()){ window.__BOOTERR=window.__BOOTERR||'تأخير في التحميل';
     setScreen('<div class="cd"><h3>⚠️ التحميل واخد وقت</h3><div class="sm">'+esc(window.__BOOTERR)+'</div></div>',TITLES.home); } }catch(_){}
@@ -6694,10 +6826,11 @@ html.night .skel-t,html.night .skel-r{background:linear-gradient(90deg,#16233d 2
 (function(){try{
  var LIST=['card_pry','agz','khz','day','ql','sq','mbsum','alhan'];
  function run(){
+   /* v1104e: التسخين بيمشي على نفس محمّل LJ — قبل كده كان <link rel=prefetch>
+      فكل ملف كان بيتطلب مرتين (مرة prefetch ومرة script) */
    LIST.forEach(function(k){
-     if(document.querySelector('link[data-pf="'+k+'"]'))return;
-     var l=document.createElement('link'); l.rel='prefetch'; l.as='script'; l.href='data/w/'+k+'.js'; l.setAttribute('data-pf',k);
-     document.head.appendChild(l);
+     if(window.__J&&window.__J[k]!=null)return;
+     try{ LJ(k).catch(function(){}); }catch(e){}
    });
  }
  if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:4000}); else setTimeout(run,2500);

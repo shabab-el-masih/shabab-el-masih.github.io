@@ -120,10 +120,13 @@
 
   function buildIndex(sources) {
     var t0 = now();
-    var docs = [], postings = Object.create(null), si, ii, it, t, body, meta, hay, toks, k, w, seen, id;
+    var docs = [], postings = Object.create(null), scanDocs = Object.create(null), si, ii, it, t, body, meta, hay, toks, k, w, seen, id;
     sources = sources || [];
     for (si = 0; si < sources.length; si++) {
       var items = sources[si].items || [];
+      /* v1104i: مصدر scan بيتخزن نصه بس من غير فهرس كلمات — بيتفحص وقت البحث */
+      var isScan = !!sources[si].scan;
+      if (isScan) { scanDocs[si] = []; }
       for (ii = 0; ii < items.length; ii++) {
         it = items[ii] || {};
         t = normalize(it.title);
@@ -132,6 +135,7 @@
         hay = (t ? t + ' ' : '') + (meta ? meta + ' ' : '') + body;
         id = docs.length;
         docs.push({ i: id, s: si, it: it, hay: hay, tl: t.length });
+        if (isScan) { scanDocs[si].push(id); continue; }
         toks = hay ? hay.split(' ') : [];
         seen = Object.create(null);
         for (k = 0; k < toks.length; k++) {
@@ -148,6 +152,7 @@
       postings: postings,
       vocab: vocab,
       sources: sources,
+      scanDocs: scanDocs,
       buildMs: now() - t0
     };
   }
@@ -243,6 +248,32 @@
       });
       res.total += scored.length;
     }
+
+    /* v1104i: مصادر المسح المباشر — نفس التغطية بدون فهرس */
+    var sdl = idx.scanDocs || {}, sk;
+    for (sk in sdl) {
+      var sidx = +sk, sres = [], list = sdl[sk], pj;
+      for (pj = 0; pj < list.length; pj++) {
+        var sd = idx.docs[list[pj]];
+        if (sd.hay.indexOf(phrase) < 0) { continue; }
+        sres.push({ i: sd.i, sc: scoreDoc(sd, phrase, tokens) });
+      }
+      if (!sres.length) { continue; }
+      sres.sort(function (a, b) { return b.sc - a.sc || a.i - b.i; });
+      if (sres.length > MAX_PER_GROUP) { sres = sres.slice(0, MAX_PER_GROUP); }
+      groups.push({
+        type: idx.sources[sidx].type, label: idx.sources[sidx].label,
+        icon: idx.sources[sidx].icon || '\u25aa', count: sres.length, hits: sres, _si: sidx
+      });
+      res.total += sres.length;
+    }
+    if (groups.length > 1 && groups.some(function (g) { return g._si != null; })) {
+      groups.sort(function (a, b) {
+        var ai = a._si != null ? a._si : idx.sources.map(function (x) { return x.type; }).indexOf(a.type);
+        var bi = b._si != null ? b._si : idx.sources.map(function (x) { return x.type; }).indexOf(b.type);
+        return ai - bi;
+      });
+    }
     // ترتيب الأنواع ثابت زي ما الباني مررها (الكتاب المقدس الأول… إلخ)
     // — مش بيتغيّر من بحث لبحث، عشان الشاشة تبقى متوقعة.
 
@@ -333,7 +364,7 @@
     for (i = 0; i < show; i++) { html += rowHtml(idx.docs[g.hits[i].i], tokens); }
     if (g.hits.length > TOP) {
       html += '<button class="sm-more" type="button" data-g="' + esc(g.type) + '">' +
-        '\u0634\u0648\u0641 \u0627\u0644\u0643\u0644 (' + ar(g.hits.length) + ')' +
+        '\u0634\u0648\u0641 \u0627\u0644\u0643\u0644 (' + ar(g.hits.length) + (g.hits.length >= MAX_PER_GROUP ? '+' : '') + ')' +
       '</button>';
     }
     return html + '</div>';
