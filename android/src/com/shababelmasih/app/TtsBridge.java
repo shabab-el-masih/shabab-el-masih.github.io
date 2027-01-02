@@ -135,6 +135,78 @@ public class TtsBridge {
         } catch (Throwable ignored) { }
     }
 
+    /**
+     * Saves a file the page produced (backup JSON, exported image) and offers it to other apps.
+     * The page sends it as base64 because a WebView cannot hand us a blob: URL.
+     */
+    @JavascriptInterface
+    public String saveFile(final String name, final String mime, final String base64) {
+        try {
+            byte[] bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+            String fileName = (name == null || name.trim().length() == 0) ? "file" : name.trim();
+            final java.io.File out = FileProviderLite.fileFor(activity, fileName);
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+            fos.write(bytes);
+            fos.close();
+            Log.i(TAG, "SAVED " + out.getAbsolutePath() + " (" + bytes.length + " bytes)");
+            final String m = mime == null ? "application/octet-stream" : mime;
+            final android.net.Uri pub = copyToDownloads(activity, out, fileName, m);
+            activity.runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        android.net.Uri uri = pub != null ? pub : FileProviderLite.uriFor(activity, out.getName());
+                        Intent i = new Intent(Intent.ACTION_SEND);
+                        i.setType(m);
+                        i.putExtra(Intent.EXTRA_STREAM, uri);
+                        i.putExtra(Intent.EXTRA_SUBJECT, out.getName());
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        Intent chooser = Intent.createChooser(i, "حفظ / مشاركة الملف");
+                        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        activity.startActivity(chooser);
+                    } catch (Throwable t) {
+                        Log.w(TAG, "share saved file failed", t);
+                    }
+                }
+            });
+            return "{\"ok\":true,\"bytes\":" + bytes.length + ",\"path\":\"" + out.getName() + "\"}";
+        } catch (Throwable t) {
+            Log.w(TAG, "saveFile failed", t);
+            return "{\"ok\":false}";
+        }
+    }
+
+    /** API 29+: also drop the file in the phone's Downloads so the file picker can see it. */
+    private static android.net.Uri copyToDownloads(android.content.Context c, java.io.File src, String name, String mime) {
+        if (Build.VERSION.SDK_INT < 29) return null;
+        java.io.InputStream in = null;
+        java.io.OutputStream out = null;
+        try {
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
+            v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS);
+            android.net.Uri uri = c.getContentResolver().insert(
+                    android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+            if (uri == null) return null;
+            in = new java.io.FileInputStream(src);
+            out = c.getContentResolver().openOutputStream(uri);
+            if (out == null) return null;
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            out.close();
+            out = null;
+            Log.i(TAG, "SAVED_TO_DOWNLOADS " + uri);
+            return uri;
+        } catch (Throwable t) {
+            Log.w(TAG, "downloads copy failed: " + t);
+            return null;
+        } finally {
+            try { if (in != null) in.close(); } catch (Throwable ignored) { }
+            try { if (out != null) out.close(); } catch (Throwable ignored) { }
+        }
+    }
+
     @JavascriptInterface
     public String dlStart(String pathsJson, String label) {
         AudioDownloader.start(activity, pathsJson, label);
