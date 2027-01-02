@@ -35,6 +35,8 @@ done
 # small audio packs only; the big a/audio hymn packs stream from the live site (see README)
 [ -d "$WEB/a/audio/games" ] && { mkdir -p "$OUT/assets/a/audio"; cp -r "$WEB/a/audio/games" "$OUT/assets/a/audio/games"; }
 [ -d "$WEB/a/audio/voice" ] && { mkdir -p "$OUT/assets/a/audio"; cp -r "$WEB/a/audio/voice" "$OUT/assets/a/audio/voice"; }
+# APK-only extras (not part of the site)
+[ -f "$HERE/extra/sm-offline-audio.js" ] && cp "$HERE/extra/sm-offline-audio.js" "$OUT/assets/sm-offline-audio.js"
 find "$OUT/assets" -type f | wc -l
 du -sh "$OUT/assets"
 
