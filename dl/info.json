@@ -1,17 +1,17 @@
 {
  "version": 1111,
- "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1110/shabab-1110.apk",
+ "apk": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1111/shabab-1111.apk",
  "apkStable": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/latest/download/shabab-latest.apk",
- "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1110/shabab-1110.apk",
+ "apkRelease": "https://github.com/shabab-el-masih/shabab-el-masih.github.io/releases/download/v1111/shabab-1111.apk",
  "apkBytes": 41167995,
- "apkMd5": "83258c2b9b2a0a8bda61044e4b604d46",
- "apkSha256": "db3bee20e9aa5fd176cfbfe0bbf450574a5336e80f763ab090cbc73bec429b5c",
+ "apkMd5": "7804351fbb9fb454c1f0f1899175b5f8",
+ "apkSha256": "5132453d068006a9cf6986cade7e6124500fcec8a8b64bd4543d7e81bddc0584",
  "html": "https://shabab-el-masih.github.io/app",
  "htmlBytes": 525340,
  "htmlMd5": "ccb112a007cbd2552aa5e4b84bf2dd9e",
  "web": "https://shabab-el-masih.github.io/app",
  "name": "شباب المسيح 1111",
- "apkVersion": 1110,
+ "apkVersion": 1111,
  "apkSizeMb": 41.2,
  "appHtmlMd5": "ccb112a007cbd2552aa5e4b84bf2dd9e"
 }
