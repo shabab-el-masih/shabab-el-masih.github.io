@@ -136,6 +136,36 @@ public class TtsBridge {
     }
 
     @JavascriptInterface
+    public String dlStart(String pathsJson, String label) {
+        AudioDownloader.start(activity, pathsJson, label);
+        return AudioDownloader.status(activity);
+    }
+
+    @JavascriptInterface
+    public String dlStatus() {
+        return AudioDownloader.status(activity);
+    }
+
+    @JavascriptInterface
+    public void dlStop() {
+        AudioDownloader.stop();
+    }
+
+    @JavascriptInterface
+    public void audioPlaying(boolean playing) {
+        try {
+            if (playing) {
+                PlaybackService.attach(web);
+                PlaybackService.start(activity);
+            } else {
+                PlaybackService.stop(activity);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "audioPlaying failed", t);
+        }
+    }
+
+    @JavascriptInterface
     public void share(final String text, final String title) {
         activity.runOnUiThread(new Runnable() {
             public void run() {
